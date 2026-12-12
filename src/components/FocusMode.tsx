@@ -357,11 +357,11 @@ export function FocusMode({
             >
               <LiquidGlass
                 radius={999}
-                tint={0.22}
+                tint={0.24}
                 scale={22}
                 bevelDepth={10}
-                className="border border-[#38BDF8]/65 bg-[#38BDF8]/25"
-                contentClassName="inline-flex items-center gap-1.5 px-5 py-2.5 text-xs font-bold text-[#F5F7FA]"
+                className="border border-[#5B8DEF]/70 bg-[#5B8DEF]/30"
+                contentClassName="inline-flex items-center gap-1.5 px-5 py-2.5 text-xs font-bold text-white"
               >
                 {running ? (
                   <>

@@ -2,22 +2,23 @@
 
 :root {
   color-scheme: dark;
-  --lq-bg: #0b0d14;
-  --lq-surface: #151822;
-  --lq-surface-nested: #10131b;
-  --lq-border: rgba(255, 255, 255, 0.1);
-  --lq-rim: rgba(255, 255, 255, 0.22);
-  --lq-accent: #38bdf8;
+  --lq-bg: #0b0b12;
+  --lq-surface: #17171f;
+  --lq-surface-nested: #111118;
+  --lq-border: rgba(255, 255, 255, 0.12);
+  --lq-rim: rgba(255, 255, 255, 0.24);
+  --lq-accent: #5b8def;
 }
 
 body {
   background-color: var(--lq-bg);
   background-image:
-    radial-gradient(circle at 18% 14%, rgba(79, 70, 229, 0.15), transparent 44%),
-    radial-gradient(circle at 82% 20%, rgba(6, 182, 212, 0.12), transparent 42%),
-    radial-gradient(circle at 24% 82%, rgba(20, 184, 166, 0.1), transparent 44%);
+    radial-gradient(circle at 15% 20%, rgba(22, 36, 74, 0.55), transparent 46%),
+    radial-gradient(circle at 85% 15%, rgba(58, 26, 94, 0.5), transparent 44%),
+    radial-gradient(circle at 25% 85%, rgba(14, 59, 74, 0.45), transparent 44%),
+    radial-gradient(circle at 75% 80%, rgba(74, 26, 51, 0.4), transparent 42%);
   background-attachment: fixed;
-  color: #f5f7fa;
+  color: #ffffff;
   font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
@@ -29,7 +30,7 @@ body {
 [data-reduced-glass="true"] [data-refract] {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-  background-color: #151822 !important;
+  background-color: #17171f !important;
 }
 
 .font-display {
