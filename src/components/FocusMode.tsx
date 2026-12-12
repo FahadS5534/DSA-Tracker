@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Problem, UserProgress } from "@/lib/types";
 import { formatDuration, getPrerequisiteState } from "@/lib/dsa-utils";
+import { LiquidGlass } from "@/components/ui/liquid-glass";
 import {
   Play,
   Pause,
@@ -106,7 +107,7 @@ export function FocusMode({
 
   if (!activeProblem) {
     return (
-      <div className="noir-card rounded-[22px] p-8 text-center text-sm text-[#A1A1AA]">
+      <div className="liquid-content-card rounded-[28px] p-8 text-center text-sm text-[#CBD5E1]">
         No problems loaded yet.
       </div>
     );
@@ -117,7 +118,7 @@ export function FocusMode({
   const mm = String(Math.floor(secondsLeft / 60)).padStart(2, "0");
   const ss = String(secondsLeft % 60).padStart(2, "0");
 
-  const radius = 88;
+  const radius = 84;
   const circumference = 2 * Math.PI * radius;
   const progressRatio = secondsLeft / DEFAULT_SECONDS;
   const dashOffset = circumference * (1 - progressRatio);
@@ -125,10 +126,10 @@ export function FocusMode({
 
   return (
     <div className="space-y-5">
-      {/* Segmented Mode Toggle */}
-      <div className="relative grid grid-cols-2 rounded-full bg-[#151518] p-1 border border-white/10 max-w-md">
+      {/* Liquid Segmented Control */}
+      <div className="relative grid grid-cols-2 rounded-full bg-[#0C0F1A] p-1 border border-white/10 max-w-md">
         <div
-          className={`absolute top-1 bottom-1 w-[calc(50%-4px)] rounded-full bg-[#E50914]/20 border border-[#E50914]/60 shadow-[0_0_14px_rgba(229,9,20,0.25)] transition-transform duration-300 ease-out ${
+          className={`absolute top-1 bottom-1 w-[calc(50%-4px)] rounded-full bg-[#38BDF8]/20 border border-[#38BDF8]/55 shadow-[0_0_14px_rgba(56,189,248,0.25)] transition-transform duration-300 ease-out ${
             mode === "random" ? "translate-x-[calc(100%+4px)]" : "translate-x-0"
           }`}
         />
@@ -136,7 +137,7 @@ export function FocusMode({
           type="button"
           onClick={selectNextUp}
           className={`relative z-10 rounded-full py-2 text-xs font-semibold transition cursor-pointer ${
-            mode === "next" ? "text-white" : "text-[#A1A1AA]"
+            mode === "next" ? "text-white" : "text-[#94A3B8]"
           }`}
         >
           Next Unsolved
@@ -146,7 +147,7 @@ export function FocusMode({
           disabled={!hasSolved}
           onClick={selectRandomSolved}
           className={`relative z-10 rounded-full py-2 text-xs font-semibold transition disabled:opacity-40 cursor-pointer ${
-            mode === "random" ? "text-white" : "text-[#A1A1AA]"
+            mode === "random" ? "text-white" : "text-[#94A3B8]"
           }`}
         >
           Random Solved
@@ -154,34 +155,34 @@ export function FocusMode({
       </div>
 
       <div className="grid gap-5 lg:grid-cols-5">
-        {/* Problem Card (3/5 width) */}
-        <div className="lg:col-span-3 noir-card rounded-[24px] p-6 space-y-5">
+        {/* Problem Card */}
+        <div className="lg:col-span-3 liquid-content-card rounded-[28px] p-6 space-y-5">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-full bg-[#E50914]/15 border border-[#E50914]/40 px-2.5 py-0.5 text-[11px] font-bold text-[#FF1E2D]">
+            <span className="rounded-full bg-[#38BDF8]/15 border border-[#38BDF8]/40 px-2.5 py-0.5 text-[11px] font-bold text-[#38BDF8]">
               #{activeProblem.id}
             </span>
             <span
               className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${
                 activeProblem.difficulty === "Easy"
-                  ? "text-emerald-300 bg-emerald-500/15 border-emerald-500/35"
+                  ? "text-emerald-300 bg-emerald-500/15 border-emerald-400/40"
                   : activeProblem.difficulty === "Hard"
-                    ? "text-[#FF7043] bg-[#FF5722]/15 border-[#FF5722]/35"
-                    : "text-amber-300 bg-amber-500/15 border-amber-500/35"
+                    ? "text-rose-300 bg-rose-500/15 border-rose-400/40"
+                    : "text-amber-300 bg-amber-500/15 border-amber-400/40"
               }`}
             >
               {activeProblem.difficulty}
             </span>
-            <span className="text-xs text-[#A1A1AA]">
+            <span className="text-xs text-[#CBD5E1]">
               {activeProblem.phase_tab} • {activeProblem.sub_pattern}
             </span>
           </div>
 
-          <h2 className="font-display text-2xl font-bold tracking-tight text-[#F5F5F5]">
+          <h2 className="font-display text-2xl font-bold tracking-tight text-[#F8FAFC]">
             {activeProblem.title}
           </h2>
 
           {prereq.status === "locked" && (
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-[16px] border border-amber-400/35 bg-amber-500/10 px-4 py-2.5 text-xs text-amber-300">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-[18px] border border-amber-400/35 bg-amber-500/10 px-4 py-2.5 text-xs text-amber-200">
               <span className="inline-flex items-center gap-1.5 font-semibold">
                 <Lock className="h-3.5 w-3.5" />
                 Missing prerequisite: {activeProblem.readiness}
@@ -196,7 +197,7 @@ export function FocusMode({
                       if (found) setActiveProblem(found);
                       else onJumpToProblem(pid);
                     }}
-                    className="rounded-full bg-[#1C1C20] border border-amber-400/40 px-3 py-0.5 font-semibold cursor-pointer"
+                    className="rounded-full bg-[#0C0F1A] border border-amber-400/40 px-3 py-0.5 font-semibold cursor-pointer"
                   >
                     Practice #{pid} first
                   </button>
@@ -205,20 +206,19 @@ export function FocusMode({
             </div>
           )}
 
-          <p className="text-sm text-[#A1A1AA] leading-relaxed">
+          <p className="text-sm text-[#CBD5E1] leading-relaxed">
             {activeProblem.how_related}
           </p>
 
-          {/* Blind Hint */}
-          <div className="rounded-[16px] border border-white/10 bg-[#1C1C20] p-4">
+          <div className="rounded-[18px] border border-white/10 bg-[#0C0F1A] p-4">
             <div className="flex items-center justify-between mb-1.5">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#A1A1AA]">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#94A3B8]">
                 Algorithm Hint
               </span>
               <button
                 type="button"
                 onClick={() => setRevealHint(!revealHint)}
-                className="inline-flex items-center gap-1 text-xs font-bold text-[#FF1E2D] hover:text-white cursor-pointer"
+                className="inline-flex items-center gap-1 text-xs font-bold text-[#38BDF8] hover:text-white cursor-pointer"
               >
                 {revealHint ? (
                   <>
@@ -235,7 +235,7 @@ export function FocusMode({
               className={`text-sm ${
                 revealHint
                   ? "font-semibold text-emerald-300"
-                  : "text-[#6B6B73]"
+                  : "text-[#8492A6]"
               }`}
             >
               {revealHint
@@ -244,13 +244,12 @@ export function FocusMode({
             </p>
           </div>
 
-          {/* Actions */}
           <div className="flex flex-wrap items-center gap-2.5 pt-1">
             <a
               href={activeProblem.practice_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-[15px] bg-[#E50914] hover:bg-[#FF1E2D] px-4 py-2.5 text-xs font-semibold text-white noir-red-glow transition"
+              className="inline-flex items-center gap-2 rounded-full bg-[#38BDF8] hover:bg-[#7DD3FC] px-4 py-2.5 text-xs font-bold text-slate-950 liquid-glow transition"
             >
               Open {activeProblem.platform}
               <ExternalLink className="h-3.5 w-3.5" />
@@ -259,10 +258,10 @@ export function FocusMode({
             <button
               type="button"
               onClick={() => onToggleAttempted(activeProblem)}
-              className={`rounded-[15px] border px-4 py-2.5 text-xs font-semibold transition cursor-pointer ${
+              className={`rounded-full border px-4 py-2.5 text-xs font-semibold transition cursor-pointer ${
                 prog?.attempted
-                  ? "border-amber-400/50 bg-amber-500/15 text-amber-300"
-                  : "border-white/10 bg-[#1C1C20] text-[#F5F5F5] hover:border-white/20"
+                  ? "border-amber-400/50 bg-amber-500/15 text-amber-200"
+                  : "border-white/15 bg-white/10 text-[#F8FAFC] hover:bg-white/15"
               }`}
             >
               {prog?.attempted ? "Attempted ✓" : "Attempted"}
@@ -274,10 +273,10 @@ export function FocusMode({
                 if (elapsedSinceLog > 0) await handleLogTime();
                 onToggleSolved(activeProblem);
               }}
-              className={`rounded-[15px] border px-4 py-2.5 text-xs font-semibold transition cursor-pointer ${
+              className={`rounded-full border px-4 py-2.5 text-xs font-semibold transition cursor-pointer ${
                 prog?.solved
-                  ? "border-emerald-400/50 bg-emerald-500/15 text-emerald-300"
-                  : "border-white/10 bg-[#1C1C20] text-[#F5F5F5] hover:border-white/20"
+                  ? "border-emerald-400/50 bg-emerald-500/15 text-emerald-200"
+                  : "border-white/15 bg-white/10 text-[#F8FAFC] hover:bg-white/15"
               }`}
             >
               {prog?.solved ? "Solved ✓" : "Mark Solved"}
@@ -286,100 +285,103 @@ export function FocusMode({
             <button
               type="button"
               onClick={() => onOpenDrawer(activeProblem)}
-              className="rounded-[15px] border border-white/10 px-4 py-2.5 text-xs font-semibold text-[#A1A1AA] hover:text-white transition cursor-pointer"
+              className="rounded-full border border-white/15 px-4 py-2.5 text-xs font-semibold text-[#CBD5E1] hover:text-white transition cursor-pointer"
             >
               Notes &amp; Code
             </button>
           </div>
         </div>
 
-        {/* Circular Player Timer (2/5 width) */}
-        <div className="lg:col-span-2 noir-card rounded-[24px] p-6 flex flex-col items-center justify-between space-y-6">
-          <div className="inline-flex items-center gap-2">
-            {running && <span className="h-2 w-2 rounded-full bg-[#FF1E2D] noir-live-dot" />}
-            <span className="text-[11px] font-bold uppercase tracking-widest text-[#A1A1AA]">
-              Blind Attempt Player
-            </span>
-          </div>
+        {/* Liquid Glass Disc Timer */}
+        <div className="lg:col-span-2 liquid-content-card rounded-[28px] p-6 flex flex-col items-center justify-between space-y-6">
+          <span className="text-[11px] font-bold uppercase tracking-widest text-[#94A3B8]">
+            Blind Attempt Timer
+          </span>
 
-          <div
-            className={`relative flex items-center justify-center rounded-full transition-shadow duration-500 ${
-              running ? "shadow-[0_0_40px_rgba(229,9,20,0.28)]" : ""
-            }`}
+          <LiquidGlass
+            radius={999}
+            tint={running ? 0.14 : 0.08}
+            scale={28}
+            bevelDepth={14}
+            className="border border-white/20 shadow-[0_14px_40px_rgba(0,0,0,0.4)]"
           >
-            <svg width="210" height="210" className="-rotate-90">
-              <defs>
-                <linearGradient id="noirRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#E50914" />
-                  <stop offset="100%" stopColor="#FF1E2D" />
-                </linearGradient>
-              </defs>
-              <circle
-                cx="105"
-                cy="105"
-                r={radius}
-                fill="none"
-                stroke="#1C1C20"
-                strokeWidth="10"
-              />
-              <circle
-                cx="105"
-                cy="105"
-                r={radius}
-                fill="none"
-                stroke="url(#noirRingGrad)"
-                strokeWidth="10"
-                strokeLinecap="round"
-                strokeDasharray={circumference}
-                strokeDashoffset={dashOffset}
-                className="transition-[stroke-dashoffset] duration-700 ease-linear"
-              />
-            </svg>
-            <div className="absolute inset-0 flex flex-col items-center justify-center">
-              <span className="font-mono text-4xl font-bold tracking-tight text-[#F5F5F5]">
-                {mm}:{ss}
-              </span>
-              <span className="mt-1 text-[10px] font-bold uppercase tracking-widest text-[#6B6B73]">
-                Logged {formatDuration((prog?.time_spent_sec ?? 0) + elapsedSinceLog)}
-              </span>
+            <div className="relative flex h-[214px] w-[214px] items-center justify-center">
+              <svg width="214" height="214" className="-rotate-90">
+                <defs>
+                  <linearGradient id="liquidRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#38BDF8" />
+                    <stop offset="100%" stopColor="#10B981" />
+                  </linearGradient>
+                </defs>
+                <circle
+                  cx="107"
+                  cy="107"
+                  r={radius}
+                  fill="none"
+                  stroke="rgba(255,255,255,0.1)"
+                  strokeWidth="9"
+                />
+                <circle
+                  cx="107"
+                  cy="107"
+                  r={radius}
+                  fill="none"
+                  stroke="url(#liquidRingGrad)"
+                  strokeWidth="9"
+                  strokeLinecap="round"
+                  strokeDasharray={circumference}
+                  strokeDashoffset={dashOffset}
+                  className="transition-[stroke-dashoffset] duration-700 ease-linear"
+                />
+              </svg>
+              <div className="absolute inset-0 flex flex-col items-center justify-center">
+                <span className="font-mono text-4xl font-bold tracking-tight text-[#F8FAFC]">
+                  {mm}:{ss}
+                </span>
+                <span className="mt-1 text-[10px] font-bold uppercase tracking-widest text-[#94A3B8]">
+                  Logged {formatDuration((prog?.time_spent_sec ?? 0) + elapsedSinceLog)}
+                </span>
+              </div>
             </div>
-          </div>
+          </LiquidGlass>
 
-          {/* Player Controls */}
-          <div className="flex items-center justify-center gap-5">
+          <div className="flex flex-wrap items-center justify-center gap-2.5">
             <button
               type="button"
-              title="Reset 25m"
               onClick={() => {
                 setRunning(false);
                 setSecondsLeft(DEFAULT_SECONDS);
               }}
-              className="flex h-12 w-12 items-center justify-center rounded-full border border-white/15 bg-[#1C1C20] text-[#F5F5F5] hover:border-white/30 active:scale-95 transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 hover:bg-white/15 px-4 py-2.5 text-xs font-semibold text-[#F8FAFC] active:scale-95 transition cursor-pointer"
             >
-              <RotateCcw className="h-5 w-5" />
+              <RotateCcw className="h-3.5 w-3.5" />
+              Reset
             </button>
 
             <button
               type="button"
-              title={running ? "Pause" : "Start 25m"}
               onClick={() => setRunning(!running)}
-              className="flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-[#E50914] to-[#FF1E2D] text-white noir-red-glow hover:scale-105 active:scale-95 transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#38BDF8] hover:bg-[#7DD3FC] px-5 py-2.5 text-xs font-bold text-slate-950 liquid-glow active:scale-95 transition cursor-pointer"
             >
               {running ? (
-                <Pause className="h-7 w-7" />
+                <>
+                  <Pause className="h-4 w-4" /> Pause
+                </>
               ) : (
-                <Play className="h-7 w-7 translate-x-0.5" />
+                <>
+                  <Play className="h-4 w-4" /> Start 25m
+                </>
               )}
             </button>
 
             <button
               type="button"
-              title="Save Session Time"
               disabled={elapsedSinceLog === 0}
               onClick={handleLogTime}
-              className="flex h-12 w-12 items-center justify-center rounded-full border border-white/15 bg-[#1C1C20] text-[#F5F5F5] hover:border-white/30 disabled:opacity-35 active:scale-95 transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 hover:bg-white/15 disabled:opacity-35 px-4 py-2.5 text-xs font-semibold text-[#F8FAFC] active:scale-95 transition cursor-pointer"
             >
-              <Save className="h-5 w-5" />
+              <Save className="h-3.5 w-3.5" />
+              Save
             </button>
           </div>
 

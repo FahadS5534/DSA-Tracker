@@ -21,9 +21,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "DSA Practice Tracker — Noir Edition",
+  title: "DSA Practice Tracker — Liquid Glass",
   description:
-    "214 ordered DSA problems with spaced repetition, prerequisite guard, blind attempt timer, and live Supabase sync.",
+    "214 ordered DSA problems with Apple Liquid Glass UI, spaced repetition, AI notes, and live Supabase sync.",
 };
 
 export default function RootLayout({
@@ -36,7 +36,7 @@ export default function RootLayout({
       lang="en"
       className={`dark ${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-screen bg-[#0A0A0C] text-[#F5F5F5] antialiased selection:bg-[#E50914]/30 selection:text-white">
+      <body className="min-h-screen bg-[#070912] text-[#F8FAFC] antialiased selection:bg-[#38BDF8]/30 selection:text-white">
         {children}
       </body>
     </html>

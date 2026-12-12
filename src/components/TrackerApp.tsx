@@ -28,7 +28,7 @@ import {
   ListChecks,
   CalendarClock,
   Play,
-  User as UserIcon,
+  BarChart3,
   LogOut,
   Search,
   ExternalLink,
@@ -447,7 +447,7 @@ export function TrackerApp() {
 
   if (!authChecked) {
     return (
-      <div className="min-h-screen flex items-center justify-center text-xs text-[#6B6B73]">
+      <div className="min-h-screen flex items-center justify-center text-xs text-[#8492A6]">
         Loading session...
       </div>
     );
@@ -460,8 +460,6 @@ export function TrackerApp() {
   const solvedCount = problems.filter(
     (p) => progressMap.get(p.id)?.solved
   ).length;
-  const nextUnsolved =
-    problems.find((p) => !progressMap.get(p.id)?.solved) ?? null;
   const drawerProblem =
     drawerProblemId !== null
       ? problems.find((p) => p.id === drawerProblemId) ?? null
@@ -478,16 +476,15 @@ export function TrackerApp() {
 
   return (
     <div className="min-h-screen pb-28">
-      {/* Noir Header */}
-      <header className="sticky top-0 z-30 border-b border-white/5 bg-[#0A0A0C]/80 backdrop-blur-xl">
+      {/* Floating Glass App Bar */}
+      <header className="sticky top-0 z-30 border-b border-white/10 bg-[#070912]/65 backdrop-blur-xl">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3.5">
           <div className="flex items-center gap-3">
-            <span className="font-display text-base font-black tracking-[0.18em] text-[#FF1E2D]">
-              DSA TRACKER
+            <span className="font-display text-base font-bold tracking-tight text-[#F8FAFC]">
+              DSA Tracker
             </span>
-            <span className="hidden sm:inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#151518] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#A1A1AA]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#FF1E2D] noir-live-dot" />
-              {solvedCount} / {problems.length || 214} Solved
+            <span className="hidden sm:inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[11px] font-semibold text-[#CBD5E1]">
+              {solvedCount} / {problems.length || 214} solved • Live
             </span>
           </div>
 
@@ -501,7 +498,7 @@ export function TrackerApp() {
                   setTimeout(() => setRefreshSpin(false), 500)
                 );
               }}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-[#151518] text-[#F5F5F5] hover:border-white/25 transition cursor-pointer"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/10 text-[#F8FAFC] hover:bg-white/15 transition cursor-pointer"
             >
               <RefreshCw
                 className={`h-4 w-4 transition-transform duration-500 ${
@@ -513,7 +510,7 @@ export function TrackerApp() {
               type="button"
               title="Sign Out"
               onClick={() => supabase.auth.signOut()}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-[#151518] text-[#F5F5F5] hover:border-[#E50914]/50 hover:text-[#FF1E2D] transition cursor-pointer"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/10 text-[#F8FAFC] hover:border-rose-400/50 hover:text-rose-300 transition cursor-pointer"
             >
               <LogOut className="h-4 w-4" />
             </button>
@@ -523,7 +520,7 @@ export function TrackerApp() {
 
       <main className="mx-auto max-w-6xl px-4 py-6">
         {dbSetupError && !loadingData && (
-          <div className="mb-6 noir-card rounded-[18px] border-l-4 border-l-amber-400 p-4 text-xs text-amber-200 flex items-center gap-2.5">
+          <div className="mb-6 liquid-content-card rounded-[20px] border-l-4 border-l-amber-400 p-4 text-xs text-amber-200 flex items-center gap-2.5">
             <AlertTriangle className="h-4 w-4 shrink-0 text-amber-400" />
             <span>{dbSetupError}</span>
           </div>
@@ -531,79 +528,30 @@ export function TrackerApp() {
 
         {activeTab === "tracker" && (
           <div className="space-y-5">
-            {/* Noir Search Pill */}
+            {/* Glass Search Capsule */}
             <div className="relative">
-              <Search className="absolute left-4 top-3.5 h-4 w-4 text-[#A1A1AA]" />
+              <Search className="absolute left-4 top-3.5 h-4 w-4 text-[#CBD5E1]" />
               <input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search #, title, LC #, or algorithm..."
-                className="w-full rounded-full border border-white/10 bg-[#1C1C20] pl-11 pr-10 py-3 text-sm text-[#F5F5F5] placeholder:text-[#6B6B73] focus:border-[#E50914] focus:shadow-[0_0_18px_rgba(229,9,20,0.2)] focus:outline-none transition"
+                className="w-full rounded-full border border-white/15 bg-[#121624]/85 pl-11 pr-10 py-3 text-sm text-[#F8FAFC] placeholder:text-[#8492A6] focus:border-[#38BDF8] focus:shadow-[0_0_18px_rgba(56,189,248,0.22)] focus:outline-none transition"
               />
               {search && (
                 <button
                   type="button"
                   onClick={() => setSearch("")}
-                  className="absolute right-3.5 top-3 rounded-full p-1 text-[#6B6B73] hover:text-white cursor-pointer"
+                  className="absolute right-3.5 top-3 rounded-full p-1 text-[#8492A6] hover:text-white cursor-pointer"
                 >
                   <X className="h-4 w-4" />
                 </button>
               )}
             </div>
 
-            {/* Noir Hero Card (Next Unsolved) */}
-            {nextUnsolved && !search && (
-              <div className="noir-card rounded-[26px] border border-[#E50914]/40 bg-gradient-to-br from-[#E50914]/20 via-[#151518] to-[#0F0F12] p-6 space-y-4">
-                <div className="flex items-center gap-2">
-                  <span className="h-2 w-2 rounded-full bg-[#FF1E2D] noir-live-dot" />
-                  <span className="text-[11px] font-bold uppercase tracking-widest text-[#FF1E2D]">
-                    NEXT UP • #{nextUnsolved.id}
-                  </span>
-                </div>
-
-                <h1 className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-[#F5F5F5]">
-                  {nextUnsolved.title}
-                </h1>
-
-                <div className="flex flex-wrap gap-2">
-                  <span className="rounded-full border border-white/10 bg-[#1C1C20] px-3 py-1 text-[11px] font-semibold text-[#F5F5F5]">
-                    {nextUnsolved.phase_tab}
-                  </span>
-                  <DifficultyChip difficulty={nextUnsolved.difficulty} />
-                </div>
-
-                {nextUnsolved.how_related && (
-                  <p className="max-w-3xl text-xs sm:text-sm text-[#A1A1AA] line-clamp-2">
-                    {nextUnsolved.how_related}
-                  </p>
-                )}
-
-                <div className="flex flex-wrap gap-3 pt-1">
-                  <button
-                    type="button"
-                    onClick={() => setDrawerProblemId(nextUnsolved.id)}
-                    className="inline-flex items-center gap-2 rounded-[15px] bg-[#E50914] hover:bg-[#FF1E2D] active:scale-[0.98] px-5 py-2.5 text-xs font-semibold text-white noir-red-glow transition cursor-pointer"
-                  >
-                    <Play className="h-3.5 w-3.5 fill-current" />
-                    Start Solving
-                  </button>
-                  <a
-                    href={nextUnsolved.practice_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-[15px] border border-white/15 bg-[#1C1C20] hover:border-white/30 px-5 py-2.5 text-xs font-semibold text-[#F5F5F5] transition"
-                  >
-                    Open {nextUnsolved.platform}
-                    <ExternalLink className="h-3.5 w-3.5" />
-                  </a>
-                </div>
-              </div>
-            )}
-
-            {/* Phases */}
-            <div className="space-y-2.5">
-              <div className="font-display text-sm font-bold tracking-tight text-[#F5F5F5]">
+            {/* Phases Strip */}
+            <div className="space-y-2">
+              <div className="font-display text-sm font-bold text-[#F8FAFC]">
                 Phases
               </div>
               <div className="flex flex-wrap gap-2">
@@ -614,10 +562,10 @@ export function TrackerApp() {
                       key={tab}
                       type="button"
                       onClick={() => setPhaseFilter(tab)}
-                      className={`rounded-full px-4 py-1.5 text-xs font-semibold transition cursor-pointer ${
+                      className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-all duration-200 cursor-pointer ${
                         selected
-                          ? "bg-[#E50914]/20 border border-[#E50914]/70 text-[#FF1E2D]"
-                          : "border border-white/10 bg-[#151518] text-[#A1A1AA] hover:text-white"
+                          ? "bg-[#38BDF8]/20 border border-[#38BDF8] text-[#F8FAFC] shadow-[0_0_14px_rgba(56,189,248,0.25)]"
+                          : "border border-white/10 bg-[#121624]/80 text-[#CBD5E1] hover:text-white"
                       }`}
                     >
                       {tab}
@@ -629,7 +577,7 @@ export function TrackerApp() {
 
             {/* Filter Pills */}
             <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-              <NoirSelect
+              <LiquidSelect
                 value={diffFilter}
                 onChange={setDiffFilter}
                 options={[
@@ -639,7 +587,7 @@ export function TrackerApp() {
                   ["Hard", "Hard"],
                 ]}
               />
-              <NoirSelect
+              <LiquidSelect
                 value={sourceFilter}
                 onChange={setSourceFilter}
                 options={[
@@ -648,7 +596,7 @@ export function TrackerApp() {
                   ["Related LC", "Related LC"],
                 ]}
               />
-              <NoirSelect
+              <LiquidSelect
                 value={statusFilter}
                 onChange={setStatusFilter}
                 options={[
@@ -659,7 +607,7 @@ export function TrackerApp() {
                   ["Due for Revision", "Due"],
                 ]}
               />
-              <NoirSelect
+              <LiquidSelect
                 value={readinessFilter}
                 onChange={setReadinessFilter}
                 options={[
@@ -671,7 +619,7 @@ export function TrackerApp() {
             </div>
 
             <div className="flex items-center justify-between">
-              <h2 className="font-display text-base font-bold text-[#F5F5F5]">
+              <h2 className="font-display text-base font-bold text-[#F8FAFC]">
                 Problems ({filteredProblems.length})
               </h2>
               {hasFilters && (
@@ -685,14 +633,14 @@ export function TrackerApp() {
                     setReadinessFilter("All");
                     setStatusFilter("All");
                   }}
-                  className="text-xs font-bold text-[#FF1E2D] hover:text-white cursor-pointer"
+                  className="text-xs font-bold text-[#38BDF8] hover:text-white cursor-pointer"
                 >
-                  Reset ›
+                  Reset
                 </button>
               )}
             </div>
 
-            {/* Noir Problem Cards */}
+            {/* ContentCards List */}
             <div className="space-y-2.5">
               {filteredProblems.map((p) => {
                 const prog = progressMap.get(p.id);
@@ -702,21 +650,21 @@ export function TrackerApp() {
                   p.difficulty === "Easy"
                     ? "bg-emerald-400"
                     : p.difficulty === "Hard"
-                      ? "bg-[#FF5722]"
+                      ? "bg-rose-400"
                       : "bg-amber-400";
 
                 return (
                   <div
                     key={p.id}
                     id={`problem-row-${p.id}`}
-                    className="noir-card rounded-[18px] px-4 py-3 flex items-center gap-3 hover:border-white/20 transition"
+                    className="liquid-content-card rounded-[22px] px-4 py-3 flex items-center gap-3 hover:border-white/20 transition"
                   >
                     <button
                       type="button"
                       onClick={() => setDrawerProblemId(p.id)}
-                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] border border-white/10 bg-[#1C1C20] font-mono text-xs font-bold cursor-pointer"
+                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] border border-white/10 bg-[#0C0F1A] font-mono text-xs font-bold cursor-pointer"
                     >
-                      <span className={solved ? "text-emerald-400" : "text-[#A1A1AA]"}>
+                      <span className={solved ? "text-emerald-400" : "text-[#CBD5E1]"}>
                         #{p.id}
                       </span>
                     </button>
@@ -725,11 +673,11 @@ export function TrackerApp() {
                       <button
                         type="button"
                         onClick={() => setDrawerProblemId(p.id)}
-                        className="text-left text-sm font-bold text-[#F5F5F5] hover:text-[#FF1E2D] transition cursor-pointer"
+                        className="text-left text-sm font-bold text-[#F8FAFC] hover:text-[#38BDF8] transition cursor-pointer"
                       >
                         {p.title}
                       </button>
-                      <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-[#A1A1AA]">
+                      <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-[#CBD5E1]">
                         <span className={`h-2 w-2 rounded-full ${diffDot}`} />
                         <span className="truncate">
                           {p.sub_pattern} • {p.difficulty}
@@ -753,7 +701,7 @@ export function TrackerApp() {
                       target="_blank"
                       rel="noopener noreferrer"
                       title={`Open ${p.platform}`}
-                      className="rounded-full p-2 text-[#A1A1AA] hover:text-white transition"
+                      className="rounded-full p-2 text-[#CBD5E1] hover:text-white transition"
                     >
                       <ExternalLink className="h-4 w-4" />
                     </a>
@@ -765,7 +713,7 @@ export function TrackerApp() {
                       className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition active:scale-95 cursor-pointer ${
                         solved
                           ? "border-emerald-400 bg-emerald-500/20 text-emerald-400"
-                          : "border-white/15 bg-transparent text-[#6B6B73] hover:border-white/30"
+                          : "border-white/20 bg-transparent text-[#8492A6] hover:border-white/35"
                       }`}
                     >
                       {solved ? (
@@ -783,22 +731,24 @@ export function TrackerApp() {
 
         {activeTab === "revision" && (
           <div className="space-y-4">
-            <div className="flex items-center gap-2.5">
-              <span className="h-2 w-2 rounded-full bg-[#FF1E2D] noir-live-dot" />
-              <h2 className="font-display text-lg font-bold text-[#F5F5F5]">
-                Due for Revision ({dueProblems.length})
-              </h2>
-            </div>
+            <h2 className="font-display text-lg font-bold text-[#F8FAFC]">
+              Due for Revision ({dueProblems.length})
+            </h2>
 
             {dueProblems.length === 0 ? (
-              <div className="noir-card rounded-[24px] py-14 px-6 flex flex-col items-center text-center">
-                <div className="flex h-16 w-16 items-center justify-center rounded-full border border-white/15 bg-[#1C1C20] text-emerald-400 shadow-[0_0_24px_rgba(16,185,129,0.2)] mb-4">
-                  <Verified className="h-8 w-8" />
-                </div>
-                <h3 className="font-display text-xl font-bold text-[#F5F5F5]">
-                  ALL CAUGHT UP
+              <div className="liquid-content-card rounded-[28px] py-14 px-6 flex flex-col items-center text-center">
+                <LiquidGlass
+                  radius={999}
+                  tint={0.12}
+                  scale={24}
+                  className="mb-4 flex h-18 w-18 items-center justify-center border border-white/25"
+                >
+                  <Verified className="h-8 w-8 text-emerald-400" />
+                </LiquidGlass>
+                <h3 className="font-display text-xl font-bold text-[#F8FAFC]">
+                  All caught up
                 </h3>
-                <p className="mt-1 text-xs text-[#A1A1AA]">
+                <p className="mt-1 text-xs text-[#CBD5E1]">
                   No overdue spaced-repetition reviews right now.
                 </p>
               </div>
@@ -809,17 +759,17 @@ export function TrackerApp() {
                   return (
                     <div
                       key={p.id}
-                      className="noir-card rounded-[22px] border-l-4 border-l-[#E50914] p-5 space-y-3"
+                      className="liquid-content-card rounded-[24px] border-l-4 border-l-rose-400 p-5 space-y-3"
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div>
-                          <div className="text-[11px] font-bold uppercase tracking-wider text-[#FF1E2D]">
+                          <div className="text-[11px] font-bold uppercase tracking-wider text-rose-300">
                             #{p.id} • {p.phase_tab}
                           </div>
                           <button
                             type="button"
                             onClick={() => setDrawerProblemId(p.id)}
-                            className="mt-1 text-left font-display text-base font-bold text-[#F5F5F5] hover:text-[#FF1E2D] cursor-pointer"
+                            className="mt-1 text-left font-display text-base font-bold text-[#F8FAFC] hover:text-[#38BDF8] cursor-pointer"
                           >
                             {p.title}
                           </button>
@@ -828,7 +778,7 @@ export function TrackerApp() {
                           href={p.practice_url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="shrink-0 inline-flex items-center gap-1 rounded-full border border-white/10 bg-[#1C1C20] px-3 py-1 text-xs font-semibold text-[#F5F5F5]"
+                          className="shrink-0 inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-semibold text-[#F8FAFC]"
                         >
                           {p.platform}
                           <ExternalLink className="h-3 w-3" />
@@ -836,7 +786,7 @@ export function TrackerApp() {
                       </div>
 
                       {prog.mistake_notes && (
-                        <div className="rounded-[12px] border border-white/10 bg-[#1C1C20] px-3.5 py-2.5 text-xs text-[#A1A1AA]">
+                        <div className="rounded-[14px] border border-white/10 bg-[#0C0F1A] px-3.5 py-2.5 text-xs text-[#CBD5E1] line-clamp-3">
                           {prog.mistake_notes}
                         </div>
                       )}
@@ -846,10 +796,10 @@ export function TrackerApp() {
                           (c) => {
                             const col =
                               c === "struggled"
-                                ? "border-[#FF1E2D]/55 bg-[#E50914]/15 text-[#FF1E2D]"
+                                ? "border-rose-400/50 bg-rose-500/15 text-rose-200"
                                 : c === "effort"
-                                  ? "border-amber-400/55 bg-amber-500/15 text-amber-300"
-                                  : "border-emerald-400/55 bg-emerald-500/15 text-emerald-300";
+                                  ? "border-amber-400/50 bg-amber-500/15 text-amber-200"
+                                  : "border-emerald-400/50 bg-emerald-500/15 text-emerald-200";
                             return (
                               <button
                                 key={c}
@@ -899,20 +849,20 @@ export function TrackerApp() {
         )}
       </main>
 
-      {/* Floating Liquid Glass Pill Navbar */}
+      {/* Floating Liquid Glass Capsule Navbar */}
       <nav className="fixed bottom-4 left-1/2 z-40 w-[min(92vw,420px)] -translate-x-1/2">
         <LiquidGlass
-          radius={32}
-          tint={0.08}
-          scale={28}
-          bevelDepth={12}
+          radius={999}
+          tint={0.1}
+          scale={32}
+          bevelDepth={14}
           aberration={3}
-          className="border border-white/15 bg-[#151518]/75 p-1.5 shadow-[0_14px_34px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.2)]"
+          className="border border-white/25 p-1.5 shadow-[0_14px_38px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.35)]"
         >
           <div className="relative grid grid-cols-4 h-14">
-            {/* Sliding Red Highlight */}
+            {/* Sliding Liquid Bubble */}
             <div
-              className="absolute top-0.5 bottom-0.5 w-[calc(25%-4px)] left-0.5 rounded-[24px] bg-[#E50914]/20 border border-[#E50914]/50 shadow-[0_0_20px_rgba(229,9,20,0.3)] transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)]"
+              className="absolute top-0.5 bottom-0.5 w-[calc(25%-4px)] left-0.5 rounded-full bg-gradient-to-br from-[#38BDF8]/30 to-white/15 border border-white/40 shadow-[0_0_18px_rgba(56,189,248,0.28)] transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)]"
               style={{ transform: `translateX(${activeNavIndex * 100}%)` }}
             />
 
@@ -926,7 +876,7 @@ export function TrackerApp() {
                     ? CalendarClock
                     : t.id === "focus"
                       ? Play
-                      : UserIcon;
+                      : BarChart3;
 
               return (
                 <button
@@ -937,19 +887,19 @@ export function TrackerApp() {
                 >
                   <div
                     className={`relative transition-transform duration-200 ${
-                      active ? "-translate-y-0.5 scale-110 text-[#FF1E2D]" : "text-[#6B6B73]"
+                      active ? "-translate-y-0.5 scale-110 text-white" : "text-[#94A3B8]"
                     }`}
                   >
                     <Icon className="h-5 w-5" />
                     {badge > 0 && (
-                      <span className="absolute -right-2.5 -top-1.5 rounded-full bg-[#E50914] px-1.5 py-0.2 text-[9px] font-bold text-white shadow-[0_0_8px_rgba(229,9,20,0.6)]">
+                      <span className="absolute -right-2.5 -top-1.5 rounded-full bg-rose-500 px-1.5 py-0.2 text-[9px] font-bold text-white">
                         {badge}
                       </span>
                     )}
                   </div>
                   <span
                     className={`text-[10px] font-semibold ${
-                      active ? "text-[#FF1E2D]" : "text-[#6B6B73]"
+                      active ? "text-white" : "text-[#94A3B8]"
                     }`}
                   >
                     {t.label}
@@ -984,21 +934,7 @@ export function TrackerApp() {
   );
 }
 
-function DifficultyChip({ difficulty }: { difficulty: string }) {
-  const cls =
-    difficulty === "Easy"
-      ? "text-emerald-300 bg-emerald-500/15 border-emerald-500/35"
-      : difficulty === "Hard"
-        ? "text-[#FF7043] bg-[#FF5722]/15 border-[#FF5722]/35"
-        : "text-amber-300 bg-amber-500/15 border-amber-500/35";
-  return (
-    <span className={`rounded-full border px-3 py-1 text-[11px] font-semibold ${cls}`}>
-      {difficulty}
-    </span>
-  );
-}
-
-function NoirSelect({
+function LiquidSelect({
   value,
   onChange,
   options,
@@ -1014,12 +950,12 @@ function NoirSelect({
       onChange={(e) => onChange(e.target.value)}
       className={`rounded-full border px-3.5 py-2 text-xs font-semibold focus:outline-none transition cursor-pointer ${
         active
-          ? "border-[#E50914]/60 bg-[#E50914]/15 text-[#FF1E2D]"
-          : "border-white/10 bg-[#151518] text-[#F5F5F5]"
+          ? "border-[#38BDF8] bg-[#38BDF8]/15 text-[#38BDF8]"
+          : "border-white/15 bg-[#121624]/85 text-[#F8FAFC]"
       }`}
     >
       {options.map(([val, label]) => (
-        <option key={val} value={val} className="bg-[#1C1C20] text-[#F5F5F5]">
+        <option key={val} value={val} className="bg-[#0C0F1A] text-[#F8FAFC]">
           {label}
         </option>
       ))}

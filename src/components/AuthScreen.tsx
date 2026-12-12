@@ -54,23 +54,22 @@ export function AuthScreen() {
 
   return (
     <div className="min-h-screen flex items-center justify-center px-4">
-      <div className="w-full max-w-md noir-card rounded-[24px] p-7 border border-[#E50914]/35">
+      <div className="w-full max-w-md liquid-content-card rounded-[28px] p-7 border border-[#38BDF8]/30">
         <div className="mb-6">
-          <div className="font-display text-xs font-bold tracking-[0.2em] text-[#FF1E2D] uppercase">
+          <div className="text-[11px] font-bold tracking-[0.18em] text-[#38BDF8] uppercase">
             DSA TRACKER
           </div>
-          <h1 className="mt-1.5 font-display text-2xl font-bold tracking-tight text-[#F5F5F5]">
-            SIGN IN TO SYNC
+          <h1 className="mt-1.5 font-display text-2xl font-bold tracking-tight text-[#F8FAFC]">
+            Sign in to sync
           </h1>
-          <p className="mt-1 text-xs text-[#A1A1AA]">
+          <p className="mt-1 text-xs text-[#CBD5E1]">
             214 Ordered Problems • Web &amp; Mobile Live Sync
           </p>
         </div>
 
-        {/* Segmented Toggle */}
-        <div className="relative grid grid-cols-2 rounded-full bg-[#1C1C20] p-1 mb-5 border border-white/10">
+        <div className="relative grid grid-cols-2 rounded-full bg-[#0C0F1A] p-1 mb-5 border border-white/10">
           <div
-            className={`absolute top-1 bottom-1 w-[calc(50%-4px)] rounded-full bg-[#E50914]/20 border border-[#E50914]/60 shadow-[0_0_14px_rgba(229,9,20,0.25)] transition-transform duration-300 ease-out ${
+            className={`absolute top-1 bottom-1 w-[calc(50%-4px)] rounded-full bg-[#38BDF8]/20 border border-[#38BDF8]/55 shadow-[0_0_14px_rgba(56,189,248,0.25)] transition-transform duration-300 ease-out ${
               mode === "magic" ? "translate-x-[calc(100%+4px)]" : "translate-x-0"
             }`}
           />
@@ -82,7 +81,7 @@ export function AuthScreen() {
               setMessage(null);
             }}
             className={`relative z-10 rounded-full py-2 text-xs font-semibold transition cursor-pointer ${
-              mode === "password" ? "text-white" : "text-[#A1A1AA]"
+              mode === "password" ? "text-white" : "text-[#94A3B8]"
             }`}
           >
             Password
@@ -95,7 +94,7 @@ export function AuthScreen() {
               setMessage(null);
             }}
             className={`relative z-10 rounded-full py-2 text-xs font-semibold transition cursor-pointer ${
-              mode === "magic" ? "text-white" : "text-[#A1A1AA]"
+              mode === "magic" ? "text-white" : "text-[#94A3B8]"
             }`}
           >
             Magic Link
@@ -104,29 +103,29 @@ export function AuthScreen() {
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-[11px] font-bold uppercase tracking-wider text-[#A1A1AA] mb-1.5">
+            <label className="block text-[11px] font-bold uppercase tracking-wider text-[#CBD5E1] mb-1.5">
               Email
             </label>
             <div className="relative">
-              <Mail className="absolute left-3.5 top-3 h-4 w-4 text-[#6B6B73]" />
+              <Mail className="absolute left-3.5 top-3 h-4 w-4 text-[#8492A6]" />
               <input
                 type="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="w-full rounded-[14px] border border-white/10 bg-[#1C1C20] pl-10 pr-3 py-2.5 text-sm text-[#F5F5F5] placeholder:text-[#6B6B73] focus:border-[#E50914] focus:shadow-[0_0_15px_rgba(229,9,20,0.2)] focus:outline-none transition"
+                className="w-full rounded-[16px] border border-white/10 bg-[#0C0F1A] pl-10 pr-3 py-2.5 text-sm text-[#F8FAFC] placeholder:text-[#64748B] focus:border-[#38BDF8] focus:shadow-[0_0_15px_rgba(56,189,248,0.2)] focus:outline-none transition"
               />
             </div>
           </div>
 
           {mode === "password" && (
             <div>
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#A1A1AA] mb-1.5">
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#CBD5E1] mb-1.5">
                 Password
               </label>
               <div className="relative">
-                <Lock className="absolute left-3.5 top-3 h-4 w-4 text-[#6B6B73]" />
+                <Lock className="absolute left-3.5 top-3 h-4 w-4 text-[#8492A6]" />
                 <input
                   type="password"
                   required
@@ -134,20 +133,20 @@ export function AuthScreen() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full rounded-[14px] border border-white/10 bg-[#1C1C20] pl-10 pr-3 py-2.5 text-sm text-[#F5F5F5] placeholder:text-[#6B6B73] focus:border-[#E50914] focus:shadow-[0_0_15px_rgba(229,9,20,0.2)] focus:outline-none transition"
+                  className="w-full rounded-[16px] border border-white/10 bg-[#0C0F1A] pl-10 pr-3 py-2.5 text-sm text-[#F8FAFC] placeholder:text-[#64748B] focus:border-[#38BDF8] focus:shadow-[0_0_15px_rgba(56,189,248,0.2)] focus:outline-none transition"
                 />
               </div>
             </div>
           )}
 
           {error && (
-            <div className="rounded-[14px] border border-[#FF1E2D]/40 bg-[#E50914]/15 px-3.5 py-2.5 text-xs text-[#FFB4AA]">
+            <div className="rounded-[14px] border border-rose-400/40 bg-rose-500/15 px-3.5 py-2.5 text-xs text-rose-200">
               {error}
             </div>
           )}
 
           {message && (
-            <div className="rounded-[14px] border border-emerald-500/40 bg-emerald-500/15 px-3.5 py-2.5 text-xs text-emerald-300">
+            <div className="rounded-[14px] border border-emerald-400/40 bg-emerald-500/15 px-3.5 py-2.5 text-xs text-emerald-200">
               {message}
             </div>
           )}
@@ -155,7 +154,7 @@ export function AuthScreen() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full flex items-center justify-center gap-2 rounded-[15px] bg-[#E50914] hover:bg-[#FF1E2D] active:scale-[0.98] disabled:opacity-50 text-white font-semibold py-2.5 text-sm noir-red-glow transition cursor-pointer"
+            className="w-full flex items-center justify-center gap-2 rounded-full bg-[#38BDF8] hover:bg-[#7DD3FC] active:scale-[0.98] disabled:opacity-50 text-slate-950 font-bold py-2.5 text-sm liquid-glow transition cursor-pointer"
           >
             {mode === "magic" ? (
               <>
@@ -184,7 +183,7 @@ export function AuthScreen() {
                 setError(null);
                 setMessage(null);
               }}
-              className="text-xs text-[#A1A1AA] hover:text-white transition cursor-pointer"
+              className="text-xs text-[#CBD5E1] hover:text-white transition cursor-pointer"
             >
               {isSignUp
                 ? "Already have an account? Sign in"

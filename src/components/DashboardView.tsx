@@ -97,17 +97,17 @@ export function DashboardView({
 
   return (
     <div className="space-y-5">
-      {/* Noir Profile Header Card */}
-      <div className="noir-card rounded-[24px] p-6 space-y-5">
+      {/* Header Card */}
+      <div className="liquid-content-card rounded-[28px] p-6 space-y-5">
         <div className="flex items-center gap-4">
-          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#E50914] to-[#FF1E2D] font-display text-2xl font-bold text-white noir-red-glow">
+          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#38BDF8] to-[#0284C7] font-display text-2xl font-bold text-slate-950 liquid-glow">
             {initial}
           </div>
           <div className="min-w-0">
-            <h2 className="font-display text-xl font-bold tracking-tight text-[#F5F5F5]">
-              YOUR PROGRESS
+            <h2 className="font-display text-xl font-bold tracking-tight text-[#F8FAFC]">
+              Your Progress
             </h2>
-            <p className="truncate text-xs text-[#A1A1AA]">
+            <p className="truncate text-xs text-[#CBD5E1]">
               {userEmail || "Striver A2Z + Exhaustive Related LeetCode"}
             </p>
           </div>
@@ -119,7 +119,7 @@ export function DashboardView({
           <StatTile
             label="Due"
             value={String(stats.due)}
-            accent={stats.due > 0 ? "red" : "default"}
+            accent={stats.due > 0 ? "rose" : "default"}
           />
         </div>
       </div>
@@ -140,15 +140,15 @@ export function DashboardView({
           label="Due Review"
           value={String(stats.due)}
           sub="Spaced Rep"
-          accent={stats.due > 0 ? "red" : "default"}
+          accent={stats.due > 0 ? "rose" : "default"}
         />
       </div>
 
       {/* Daily Goal & Streak + Export */}
       <div className="grid gap-4 lg:grid-cols-3">
-        <div className="lg:col-span-2 noir-card rounded-[22px] p-5 space-y-3">
+        <div className="lg:col-span-2 liquid-content-card rounded-[26px] p-5 space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[#A1A1AA]">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[#94A3B8]">
               Daily Target &amp; Streak
             </span>
             <div className="flex items-center gap-1.5">
@@ -163,25 +163,25 @@ export function DashboardView({
                   setGoalInput(String(n));
                   if (n !== dailyGoal) onUpdateDailyGoal(n);
                 }}
-                className="w-14 rounded-[12px] border border-white/10 bg-[#1C1C20] px-2 py-1 text-center text-xs text-[#F5F5F5] focus:border-[#E50914] focus:outline-none"
+                className="w-14 rounded-full border border-white/15 bg-[#0C0F1A] px-2 py-1 text-center text-xs text-[#F8FAFC] focus:border-[#38BDF8] focus:outline-none"
               />
-              <span className="text-xs text-[#6B6B73]">/day</span>
+              <span className="text-xs text-[#8492A6]">/day</span>
             </div>
           </div>
 
           <div className="flex items-center justify-between">
-            <span className="font-display text-lg font-bold text-[#F5F5F5]">
+            <span className="font-display text-lg font-bold text-[#F8FAFC]">
               {todaySolved} / {dailyGoal} solved today
             </span>
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#F5F5F5]">
-              <Flame className="h-4 w-4 text-[#FF1E2D]" />
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#F8FAFC]">
+              <Flame className="h-4 w-4 text-[#38BDF8]" />
               {currentStreak}d (best {longestStreak}d)
             </span>
           </div>
 
-          <div className="h-2 w-full overflow-hidden rounded-full bg-[#1C1C20]">
+          <div className="h-2 w-full overflow-hidden rounded-full bg-[#0C0F1A] border border-white/10">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-[#E50914] to-[#FF1E2D] shadow-[0_0_10px_rgba(229,9,20,0.5)] transition-all duration-500"
+              className="h-full rounded-full bg-gradient-to-r from-[#38BDF8] to-[#10B981] shadow-[0_0_10px_rgba(56,189,248,0.5)] transition-all duration-500"
               style={{
                 width: `${Math.min(100, Math.round((todaySolved / Math.max(1, dailyGoal)) * 100))}%`,
               }}
@@ -189,15 +189,15 @@ export function DashboardView({
           </div>
         </div>
 
-        <div className="noir-card rounded-[22px] p-5 flex flex-col justify-between space-y-3">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-[#A1A1AA]">
+        <div className="liquid-content-card rounded-[26px] p-5 flex flex-col justify-between space-y-3">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-[#94A3B8]">
             Backup Progress
           </span>
           <div className="grid grid-cols-2 gap-2.5">
             <button
               type="button"
               onClick={() => exportBackupXlsx(problems, progressMap)}
-              className="inline-flex items-center justify-center gap-1.5 rounded-[15px] border border-white/10 bg-[#1C1C20] hover:border-white/25 py-2.5 text-xs font-semibold text-[#F5F5F5] transition cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/15 bg-white/10 hover:bg-white/15 py-2.5 text-xs font-semibold text-[#F8FAFC] transition cursor-pointer"
             >
               <FileSpreadsheet className="h-3.5 w-3.5 text-emerald-400" />
               Export .xlsx
@@ -205,27 +205,27 @@ export function DashboardView({
             <button
               type="button"
               onClick={() => exportBackupJson(problems, progressMap, sessions)}
-              className="inline-flex items-center justify-center gap-1.5 rounded-[15px] border border-white/10 bg-[#1C1C20] hover:border-white/25 py-2.5 text-xs font-semibold text-[#F5F5F5] transition cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/15 bg-white/10 hover:bg-white/15 py-2.5 text-xs font-semibold text-[#F8FAFC] transition cursor-pointer"
             >
-              <FileJson className="h-3.5 w-3.5 text-[#FF1E2D]" />
+              <FileJson className="h-3.5 w-3.5 text-[#38BDF8]" />
               Export .json
             </button>
           </div>
         </div>
       </div>
 
-      {/* Red-Ramp Activity Heatmap */}
-      <div className="noir-card rounded-[22px] p-5">
+      {/* Luminous Cyan Activity Heatmap */}
+      <div className="liquid-content-card rounded-[26px] p-5">
         <div className="flex items-center justify-between mb-3.5">
-          <h3 className="text-[11px] font-bold uppercase tracking-wider text-[#A1A1AA]">
+          <h3 className="text-[11px] font-bold uppercase tracking-wider text-[#94A3B8]">
             Activity Heatmap (Last 18 Weeks)
           </h3>
-          <div className="flex items-center gap-1.5 text-[11px] text-[#6B6B73]">
+          <div className="flex items-center gap-1.5 text-[11px] text-[#8492A6]">
             <span>Less</span>
-            <span className="h-3 w-3 rounded-[3px] bg-[#1C1C20]" />
-            <span className="h-3 w-3 rounded-[3px] bg-[#E50914]/35" />
-            <span className="h-3 w-3 rounded-[3px] bg-[#E50914]/70" />
-            <span className="h-3 w-3 rounded-[3px] bg-[#FF1E2D] shadow-[0_0_6px_rgba(255,30,45,0.6)]" />
+            <span className="h-3 w-3 rounded-[4px] bg-[#0C0F1A]" />
+            <span className="h-3 w-3 rounded-[4px] bg-[#38BDF8]/35" />
+            <span className="h-3 w-3 rounded-[4px] bg-[#38BDF8]/70" />
+            <span className="h-3 w-3 rounded-[4px] bg-[#38BDF8] shadow-[0_0_6px_rgba(56,189,248,0.6)]" />
             <span>More</span>
           </div>
         </div>
@@ -233,17 +233,17 @@ export function DashboardView({
           {heatmapDays.map((d) => {
             const bg =
               d.count === 0
-                ? "bg-[#1C1C20]"
+                ? "bg-[#0C0F1A]"
                 : d.count === 1
-                  ? "bg-[#E50914]/35"
+                  ? "bg-[#38BDF8]/35"
                   : d.count <= 3
-                    ? "bg-[#E50914]/70"
-                    : "bg-[#FF1E2D] shadow-[0_0_6px_rgba(255,30,45,0.55)]";
+                    ? "bg-[#38BDF8]/70"
+                    : "bg-[#38BDF8] shadow-[0_0_6px_rgba(56,189,248,0.55)]";
             return (
               <div
                 key={d.date}
                 title={`${d.date}: ${d.count} actions`}
-                className={`h-3.5 w-3.5 rounded-[3px] ${bg}`}
+                className={`h-3.5 w-3.5 rounded-[4px] ${bg}`}
               />
             );
           })}
@@ -251,15 +251,15 @@ export function DashboardView({
       </div>
 
       {/* Topic Progress */}
-      <div className="noir-card rounded-[22px] overflow-hidden">
+      <div className="liquid-content-card rounded-[26px] overflow-hidden">
         <div className="px-5 py-3.5 border-b border-white/10">
-          <h3 className="text-[11px] font-bold uppercase tracking-wider text-[#A1A1AA]">
+          <h3 className="text-[11px] font-bold uppercase tracking-wider text-[#94A3B8]">
             Topic &amp; Difficulty Progress
           </h3>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-white/10 bg-[#1C1C20]/60 text-[#A1A1AA]">
+            <thead className="border-b border-white/10 bg-[#0C0F1A]/60 text-[#94A3B8]">
               <tr>
                 <th className="px-4 py-2.5 font-semibold">Topic Tab</th>
                 <th className="px-4 py-2.5 font-semibold">Solved</th>
@@ -275,10 +275,10 @@ export function DashboardView({
                   row.total > 0 ? Math.round((row.solved / row.total) * 100) : 0;
                 return (
                   <tr key={row.tab} className="hover:bg-white/[0.02]">
-                    <td className="px-4 py-3 font-semibold text-[#F5F5F5]">
+                    <td className="px-4 py-3 font-semibold text-[#F8FAFC]">
                       {row.tab}
                     </td>
-                    <td className="px-4 py-3 text-[#A1A1AA]">
+                    <td className="px-4 py-3 text-[#CBD5E1]">
                       {row.solved} / {row.total}
                     </td>
                     <td className="px-4 py-3 text-emerald-400">
@@ -287,18 +287,18 @@ export function DashboardView({
                     <td className="px-4 py-3 text-amber-400">
                       {row.medium.solved}/{row.medium.total}
                     </td>
-                    <td className="px-4 py-3 text-[#FF7043]">
+                    <td className="px-4 py-3 text-rose-400">
                       {row.hard.solved}/{row.hard.total}
                     </td>
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-2">
-                        <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#1C1C20]">
+                        <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#0C0F1A]">
                           <div
-                            className="h-full rounded-full bg-gradient-to-r from-[#E50914] to-[#FF1E2D]"
+                            className="h-full rounded-full bg-gradient-to-r from-[#38BDF8] to-[#10B981]"
                             style={{ width: `${pct}%` }}
                           />
                         </div>
-                        <span className="w-9 text-right text-[#A1A1AA]">
+                        <span className="w-9 text-right text-[#CBD5E1]">
                           {pct}%
                         </span>
                       </div>
@@ -323,26 +323,26 @@ function StatTile({
   label: string;
   value: string;
   sub?: string;
-  accent?: "default" | "emerald" | "amber" | "red";
+  accent?: "default" | "emerald" | "amber" | "rose";
 }) {
   const valueColor =
     accent === "emerald"
       ? "text-emerald-400"
       : accent === "amber"
         ? "text-amber-400"
-        : accent === "red"
-          ? "text-[#FF1E2D]"
-          : "text-[#F5F5F5]";
+        : accent === "rose"
+          ? "text-rose-400"
+          : "text-[#F8FAFC]";
 
   return (
-    <div className="rounded-[18px] border border-white/10 bg-[#1C1C20]/70 p-4">
-      <div className="text-[10px] font-bold uppercase tracking-wider text-[#A1A1AA]">
+    <div className="rounded-[22px] border border-white/10 bg-[#0C0F1A]/75 p-4">
+      <div className="text-[10px] font-bold uppercase tracking-wider text-[#94A3B8]">
         {label}
       </div>
       <div className={`mt-1 font-display text-2xl font-bold ${valueColor}`}>
         {value}
       </div>
-      {sub && <div className="mt-0.5 text-[11px] text-[#6B6B73]">{sub}</div>}
+      {sub && <div className="mt-0.5 text-[11px] text-[#8492A6]">{sub}</div>}
     </div>
   );
 }
