@@ -1,7 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import type { User } from "@supabase/supabase-js";
 import problemsFallback from "@/data/problems.json";
+import { supabase, isSupabaseConfigured } from "@/lib/supabase";
 import {
   Confidence,
   PHASE_TABS,
@@ -16,6 +18,7 @@ import {
   isDueForRevision,
   todayDateString,
 } from "@/lib/dsa-utils";
+import { AuthScreen } from "./AuthScreen";
 import { ConfidenceModal } from "./ConfidenceModal";
 import { ProblemDrawer } from "./ProblemDrawer";
 import { FocusMode } from "./FocusMode";
@@ -26,6 +29,7 @@ import {
   CalendarClock,
   Timer,
   BarChart3,
+  LogOut,
   Search,
   ExternalLink,
   CheckCircle2,
@@ -33,16 +37,15 @@ import {
   Lock,
   Unlock,
   FileText,
-  Database,
+  AlertTriangle,
 } from "lucide-react";
 
 type NavTab = "tracker" | "revision" | "focus" | "dashboard";
 
-const LS_PROGRESS = "dsa_local_progress_v1";
-const LS_SESSIONS = "dsa_local_sessions_v1";
-const LS_GOAL = "dsa_local_goal_v1";
-
 export function TrackerApp() {
+  const [user, setUser] = useState<User | null>(null);
+  const [authChecked, setAuthChecked] = useState(false);
+
   const [problems, setProblems] = useState<Problem[]>(
     problemsFallback as Problem[]
   );
@@ -52,6 +55,7 @@ export function TrackerApp() {
   const [sessions, setSessions] = useState<StudySession[]>([]);
   const [dailyGoal, setDailyGoal] = useState<number>(3);
   const [loadingData, setLoadingData] = useState(true);
+  const [dbSetupError, setDbSetupError] = useState<string | null>(null);
 
   const [activeTab, setActiveTab] = useState<NavTab>("tracker");
   const [search, setSearch] = useState("");
@@ -65,39 +69,139 @@ export function TrackerApp() {
   const [drawerProblemId, setDrawerProblemId] = useState<number | null>(null);
   const [confidenceTarget, setConfidenceTarget] = useState<Problem | null>(null);
 
-  const loadFromLocalBrowser = useCallback(() => {
+  useEffect(() => {
+    if (!isSupabaseConfigured) {
+      setAuthChecked(true);
+      setLoadingData(false);
+      return;
+    }
+
+    supabase.auth.getSession().then(({ data }) => {
+      setUser(data.session?.user ?? null);
+      setAuthChecked(true);
+    });
+
+    const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => {
+      setUser(session?.user ?? null);
+    });
+    return () => sub.subscription.unsubscribe();
+  }, []);
+
+  const loadData = useCallback(async (uid: string) => {
+    setLoadingData(true);
+    setDbSetupError(null);
     try {
-      const rawProg = localStorage.getItem(LS_PROGRESS);
-      if (rawProg) {
-        const arr = JSON.parse(rawProg) as UserProgress[];
+      const [probRes, progRes, sessRes, setRes] = await Promise.all([
+        supabase.from("problems").select("*").order("id", { ascending: true }),
+        supabase.from("user_progress").select("*").eq("user_id", uid),
+        supabase
+          .from("study_sessions")
+          .select("*")
+          .eq("user_id", uid)
+          .order("session_date", { ascending: false }),
+        supabase
+          .from("user_settings")
+          .select("*")
+          .eq("user_id", uid)
+          .maybeSingle(),
+      ]);
+
+      if (probRes.error) {
+        setDbSetupError(probRes.error.message);
+      } else if (probRes.data && probRes.data.length > 0) {
+        setProblems(probRes.data as Problem[]);
+      }
+
+      if (!progRes.error && progRes.data) {
         const map = new Map<number, UserProgress>();
-        for (const r of arr) map.set(r.problem_id, r);
+        for (const row of progRes.data as UserProgress[]) {
+          map.set(row.problem_id, row);
+        }
         setProgressMap(map);
       }
-      const rawSess = localStorage.getItem(LS_SESSIONS);
-      if (rawSess) setSessions(JSON.parse(rawSess) as StudySession[]);
-      const rawGoal = localStorage.getItem(LS_GOAL);
-      if (rawGoal) setDailyGoal(Number(rawGoal) || 3);
-    } catch {
-      // ignore malformed local cache
+
+      if (!sessRes.error && sessRes.data) {
+        setSessions(sessRes.data as StudySession[]);
+      }
+
+      if (!setRes.error && setRes.data?.daily_goal) {
+        setDailyGoal(setRes.data.daily_goal);
+      }
+    } finally {
+      setLoadingData(false);
     }
   }, []);
 
-  const loadData = useCallback(() => {
-    setLoadingData(true);
-    loadFromLocalBrowser();
-    setLoadingData(false);
-  }, [loadFromLocalBrowser]);
-
   useEffect(() => {
-    loadData();
-  }, [loadData]);
+    if (!user) return;
+    loadData(user.id);
+
+    const channel = supabase
+      .channel(`dsa-sync-${user.id}`)
+      .on(
+        "postgres_changes",
+        {
+          event: "*",
+          schema: "public",
+          table: "user_progress",
+          filter: `user_id=eq.${user.id}`,
+        },
+        (payload) => {
+          if (payload.eventType === "DELETE") {
+            const oldRow = payload.old as Partial<UserProgress>;
+            if (oldRow.problem_id) {
+              setProgressMap((prev) => {
+                const next = new Map(prev);
+                next.delete(oldRow.problem_id!);
+                return next;
+              });
+            }
+          } else if (payload.new) {
+            const row = payload.new as UserProgress;
+            setProgressMap((prev) => {
+              const next = new Map(prev);
+              next.set(row.problem_id, row);
+              return next;
+            });
+          }
+        }
+      )
+      .on(
+        "postgres_changes",
+        {
+          event: "*",
+          schema: "public",
+          table: "study_sessions",
+          filter: `user_id=eq.${user.id}`,
+        },
+        (payload) => {
+          if (payload.new) {
+            const row = payload.new as StudySession;
+            setSessions((prev) => {
+              const filtered = prev.filter(
+                (s) => s.session_date !== row.session_date
+              );
+              return [row, ...filtered].sort((a, b) =>
+                b.session_date.localeCompare(a.session_date)
+              );
+            });
+          }
+        }
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
+  }, [user, loadData]);
 
   const bumpStudySession = useCallback(
     async (deltaSolved: number, deltaAttempted: number, deltaSec: number) => {
+      if (!user) return;
       const today = todayDateString();
       const existing = sessions.find((s) => s.session_date === today);
       const nextRow: StudySession = {
+        user_id: user.id,
         session_date: today,
         problems_solved: Math.max(
           0,
@@ -113,22 +217,24 @@ export function TrackerApp() {
         ),
       };
 
-      const nextList = [
+      setSessions((prev) => [
         nextRow,
-        ...sessions.filter((s) => s.session_date !== today),
-      ];
-      setSessions(nextList);
-      try {
-        localStorage.setItem(LS_SESSIONS, JSON.stringify(nextList));
-      } catch {}
+        ...prev.filter((s) => s.session_date !== today),
+      ]);
+
+      await supabase
+        .from("study_sessions")
+        .upsert(nextRow, { onConflict: "user_id,session_date" });
     },
-    [sessions]
+    [user, sessions]
   );
 
   const upsertProgress = useCallback(
     async (problemId: number, patch: Partial<UserProgress>) => {
+      if (!user) return;
       const existing = progressMap.get(problemId);
       const merged: UserProgress = {
+        user_id: user.id,
         problem_id: problemId,
         attempted: existing?.attempted ?? false,
         solved: existing?.solved ?? false,
@@ -142,17 +248,17 @@ export function TrackerApp() {
         ...patch,
       };
 
-      const next = new Map(progressMap);
-      next.set(problemId, merged);
-      setProgressMap(next);
-      try {
-        localStorage.setItem(
-          LS_PROGRESS,
-          JSON.stringify(Array.from(next.values()))
-        );
-      } catch {}
+      setProgressMap((prev) => {
+        const next = new Map(prev);
+        next.set(problemId, merged);
+        return next;
+      });
+
+      await supabase
+        .from("user_progress")
+        .upsert(merged, { onConflict: "user_id,problem_id" });
     },
-    [progressMap]
+    [user, progressMap]
   );
 
   const handleToggleAttempted = useCallback(
@@ -243,12 +349,19 @@ export function TrackerApp() {
     [progressMap, upsertProgress, bumpStudySession]
   );
 
-  const handleUpdateDailyGoal = useCallback(async (goal: number) => {
-    setDailyGoal(goal);
-    try {
-      localStorage.setItem(LS_GOAL, String(goal));
-    } catch {}
-  }, []);
+  const handleUpdateDailyGoal = useCallback(
+    async (goal: number) => {
+      if (!user) return;
+      setDailyGoal(goal);
+      await supabase
+        .from("user_settings")
+        .upsert(
+          { user_id: user.id, daily_goal: goal },
+          { onConflict: "user_id" }
+        );
+    },
+    [user]
+  );
 
   const handleJumpToProblem = useCallback((id: number) => {
     setActiveTab("tracker");
@@ -340,6 +453,18 @@ export function TrackerApp() {
     statusFilter,
   ]);
 
+  if (!authChecked) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-zinc-950 text-xs text-zinc-500">
+        Loading session...
+      </div>
+    );
+  }
+
+  if (!user) {
+    return <AuthScreen />;
+  }
+
   const solvedCount = problems.filter(
     (p) => progressMap.get(p.id)?.solved
   ).length;
@@ -362,7 +487,7 @@ export function TrackerApp() {
                 DSA Practice Tracker
               </div>
               <div className="text-[11px] text-zinc-400">
-                {solvedCount} / {problems.length || 214} solved
+                {solvedCount} / {problems.length || 214} solved • Live Sync
               </div>
             </div>
           </div>
@@ -395,14 +520,33 @@ export function TrackerApp() {
             />
           </nav>
 
-          <div className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-900 px-2.5 py-1.5 text-xs text-zinc-400">
-            <Database className="h-3.5 w-3.5 text-emerald-400" />
-            <span>{loadingData ? "Loading..." : "Browser Local"}</span>
+          <div className="flex items-center gap-2.5">
+            <span className="hidden sm:inline text-xs text-zinc-500">
+              {user.email}
+            </span>
+            <button
+              type="button"
+              onClick={() => supabase.auth.signOut()}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-900 hover:border-zinc-700 px-2.5 py-1.5 text-xs text-zinc-300 transition cursor-pointer"
+            >
+              <LogOut className="h-3.5 w-3.5" />
+              Sign Out
+            </button>
           </div>
         </div>
       </header>
 
       <main className="mx-auto max-w-7xl px-4 py-6">
+        {dbSetupError && !loadingData && (
+          <div className="mb-6 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-xs text-amber-200 space-y-1.5">
+            <div className="flex items-center gap-2 font-semibold">
+              <AlertTriangle className="h-4 w-4" />
+              Supabase Sync Warning
+            </div>
+            <p className="text-amber-200/80">{dbSetupError}</p>
+          </div>
+        )}
+
         {activeTab === "tracker" && (
           <div className="space-y-4">
             {/* Phase Tabs */}
