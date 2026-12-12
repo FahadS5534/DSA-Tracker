@@ -9,13 +9,14 @@ import {
   isDueForRevision,
   todayDateString,
 } from "@/lib/dsa-utils";
-import { Download, Flame, Target, FileSpreadsheet, FileJson } from "lucide-react";
+import { Flame, FileSpreadsheet, FileJson } from "lucide-react";
 
 interface DashboardViewProps {
   problems: Problem[];
   progressMap: Map<number, UserProgress>;
   sessions: StudySession[];
   dailyGoal: number;
+  userEmail?: string | null;
   onUpdateDailyGoal: (goal: number) => Promise<void>;
 }
 
@@ -24,6 +25,7 @@ export function DashboardView({
   progressMap,
   sessions,
   dailyGoal,
+  userEmail,
   onUpdateDailyGoal,
 }: DashboardViewProps) {
   const [goalInput, setGoalInput] = useState(String(dailyGoal));
@@ -54,14 +56,10 @@ export function DashboardView({
         return { total: sub.length, solved: done };
       };
       const phaseSolved = list.filter((p) => progressMap.get(p.id)?.solved).length;
-      const phaseAttempted = list.filter(
-        (p) => progressMap.get(p.id)?.attempted
-      ).length;
       return {
         tab,
         total: list.length,
         solved: phaseSolved,
-        attempted: phaseAttempted,
         easy: countDiff("Easy"),
         medium: countDiff("Medium"),
         hard: countDiff("Hard"),
@@ -79,7 +77,6 @@ export function DashboardView({
     [sessions]
   );
 
-  // Build 18-week (126-day) activity heatmap grid
   const heatmapDays = useMemo(() => {
     const sessionMap = new Map<string, number>();
     for (const s of sessions) {
@@ -96,25 +93,63 @@ export function DashboardView({
     return days;
   }, [sessions]);
 
+  const initial = userEmail?.trim() ? userEmail.trim()[0].toUpperCase() : "D";
+
   return (
-    <div className="space-y-6">
-      {/* Top KPI Cards */}
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-        <KpiCard label="Total Problems" value={String(stats.total)} sub="208 LC + 6 GFG" />
-        <KpiCard label="Striver Refreshers" value={String(stats.striverTotal)} sub="Core A2Z Anchors" />
-        <KpiCard label="Related LeetCode" value={String(stats.relatedTotal)} sub="Twists & Patterns" />
-        <KpiCard label="Attempted" value={String(stats.attempted)} sub="Marked ✓" accent="sky" />
-        <KpiCard label="Solved" value={`${stats.solved} (${stats.pct}%)`} sub={`${stats.total - stats.solved} remaining`} accent="emerald" />
-        <KpiCard label="Due for Revision" value={String(stats.due)} sub="Spaced Repetition" accent={stats.due > 0 ? "amber" : "default"} />
+    <div className="space-y-5">
+      {/* Noir Profile Header Card */}
+      <div className="noir-card rounded-[24px] p-6 space-y-5">
+        <div className="flex items-center gap-4">
+          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#E50914] to-[#FF1E2D] font-display text-2xl font-bold text-white noir-red-glow">
+            {initial}
+          </div>
+          <div className="min-w-0">
+            <h2 className="font-display text-xl font-bold tracking-tight text-[#F5F5F5]">
+              YOUR PROGRESS
+            </h2>
+            <p className="truncate text-xs text-[#A1A1AA]">
+              {userEmail || "Striver A2Z + Exhaustive Related LeetCode"}
+            </p>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-3 gap-3">
+          <StatTile label="Solved" value={String(stats.solved)} accent="emerald" />
+          <StatTile label="Attempted" value={String(stats.attempted)} accent="amber" />
+          <StatTile
+            label="Due"
+            value={String(stats.due)}
+            accent={stats.due > 0 ? "red" : "default"}
+          />
+        </div>
       </div>
 
-      {/* Daily Goal + Streak + Export */}
+      {/* 6 KPI Cards */}
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+        <StatTile label="Total" value={String(stats.total)} sub="208 LC + 6 GFG" />
+        <StatTile
+          label="Completion"
+          value={`${stats.pct}%`}
+          sub={`${stats.total - stats.solved} left`}
+          accent="emerald"
+        />
+        <StatTile label="Striver A2Z" value={String(stats.striverTotal)} sub="Core Anchors" />
+        <StatTile label="Related LC" value={String(stats.relatedTotal)} sub="Twists & Patterns" />
+        <StatTile label="Attempted" value={String(stats.attempted)} sub="In Progress" accent="amber" />
+        <StatTile
+          label="Due Review"
+          value={String(stats.due)}
+          sub="Spaced Rep"
+          accent={stats.due > 0 ? "red" : "default"}
+        />
+      </div>
+
+      {/* Daily Goal & Streak + Export */}
       <div className="grid gap-4 lg:grid-cols-3">
-        <div className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-5 space-y-3">
+        <div className="lg:col-span-2 noir-card rounded-[22px] p-5 space-y-3">
           <div className="flex items-center justify-between">
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-zinc-400">
-              <Target className="h-4 w-4 text-emerald-400" />
-              Daily Target
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[#A1A1AA]">
+              Daily Target &amp; Streak
             </span>
             <div className="flex items-center gap-1.5">
               <input
@@ -128,20 +163,25 @@ export function DashboardView({
                   setGoalInput(String(n));
                   if (n !== dailyGoal) onUpdateDailyGoal(n);
                 }}
-                className="w-14 rounded-md border border-zinc-800 bg-zinc-950 px-2 py-1 text-center text-xs text-zinc-100"
+                className="w-14 rounded-[12px] border border-white/10 bg-[#1C1C20] px-2 py-1 text-center text-xs text-[#F5F5F5] focus:border-[#E50914] focus:outline-none"
               />
-              <span className="text-xs text-zinc-500">/day</span>
+              <span className="text-xs text-[#6B6B73]">/day</span>
             </div>
           </div>
-          <div className="flex items-baseline justify-between">
-            <span className="text-2xl font-bold text-zinc-100">
-              {todaySolved} / {dailyGoal}
+
+          <div className="flex items-center justify-between">
+            <span className="font-display text-lg font-bold text-[#F5F5F5]">
+              {todaySolved} / {dailyGoal} solved today
             </span>
-            <span className="text-xs text-zinc-400">solved today</span>
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#F5F5F5]">
+              <Flame className="h-4 w-4 text-[#FF1E2D]" />
+              {currentStreak}d (best {longestStreak}d)
+            </span>
           </div>
-          <div className="h-2 w-full overflow-hidden rounded-full bg-zinc-800">
+
+          <div className="h-2 w-full overflow-hidden rounded-full bg-[#1C1C20]">
             <div
-              className="h-full bg-emerald-500 transition-all"
+              className="h-full rounded-full bg-gradient-to-r from-[#E50914] to-[#FF1E2D] shadow-[0_0_10px_rgba(229,9,20,0.5)] transition-all duration-500"
               style={{
                 width: `${Math.min(100, Math.round((todaySolved / Math.max(1, dailyGoal)) * 100))}%`,
               }}
@@ -149,34 +189,15 @@ export function DashboardView({
           </div>
         </div>
 
-        <div className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-5 flex items-center justify-between">
-          <div>
-            <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">
-              <Flame className="h-4 w-4 text-amber-400" />
-              Consistency Streak
-            </div>
-            <div className="text-3xl font-bold text-zinc-100">
-              {currentStreak} <span className="text-sm font-normal text-zinc-400">days</span>
-            </div>
-          </div>
-          <div className="text-right">
-            <div className="text-xs text-zinc-500">Longest Streak</div>
-            <div className="text-lg font-semibold text-zinc-200">
-              {longestStreak} days
-            </div>
-          </div>
-        </div>
-
-        <div className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-5 flex flex-col justify-between">
-          <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-3">
-            <Download className="h-4 w-4 text-zinc-400" />
+        <div className="noir-card rounded-[22px] p-5 flex flex-col justify-between space-y-3">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-[#A1A1AA]">
             Backup Progress
-          </div>
+          </span>
           <div className="grid grid-cols-2 gap-2.5">
             <button
               type="button"
               onClick={() => exportBackupXlsx(problems, progressMap)}
-              className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-950 hover:border-zinc-700 py-2 text-xs font-medium text-zinc-200 transition cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 rounded-[15px] border border-white/10 bg-[#1C1C20] hover:border-white/25 py-2.5 text-xs font-semibold text-[#F5F5F5] transition cursor-pointer"
             >
               <FileSpreadsheet className="h-3.5 w-3.5 text-emerald-400" />
               Export .xlsx
@@ -184,27 +205,27 @@ export function DashboardView({
             <button
               type="button"
               onClick={() => exportBackupJson(problems, progressMap, sessions)}
-              className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-950 hover:border-zinc-700 py-2 text-xs font-medium text-zinc-200 transition cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 rounded-[15px] border border-white/10 bg-[#1C1C20] hover:border-white/25 py-2.5 text-xs font-semibold text-[#F5F5F5] transition cursor-pointer"
             >
-              <FileJson className="h-3.5 w-3.5 text-sky-400" />
+              <FileJson className="h-3.5 w-3.5 text-[#FF1E2D]" />
               Export .json
             </button>
           </div>
         </div>
       </div>
 
-      {/* Activity Heatmap */}
-      <div className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-5">
-        <div className="flex items-center justify-between mb-3">
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
+      {/* Red-Ramp Activity Heatmap */}
+      <div className="noir-card rounded-[22px] p-5">
+        <div className="flex items-center justify-between mb-3.5">
+          <h3 className="text-[11px] font-bold uppercase tracking-wider text-[#A1A1AA]">
             Activity Heatmap (Last 18 Weeks)
           </h3>
-          <div className="flex items-center gap-1.5 text-[11px] text-zinc-500">
+          <div className="flex items-center gap-1.5 text-[11px] text-[#6B6B73]">
             <span>Less</span>
-            <span className="h-3 w-3 rounded-xs bg-zinc-800" />
-            <span className="h-3 w-3 rounded-xs bg-emerald-900" />
-            <span className="h-3 w-3 rounded-xs bg-emerald-700" />
-            <span className="h-3 w-3 rounded-xs bg-emerald-500" />
+            <span className="h-3 w-3 rounded-[3px] bg-[#1C1C20]" />
+            <span className="h-3 w-3 rounded-[3px] bg-[#E50914]/35" />
+            <span className="h-3 w-3 rounded-[3px] bg-[#E50914]/70" />
+            <span className="h-3 w-3 rounded-[3px] bg-[#FF1E2D] shadow-[0_0_6px_rgba(255,30,45,0.6)]" />
             <span>More</span>
           </div>
         </div>
@@ -212,52 +233,52 @@ export function DashboardView({
           {heatmapDays.map((d) => {
             const bg =
               d.count === 0
-                ? "bg-zinc-800/80"
+                ? "bg-[#1C1C20]"
                 : d.count === 1
-                  ? "bg-emerald-900"
+                  ? "bg-[#E50914]/35"
                   : d.count <= 3
-                    ? "bg-emerald-700"
-                    : "bg-emerald-500";
+                    ? "bg-[#E50914]/70"
+                    : "bg-[#FF1E2D] shadow-[0_0_6px_rgba(255,30,45,0.55)]";
             return (
               <div
                 key={d.date}
                 title={`${d.date}: ${d.count} actions`}
-                className={`h-3.5 w-3.5 rounded-xs ${bg}`}
+                className={`h-3.5 w-3.5 rounded-[3px] ${bg}`}
               />
             );
           })}
         </div>
       </div>
 
-      {/* Per-Topic Breakdown Table */}
-      <div className="rounded-xl border border-zinc-800 bg-zinc-900/50 overflow-hidden">
-        <div className="px-5 py-3.5 border-b border-zinc-800">
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
-            Progress by Topic &amp; Difficulty
+      {/* Topic Progress */}
+      <div className="noir-card rounded-[22px] overflow-hidden">
+        <div className="px-5 py-3.5 border-b border-white/10">
+          <h3 className="text-[11px] font-bold uppercase tracking-wider text-[#A1A1AA]">
+            Topic &amp; Difficulty Progress
           </h3>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-zinc-800 bg-zinc-950/60 text-zinc-400">
+            <thead className="border-b border-white/10 bg-[#1C1C20]/60 text-[#A1A1AA]">
               <tr>
-                <th className="px-4 py-2.5 font-medium">Topic Tab</th>
-                <th className="px-4 py-2.5 font-medium">Solved</th>
-                <th className="px-4 py-2.5 font-medium">Easy</th>
-                <th className="px-4 py-2.5 font-medium">Medium</th>
-                <th className="px-4 py-2.5 font-medium">Hard</th>
-                <th className="px-4 py-2.5 font-medium w-48">Progress</th>
+                <th className="px-4 py-2.5 font-semibold">Topic Tab</th>
+                <th className="px-4 py-2.5 font-semibold">Solved</th>
+                <th className="px-4 py-2.5 font-semibold">Easy</th>
+                <th className="px-4 py-2.5 font-semibold">Medium</th>
+                <th className="px-4 py-2.5 font-semibold">Hard</th>
+                <th className="px-4 py-2.5 font-semibold w-48">Progress</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-zinc-800/70">
+            <tbody className="divide-y divide-white/5">
               {stats.byPhase.map((row) => {
                 const pct =
                   row.total > 0 ? Math.round((row.solved / row.total) * 100) : 0;
                 return (
-                  <tr key={row.tab} className="hover:bg-zinc-900/60">
-                    <td className="px-4 py-3 font-medium text-zinc-200">
+                  <tr key={row.tab} className="hover:bg-white/[0.02]">
+                    <td className="px-4 py-3 font-semibold text-[#F5F5F5]">
                       {row.tab}
                     </td>
-                    <td className="px-4 py-3 text-zinc-300">
+                    <td className="px-4 py-3 text-[#A1A1AA]">
                       {row.solved} / {row.total}
                     </td>
                     <td className="px-4 py-3 text-emerald-400">
@@ -266,18 +287,18 @@ export function DashboardView({
                     <td className="px-4 py-3 text-amber-400">
                       {row.medium.solved}/{row.medium.total}
                     </td>
-                    <td className="px-4 py-3 text-rose-400">
+                    <td className="px-4 py-3 text-[#FF7043]">
                       {row.hard.solved}/{row.hard.total}
                     </td>
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-2">
-                        <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-zinc-800">
+                        <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#1C1C20]">
                           <div
-                            className="h-full bg-emerald-500"
+                            className="h-full rounded-full bg-gradient-to-r from-[#E50914] to-[#FF1E2D]"
                             style={{ width: `${pct}%` }}
                           />
                         </div>
-                        <span className="w-9 text-right text-zinc-400">
+                        <span className="w-9 text-right text-[#A1A1AA]">
                           {pct}%
                         </span>
                       </div>
@@ -293,7 +314,7 @@ export function DashboardView({
   );
 }
 
-function KpiCard({
+function StatTile({
   label,
   value,
   sub,
@@ -301,23 +322,27 @@ function KpiCard({
 }: {
   label: string;
   value: string;
-  sub: string;
-  accent?: "default" | "emerald" | "sky" | "amber";
+  sub?: string;
+  accent?: "default" | "emerald" | "amber" | "red";
 }) {
   const valueColor =
     accent === "emerald"
       ? "text-emerald-400"
-      : accent === "sky"
-        ? "text-sky-400"
-        : accent === "amber"
-          ? "text-amber-400"
-          : "text-zinc-100";
+      : accent === "amber"
+        ? "text-amber-400"
+        : accent === "red"
+          ? "text-[#FF1E2D]"
+          : "text-[#F5F5F5]";
 
   return (
-    <div className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-4">
-      <div className="text-[11px] font-medium text-zinc-400">{label}</div>
-      <div className={`mt-1 text-xl font-bold ${valueColor}`}>{value}</div>
-      <div className="mt-0.5 text-[11px] text-zinc-500">{sub}</div>
+    <div className="rounded-[18px] border border-white/10 bg-[#1C1C20]/70 p-4">
+      <div className="text-[10px] font-bold uppercase tracking-wider text-[#A1A1AA]">
+        {label}
+      </div>
+      <div className={`mt-1 font-display text-2xl font-bold ${valueColor}`}>
+        {value}
+      </div>
+      {sub && <div className="mt-0.5 text-[11px] text-[#6B6B73]">{sub}</div>}
     </div>
   );
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { CONFIDENCE_OPTIONS, Confidence, Problem } from "@/lib/types";
-import { X, CalendarClock } from "lucide-react";
+import { X } from "lucide-react";
 
 interface ConfidenceModalProps {
   problem: Problem | null;
@@ -17,61 +17,66 @@ export function ConfidenceModal({
   if (!problem) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-xs px-4">
-      <div className="w-full max-w-md rounded-xl border border-zinc-800 bg-zinc-900 p-5 shadow-2xl">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-md px-4">
+      <div className="w-full max-w-md rounded-[26px] border border-white/15 bg-[#151518]/95 backdrop-blur-xl p-6 shadow-2xl">
+        <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-white/20" />
+
         <div className="flex items-start justify-between gap-3 mb-4">
           <div>
-            <div className="flex items-center gap-2 text-xs font-medium text-emerald-400 mb-1">
-              <CalendarClock className="h-3.5 w-3.5" />
-              Spaced Repetition Rating
+            <div className="flex items-center gap-2 mb-1.5">
+              <span className="rounded-full bg-[#E50914]/20 border border-[#E50914]/45 px-2.5 py-0.5 text-[11px] font-bold text-[#FF1E2D]">
+                #{problem.id}
+              </span>
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#FF1E2D]">
+                Spaced Repetition
+              </span>
             </div>
-            <h3 className="text-sm font-semibold text-zinc-100">
-              #{problem.id} — {problem.title}
+            <h3 className="font-display text-base font-bold text-[#F5F5F5]">
+              {problem.title}
             </h3>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-md p-1 text-zinc-400 hover:bg-zinc-800 hover:text-zinc-200 cursor-pointer"
+            className="rounded-full bg-[#1C1C20] border border-white/10 p-1.5 text-[#A1A1AA] hover:text-white cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        <p className="text-xs text-zinc-400 mb-4">
-          How cleanly did you solve this? Your next revision will be scheduled
-          automatically.
+        <p className="text-xs text-[#A1A1AA] mb-4">
+          Rate how cleanly you solved this to schedule your next revision.
         </p>
 
         <div className="space-y-2.5">
           {CONFIDENCE_OPTIONS.map((opt) => {
-            const colorClasses =
+            const accent =
               opt.value === "struggled"
-                ? "border-amber-500/30 hover:border-amber-400/60 hover:bg-amber-500/10"
+                ? "border-l-[#FF1E2D] hover:border-[#FF1E2D]/50"
                 : opt.value === "effort"
-                  ? "border-sky-500/30 hover:border-sky-400/60 hover:bg-sky-500/10"
-                  : "border-emerald-500/30 hover:border-emerald-400/60 hover:bg-emerald-500/10";
-            const badgeClasses =
+                  ? "border-l-amber-400 hover:border-amber-400/50"
+                  : "border-l-emerald-400 hover:border-emerald-400/50";
+            const badge =
               opt.value === "struggled"
-                ? "text-amber-300 bg-amber-500/15"
+                ? "text-[#FF1E2D] bg-[#E50914]/15 border-[#E50914]/40"
                 : opt.value === "effort"
-                  ? "text-sky-300 bg-sky-500/15"
-                  : "text-emerald-300 bg-emerald-500/15";
+                  ? "text-amber-300 bg-amber-500/15 border-amber-500/40"
+                  : "text-emerald-300 bg-emerald-500/15 border-emerald-500/40";
 
             return (
               <button
                 key={opt.value}
                 type="button"
                 onClick={() => onSelect(opt.value)}
-                className={`w-full flex items-center justify-between rounded-lg border bg-zinc-950/80 px-4 py-3 text-left transition cursor-pointer ${colorClasses}`}
+                className={`w-full flex items-center justify-between rounded-[16px] border border-white/10 border-l-4 bg-[#1C1C20] px-4 py-3.5 text-left active:scale-[0.98] transition cursor-pointer ${accent}`}
               >
-                <span className="text-sm font-medium text-zinc-100">
+                <span className="text-sm font-semibold text-[#F5F5F5]">
                   {opt.label}
                 </span>
                 <span
-                  className={`rounded-md px-2 py-0.5 text-xs font-medium ${badgeClasses}`}
+                  className={`rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${badge}`}
                 >
-                  {opt.sublabel}
+                  {opt.days} days
                 </span>
               </button>
             );

@@ -66,6 +66,12 @@ export function ProblemDrawer({
   if (!problem) return null;
 
   const prereq = getPrerequisiteState(problem, progressMap);
+  const diffColor =
+    problem.difficulty === "Easy"
+      ? "text-emerald-300 bg-emerald-500/15 border-emerald-500/35"
+      : problem.difficulty === "Hard"
+        ? "text-[#FF7043] bg-[#FF5722]/15 border-[#FF5722]/35"
+        : "text-amber-300 bg-amber-500/15 border-amber-500/35";
 
   async function handleSave() {
     if (!problem) return;
@@ -80,93 +86,101 @@ export function ProblemDrawer({
   }
 
   return (
-    <div className="fixed inset-0 z-40 flex justify-end bg-black/60 backdrop-blur-xs">
-      <div className="flex h-full w-full max-w-xl flex-col border-l border-zinc-800 bg-zinc-950 shadow-2xl">
+    <div className="fixed inset-0 z-50 flex justify-end bg-black/75 backdrop-blur-sm">
+      <div className="flex h-full w-full max-w-xl flex-col border-l border-white/10 bg-[#0A0A0C]/95 backdrop-blur-xl shadow-2xl">
         {/* Header */}
-        <div className="flex items-start justify-between gap-3 border-b border-zinc-800 px-5 py-4">
+        <div className="flex items-start justify-between gap-3 border-b border-white/10 px-6 py-4">
           <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-400 mb-1">
-              <span className="font-mono font-semibold text-zinc-200">
-                #{problem.id}
-              </span>
-              <span>•</span>
-              <span>{problem.phase_tab}</span>
-              <span>•</span>
-              <span className="truncate">{problem.sub_pattern}</span>
+            <div className="text-[11px] font-bold uppercase tracking-widest text-[#FF1E2D] mb-1">
+              #{problem.id} • {problem.phase_tab}
             </div>
-            <h2 className="text-base font-semibold text-zinc-100 leading-snug">
+            <h2 className="font-display text-xl font-bold uppercase tracking-tight text-[#F5F5F5] leading-snug">
               {problem.title}
             </h2>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-md p-1.5 text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100 cursor-pointer"
+            className="rounded-full bg-[#151518] border border-white/10 p-2 text-[#A1A1AA] hover:text-white cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
         {/* Scrollable body */}
-        <div className="flex-1 overflow-y-auto px-5 py-4 space-y-5">
-          {/* Quick Actions */}
+        <div className="flex-1 overflow-y-auto px-6 py-5 space-y-5">
+          {/* Overline Chips */}
           <div className="flex flex-wrap items-center gap-2">
-            <a
-              href={problem.practice_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 px-3 py-1.5 text-xs font-semibold text-zinc-950 transition"
-            >
-              Open on {problem.platform}
-              <ExternalLink className="h-3.5 w-3.5" />
-            </a>
-
-            <button
-              type="button"
-              onClick={() => onToggleAttempted(problem)}
-              className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition cursor-pointer ${
-                progress?.attempted
-                  ? "border-sky-500/40 bg-sky-500/15 text-sky-300"
-                  : "border-zinc-800 bg-zinc-900 text-zinc-300 hover:border-zinc-700"
-              }`}
-            >
-              {progress?.attempted ? (
-                <CheckCircle2 className="h-3.5 w-3.5" />
-              ) : (
-                <Circle className="h-3.5 w-3.5" />
-              )}
-              Attempted
-            </button>
-
-            <button
-              type="button"
-              onClick={() => onToggleSolved(problem)}
-              className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition cursor-pointer ${
-                progress?.solved
-                  ? "border-emerald-500/40 bg-emerald-500/15 text-emerald-300"
-                  : "border-zinc-800 bg-zinc-900 text-zinc-300 hover:border-zinc-700"
-              }`}
-            >
-              {progress?.solved ? (
-                <CheckCircle2 className="h-3.5 w-3.5" />
-              ) : (
-                <Circle className="h-3.5 w-3.5" />
-              )}
-              Solved
-            </button>
-
+            <span className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${diffColor}`}>
+              {problem.difficulty}
+            </span>
+            <span className="rounded-full border border-white/10 bg-[#1C1C20] px-2.5 py-0.5 text-[11px] font-medium text-[#F5F5F5]">
+              {problem.source}
+            </span>
+            <span className="rounded-full border border-white/10 bg-[#1C1C20] px-2.5 py-0.5 text-[11px] font-medium text-[#A1A1AA]">
+              {problem.sub_pattern}
+            </span>
             {(progress?.time_spent_sec ?? 0) > 0 && (
-              <span className="inline-flex items-center gap-1 rounded-lg border border-zinc-800 bg-zinc-900 px-2.5 py-1.5 text-xs text-zinc-400">
-                <Clock className="h-3.5 w-3.5" />
+              <span className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-[#1C1C20] px-2.5 py-0.5 text-[11px] text-[#A1A1AA]">
+                <Clock className="h-3 w-3" />
                 {formatDuration(progress!.time_spent_sec)}
               </span>
             )}
           </div>
 
+          {/* Primary Open + Attempted/Solved Actions */}
+          <div className="space-y-2.5">
+            <a
+              href={problem.practice_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full inline-flex items-center justify-center gap-2 rounded-[15px] bg-[#E50914] hover:bg-[#FF1E2D] px-4 py-2.5 text-sm font-semibold text-white noir-red-glow transition"
+            >
+              Open {problem.platform}
+              <ExternalLink className="h-4 w-4" />
+            </a>
+
+            <div className="grid grid-cols-2 gap-2.5">
+              <button
+                type="button"
+                onClick={() => onToggleAttempted(problem)}
+                className={`inline-flex items-center justify-center gap-2 rounded-[15px] border px-3 py-2 text-xs font-semibold transition cursor-pointer ${
+                  progress?.attempted
+                    ? "border-amber-400/50 bg-amber-500/15 text-amber-300"
+                    : "border-white/10 bg-[#1C1C20] text-[#F5F5F5] hover:border-white/20"
+                }`}
+              >
+                {progress?.attempted ? (
+                  <CheckCircle2 className="h-4 w-4" />
+                ) : (
+                  <Circle className="h-4 w-4" />
+                )}
+                {progress?.attempted ? "Attempted ✓" : "Mark Attempted"}
+              </button>
+
+              <button
+                type="button"
+                onClick={() => onToggleSolved(problem)}
+                className={`inline-flex items-center justify-center gap-2 rounded-[15px] border px-3 py-2 text-xs font-semibold transition cursor-pointer ${
+                  progress?.solved
+                    ? "border-emerald-400/50 bg-emerald-500/15 text-emerald-300"
+                    : "border-white/10 bg-[#1C1C20] text-[#F5F5F5] hover:border-white/20"
+                }`}
+              >
+                {progress?.solved ? (
+                  <CheckCircle2 className="h-4 w-4" />
+                ) : (
+                  <Circle className="h-4 w-4" />
+                )}
+                {progress?.solved ? "Solved ✓" : "Mark Solved"}
+              </button>
+            </div>
+          </div>
+
           {/* Prerequisite Guard */}
           {prereq.status === "locked" && (
-            <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-3">
-              <div className="flex items-center gap-2 text-xs font-medium text-amber-300 mb-2">
+            <div className="noir-card rounded-[20px] border-l-4 border-l-amber-400 p-4">
+              <div className="flex items-center gap-2 text-xs font-bold text-amber-300 mb-2">
                 <Lock className="h-3.5 w-3.5" />
                 Prerequisite Locked ({problem.readiness})
               </div>
@@ -176,7 +190,7 @@ export function ProblemDrawer({
                     key={pid}
                     type="button"
                     onClick={() => onJumpToProblem(pid)}
-                    className="rounded-md bg-amber-500/20 hover:bg-amber-500/30 px-2.5 py-1 text-xs font-medium text-amber-200 transition cursor-pointer"
+                    className="rounded-full bg-[#1C1C20] border border-amber-400/40 hover:bg-amber-500/20 px-3 py-1 text-xs font-semibold text-amber-300 transition cursor-pointer"
                   >
                     Jump to #{pid} →
                   </button>
@@ -186,32 +200,30 @@ export function ProblemDrawer({
           )}
 
           {prereq.status === "unlocked" && (
-            <div className="flex items-center gap-2 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-xs text-emerald-300">
+            <div className="noir-card rounded-[18px] border-l-4 border-l-emerald-400 px-4 py-3 flex items-center gap-2 text-xs font-semibold text-emerald-300">
               <Unlock className="h-3.5 w-3.5" />
               Prerequisites unlocked ({problem.readiness})
             </div>
           )}
 
           {/* How It Is Related */}
-          <div className="rounded-lg border border-zinc-800 bg-zinc-900/50 p-3.5">
-            <div className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-1">
-              How It Is Related
+          <div>
+            <SectionAccentHeading title="How It Is Related" />
+            <div className="mt-2 noir-card rounded-[20px] p-4">
+              <p className="text-sm text-[#A1A1AA] leading-relaxed">
+                {problem.how_related || "—"}
+              </p>
             </div>
-            <p className="text-sm text-zinc-200 leading-relaxed">
-              {problem.how_related || "—"}
-            </p>
           </div>
 
-          {/* Underlying Algorithm (Spoiler-Protected) */}
-          <div className="rounded-lg border border-zinc-800 bg-zinc-900/50 p-3.5">
-            <div className="flex items-center justify-between mb-1.5">
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
-                Underlying Algorithm / Prerequisite
-              </span>
+          {/* Underlying Algorithm (Animated Blur -> Sharp) */}
+          <div>
+            <div className="flex items-center justify-between">
+              <SectionAccentHeading title="Underlying Algorithm" />
               <button
                 type="button"
                 onClick={() => setRevealHint(!revealHint)}
-                className="inline-flex items-center gap-1 text-xs text-zinc-400 hover:text-zinc-200 cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#FF1E2D] hover:text-white transition cursor-pointer"
               >
                 {revealHint ? (
                   <>
@@ -224,34 +236,39 @@ export function ProblemDrawer({
                 )}
               </button>
             </div>
-            {revealHint ? (
-              <p className="text-sm text-emerald-300 font-medium">
+            <div className="mt-2 noir-card rounded-[20px] p-4 relative overflow-hidden">
+              <p
+                className={`text-sm font-semibold text-emerald-300 transition-all duration-300 ${
+                  revealHint ? "blur-0 opacity-100" : "blur-md opacity-60 select-none"
+                }`}
+              >
                 {problem.underlying_algo || "None"}
               </p>
-            ) : (
-              <p className="text-xs text-zinc-500 italic">
-                Hidden to keep your attempt blind. Click &ldquo;Reveal Hint&rdquo; if stuck.
-              </p>
-            )}
+              {!revealHint && (
+                <div className="absolute inset-0 flex items-center justify-start px-4">
+                  <span className="rounded-full border border-white/10 bg-[#1C1C20]/90 px-3 py-1 text-xs text-[#A1A1AA]">
+                    Tap Reveal Hint when ready
+                  </span>
+                </div>
+              )}
+            </div>
           </div>
 
-          {/* Spaced Repetition Confidence */}
+          {/* Spaced Repetition Segmented Control */}
           {progress?.solved && (
-            <div className="rounded-lg border border-zinc-800 bg-zinc-900/50 p-3.5">
+            <div>
               <div className="flex items-center justify-between mb-2">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
-                  Spaced Repetition
-                </span>
+                <SectionAccentHeading title="Spaced Repetition" />
                 {progress.next_review_at && (
-                  <span className="text-xs text-zinc-400">
-                    Next review:{" "}
-                    <strong className="text-zinc-200">
+                  <span className="text-xs text-[#A1A1AA]">
+                    Next:{" "}
+                    <strong className="text-[#F5F5F5]">
                       {new Date(progress.next_review_at).toLocaleDateString()}
                     </strong>
                   </span>
                 )}
               </div>
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid grid-cols-3 rounded-full bg-[#151518] p-1 border border-white/10">
                 {CONFIDENCE_OPTIONS.map((opt) => {
                   const active = progress.confidence === opt.value;
                   return (
@@ -259,14 +276,17 @@ export function ProblemDrawer({
                       key={opt.value}
                       type="button"
                       onClick={() => onRateConfidence(problem, opt.value)}
-                      className={`rounded-md border px-2 py-1.5 text-center text-xs font-medium transition cursor-pointer ${
+                      className={`rounded-full py-2 text-xs font-semibold transition cursor-pointer ${
                         active
-                          ? "border-emerald-500/60 bg-emerald-500/15 text-emerald-300"
-                          : "border-zinc-800 bg-zinc-950 text-zinc-400 hover:text-zinc-200"
+                          ? "bg-[#E50914]/20 border border-[#E50914]/60 text-white shadow-[0_0_12px_rgba(229,9,20,0.25)]"
+                          : "text-[#A1A1AA] hover:text-white"
                       }`}
                     >
-                      <div>{opt.value === "struggled" ? "Struggled" : opt.value === "effort" ? "Effort" : "Clean"}</div>
-                      <div className="text-[10px] opacity-75">{opt.days}d</div>
+                      {opt.value === "struggled"
+                        ? "Struggled 3d"
+                        : opt.value === "effort"
+                          ? "Effort 7d"
+                          : "Clean 21d"}
                     </button>
                   );
                 })}
@@ -274,51 +294,58 @@ export function ProblemDrawer({
             </div>
           )}
 
-          {/* Mistake Log */}
+          {/* Mistake Notes */}
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">
-              Mistake Log &amp; Key Takeaway
-            </label>
+            <SectionAccentHeading title="Mistake Notes" />
             <textarea
               rows={3}
               value={mistakeNotes}
               onChange={(e) => setMistakeNotes(e.target.value)}
-              placeholder='e.g., "Missed duplicate skip in 3Sum" or "Off-by-one in binary search upper bound"'
-              className="w-full rounded-lg border border-zinc-800 bg-zinc-900 p-3 text-sm text-zinc-100 placeholder:text-zinc-600 focus:border-emerald-500/60 focus:outline-none"
+              placeholder='e.g., "Missed duplicate skip in 3Sum"'
+              className="mt-2 w-full rounded-[16px] border border-white/10 bg-[#1C1C20] p-3.5 text-sm text-[#F5F5F5] placeholder:text-[#6B6B73] focus:border-[#E50914] focus:outline-none transition"
             />
           </div>
 
-          {/* Code Snippet */}
+          {/* Code */}
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">
-              Personal Solution Snippet
-            </label>
+            <SectionAccentHeading title="Code" />
             <textarea
               rows={8}
               value={codeSnippet}
               onChange={(e) => setCodeSnippet(e.target.value)}
-              placeholder="// Paste your clean solution or template here..."
-              className="w-full rounded-lg border border-zinc-800 bg-zinc-900 p-3 font-mono text-xs text-zinc-100 placeholder:text-zinc-600 focus:border-emerald-500/60 focus:outline-none"
+              placeholder="// Paste your clean solution..."
+              className="mt-2 w-full rounded-[16px] border border-white/10 bg-[#1C1C20] p-3.5 font-mono text-xs text-[#F5F5F5] placeholder:text-[#6B6B73] focus:border-[#E50914] focus:outline-none transition"
             />
           </div>
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-between border-t border-zinc-800 px-5 py-3 bg-zinc-950">
-          <span className="text-xs text-emerald-400">
+        <div className="flex items-center justify-between border-t border-white/10 px-6 py-3.5 bg-[#0A0A0C]">
+          <span className="text-xs font-medium text-emerald-400">
             {savedBanner ? "Saved & synced to Supabase" : ""}
           </span>
           <button
             type="button"
             disabled={saving}
             onClick={handleSave}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-100 hover:bg-white disabled:opacity-50 px-4 py-1.5 text-xs font-semibold text-zinc-950 transition cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-[15px] bg-[#E50914] hover:bg-[#FF1E2D] active:scale-[0.98] disabled:opacity-50 px-5 py-2 text-xs font-semibold text-white noir-red-glow transition cursor-pointer"
           >
             <Save className="h-3.5 w-3.5" />
             {saving ? "Saving..." : "Save Notes & Code"}
           </button>
         </div>
       </div>
+    </div>
+  );
+}
+
+function SectionAccentHeading({ title }: { title: string }) {
+  return (
+    <div className="inline-flex items-center gap-2">
+      <span className="h-4 w-1 rounded-full bg-[#E50914]" />
+      <span className="text-[11px] font-bold uppercase tracking-wider text-[#F5F5F5]">
+        {title}
+      </span>
     </div>
   );
 }

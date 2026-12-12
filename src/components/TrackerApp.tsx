@@ -24,23 +24,28 @@ import { ProblemDrawer } from "./ProblemDrawer";
 import { FocusMode } from "./FocusMode";
 import { DashboardView } from "./DashboardView";
 import {
-  Terminal,
   ListChecks,
   CalendarClock,
-  Timer,
-  BarChart3,
+  Play,
+  User as UserIcon,
   LogOut,
   Search,
   ExternalLink,
-  CheckCircle2,
-  Circle,
-  Lock,
-  Unlock,
-  FileText,
+  Check,
+  RefreshCw,
   AlertTriangle,
+  Verified,
+  X,
 } from "lucide-react";
 
 type NavTab = "tracker" | "revision" | "focus" | "dashboard";
+
+const NAV_TABS: { id: NavTab; label: string }[] = [
+  { id: "tracker", label: "Tracker" },
+  { id: "revision", label: "Due" },
+  { id: "focus", label: "Focus" },
+  { id: "dashboard", label: "Dashboard" },
+];
 
 export function TrackerApp() {
   const [user, setUser] = useState<User | null>(null);
@@ -56,11 +61,11 @@ export function TrackerApp() {
   const [dailyGoal, setDailyGoal] = useState<number>(3);
   const [loadingData, setLoadingData] = useState(true);
   const [dbSetupError, setDbSetupError] = useState<string | null>(null);
+  const [refreshSpin, setRefreshSpin] = useState(false);
 
   const [activeTab, setActiveTab] = useState<NavTab>("tracker");
   const [search, setSearch] = useState("");
   const [phaseFilter, setPhaseFilter] = useState<string>("All");
-  const [subPatternFilter, setSubPatternFilter] = useState<string>("All");
   const [diffFilter, setDiffFilter] = useState<string>("All");
   const [sourceFilter, setSourceFilter] = useState<string>("All");
   const [readinessFilter, setReadinessFilter] = useState<string>("All");
@@ -366,7 +371,6 @@ export function TrackerApp() {
   const handleJumpToProblem = useCallback((id: number) => {
     setActiveTab("tracker");
     setPhaseFilter("All");
-    setSubPatternFilter("All");
     setDiffFilter("All");
     setSourceFilter("All");
     setReadinessFilter("All");
@@ -379,16 +383,6 @@ export function TrackerApp() {
         ?.scrollIntoView({ behavior: "smooth", block: "center" });
     }, 80);
   }, []);
-
-  const subPatterns = useMemo(() => {
-    const set = new Set<string>();
-    for (const p of problems) {
-      if (phaseFilter === "All" || p.phase_tab === phaseFilter) {
-        set.add(p.sub_pattern);
-      }
-    }
-    return Array.from(set);
-  }, [problems, phaseFilter]);
 
   const dueProblems = useMemo(() => {
     return problems
@@ -408,8 +402,6 @@ export function TrackerApp() {
     const q = search.trim().toLowerCase();
     return problems.filter((p) => {
       if (phaseFilter !== "All" && p.phase_tab !== phaseFilter) return false;
-      if (subPatternFilter !== "All" && p.sub_pattern !== subPatternFilter)
-        return false;
       if (diffFilter !== "All" && p.difficulty !== diffFilter) return false;
       if (sourceFilter !== "All") {
         const isStriver = p.source.toLowerCase().includes("striver");
@@ -446,7 +438,6 @@ export function TrackerApp() {
     progressMap,
     search,
     phaseFilter,
-    subPatternFilter,
     diffFilter,
     sourceFilter,
     readinessFilter,
@@ -455,7 +446,7 @@ export function TrackerApp() {
 
   if (!authChecked) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-zinc-950 text-xs text-zinc-500">
+      <div className="min-h-screen flex items-center justify-center text-xs text-[#6B6B73]">
         Loading session...
       </div>
     );
@@ -468,365 +459,347 @@ export function TrackerApp() {
   const solvedCount = problems.filter(
     (p) => progressMap.get(p.id)?.solved
   ).length;
+  const nextUnsolved =
+    problems.find((p) => !progressMap.get(p.id)?.solved) ?? null;
   const drawerProblem =
     drawerProblemId !== null
       ? problems.find((p) => p.id === drawerProblemId) ?? null
       : null;
 
+  const activeNavIndex = NAV_TABS.findIndex((t) => t.id === activeTab);
+  const hasFilters =
+    phaseFilter !== "All" ||
+    diffFilter !== "All" ||
+    sourceFilter !== "All" ||
+    readinessFilter !== "All" ||
+    statusFilter !== "All" ||
+    search.length > 0;
+
   return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-100">
-      {/* Top Navbar */}
-      <header className="sticky top-0 z-30 border-b border-zinc-800/80 bg-zinc-950/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3">
+    <div className="min-h-screen pb-28">
+      {/* Noir Header */}
+      <header className="sticky top-0 z-30 border-b border-white/5 bg-[#0A0A0C]/80 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3.5">
           <div className="flex items-center gap-3">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">
-              <Terminal className="h-4 w-4" />
-            </div>
-            <div>
-              <div className="text-sm font-semibold text-zinc-100">
-                DSA Practice Tracker
-              </div>
-              <div className="text-[11px] text-zinc-400">
-                {solvedCount} / {problems.length || 214} solved • Live Sync
-              </div>
-            </div>
+            <span className="font-display text-base font-black tracking-[0.18em] text-[#FF1E2D]">
+              DSA TRACKER
+            </span>
+            <span className="hidden sm:inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#151518] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#A1A1AA]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#FF1E2D] noir-live-dot" />
+              {solvedCount} / {problems.length || 214} Solved
+            </span>
           </div>
 
-          <nav className="flex items-center gap-1 rounded-lg border border-zinc-800 bg-zinc-900/70 p-1">
-            <TabButton
-              active={activeTab === "tracker"}
-              onClick={() => setActiveTab("tracker")}
-              icon={<ListChecks className="h-3.5 w-3.5" />}
-              label="Tracker"
-            />
-            <TabButton
-              active={activeTab === "revision"}
-              onClick={() => setActiveTab("revision")}
-              icon={<CalendarClock className="h-3.5 w-3.5" />}
-              label="Due"
-              badge={dueProblems.length}
-            />
-            <TabButton
-              active={activeTab === "focus"}
-              onClick={() => setActiveTab("focus")}
-              icon={<Timer className="h-3.5 w-3.5" />}
-              label="Focus"
-            />
-            <TabButton
-              active={activeTab === "dashboard"}
-              onClick={() => setActiveTab("dashboard")}
-              icon={<BarChart3 className="h-3.5 w-3.5" />}
-              label="Dashboard"
-            />
-          </nav>
-
-          <div className="flex items-center gap-2.5">
-            <span className="hidden sm:inline text-xs text-zinc-500">
-              {user.email}
-            </span>
+          <div className="flex items-center gap-2">
             <button
               type="button"
-              onClick={() => supabase.auth.signOut()}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-900 hover:border-zinc-700 px-2.5 py-1.5 text-xs text-zinc-300 transition cursor-pointer"
+              title="Refresh"
+              onClick={() => {
+                setRefreshSpin(true);
+                loadData(user.id).finally(() =>
+                  setTimeout(() => setRefreshSpin(false), 500)
+                );
+              }}
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-[#151518] text-[#F5F5F5] hover:border-white/25 transition cursor-pointer"
             >
-              <LogOut className="h-3.5 w-3.5" />
-              Sign Out
+              <RefreshCw
+                className={`h-4 w-4 transition-transform duration-500 ${
+                  refreshSpin ? "rotate-[360deg]" : ""
+                }`}
+              />
+            </button>
+            <button
+              type="button"
+              title="Sign Out"
+              onClick={() => supabase.auth.signOut()}
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-[#151518] text-[#F5F5F5] hover:border-[#E50914]/50 hover:text-[#FF1E2D] transition cursor-pointer"
+            >
+              <LogOut className="h-4 w-4" />
             </button>
           </div>
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl px-4 py-6">
+      <main className="mx-auto max-w-6xl px-4 py-6">
         {dbSetupError && !loadingData && (
-          <div className="mb-6 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-xs text-amber-200 space-y-1.5">
-            <div className="flex items-center gap-2 font-semibold">
-              <AlertTriangle className="h-4 w-4" />
-              Supabase Sync Warning
-            </div>
-            <p className="text-amber-200/80">{dbSetupError}</p>
+          <div className="mb-6 noir-card rounded-[18px] border-l-4 border-l-amber-400 p-4 text-xs text-amber-200 flex items-center gap-2.5">
+            <AlertTriangle className="h-4 w-4 shrink-0 text-amber-400" />
+            <span>{dbSetupError}</span>
           </div>
         )}
 
         {activeTab === "tracker" && (
-          <div className="space-y-4">
-            {/* Phase Tabs */}
-            <div className="flex flex-wrap items-center gap-1.5">
-              {["All", ...PHASE_TABS].map((tab) => (
+          <div className="space-y-5">
+            {/* Noir Search Pill */}
+            <div className="relative">
+              <Search className="absolute left-4 top-3.5 h-4 w-4 text-[#A1A1AA]" />
+              <input
+                type="text"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Search #, title, LC #, or algorithm..."
+                className="w-full rounded-full border border-white/10 bg-[#1C1C20] pl-11 pr-10 py-3 text-sm text-[#F5F5F5] placeholder:text-[#6B6B73] focus:border-[#E50914] focus:shadow-[0_0_18px_rgba(229,9,20,0.2)] focus:outline-none transition"
+              />
+              {search && (
                 <button
-                  key={tab}
+                  type="button"
+                  onClick={() => setSearch("")}
+                  className="absolute right-3.5 top-3 rounded-full p-1 text-[#6B6B73] hover:text-white cursor-pointer"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              )}
+            </div>
+
+            {/* Noir Hero Card (Next Unsolved) */}
+            {nextUnsolved && !search && (
+              <div className="noir-card rounded-[26px] border border-[#E50914]/40 bg-gradient-to-br from-[#E50914]/20 via-[#151518] to-[#0F0F12] p-6 space-y-4">
+                <div className="flex items-center gap-2">
+                  <span className="h-2 w-2 rounded-full bg-[#FF1E2D] noir-live-dot" />
+                  <span className="text-[11px] font-bold uppercase tracking-widest text-[#FF1E2D]">
+                    NEXT UP • #{nextUnsolved.id}
+                  </span>
+                </div>
+
+                <h1 className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-[#F5F5F5]">
+                  {nextUnsolved.title}
+                </h1>
+
+                <div className="flex flex-wrap gap-2">
+                  <span className="rounded-full border border-white/10 bg-[#1C1C20] px-3 py-1 text-[11px] font-semibold text-[#F5F5F5]">
+                    {nextUnsolved.phase_tab}
+                  </span>
+                  <DifficultyChip difficulty={nextUnsolved.difficulty} />
+                </div>
+
+                {nextUnsolved.how_related && (
+                  <p className="max-w-3xl text-xs sm:text-sm text-[#A1A1AA] line-clamp-2">
+                    {nextUnsolved.how_related}
+                  </p>
+                )}
+
+                <div className="flex flex-wrap gap-3 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => setDrawerProblemId(nextUnsolved.id)}
+                    className="inline-flex items-center gap-2 rounded-[15px] bg-[#E50914] hover:bg-[#FF1E2D] active:scale-[0.98] px-5 py-2.5 text-xs font-semibold text-white noir-red-glow transition cursor-pointer"
+                  >
+                    <Play className="h-3.5 w-3.5 fill-current" />
+                    Start Solving
+                  </button>
+                  <a
+                    href={nextUnsolved.practice_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-[15px] border border-white/15 bg-[#1C1C20] hover:border-white/30 px-5 py-2.5 text-xs font-semibold text-[#F5F5F5] transition"
+                  >
+                    Open {nextUnsolved.platform}
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                </div>
+              </div>
+            )}
+
+            {/* Phases */}
+            <div className="space-y-2.5">
+              <div className="font-display text-sm font-bold tracking-tight text-[#F5F5F5]">
+                Phases
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {["All", ...PHASE_TABS].map((tab) => {
+                  const selected = phaseFilter === tab;
+                  return (
+                    <button
+                      key={tab}
+                      type="button"
+                      onClick={() => setPhaseFilter(tab)}
+                      className={`rounded-full px-4 py-1.5 text-xs font-semibold transition cursor-pointer ${
+                        selected
+                          ? "bg-[#E50914]/20 border border-[#E50914]/70 text-[#FF1E2D]"
+                          : "border border-white/10 bg-[#151518] text-[#A1A1AA] hover:text-white"
+                      }`}
+                    >
+                      {tab}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Filter Pills */}
+            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+              <NoirSelect
+                value={diffFilter}
+                onChange={setDiffFilter}
+                options={[
+                  ["All", "Diff: All"],
+                  ["Easy", "Easy"],
+                  ["Medium", "Medium"],
+                  ["Hard", "Hard"],
+                ]}
+              />
+              <NoirSelect
+                value={sourceFilter}
+                onChange={setSourceFilter}
+                options={[
+                  ["All", "Source: All"],
+                  ["Striver A2Z", "Striver A2Z"],
+                  ["Related LC", "Related LC"],
+                ]}
+              />
+              <NoirSelect
+                value={statusFilter}
+                onChange={setStatusFilter}
+                options={[
+                  ["All", "Status: All"],
+                  ["Todo", "Todo"],
+                  ["Attempted", "Attempted"],
+                  ["Solved", "Solved"],
+                  ["Due for Revision", "Due"],
+                ]}
+              />
+              <NoirSelect
+                value={readinessFilter}
+                onChange={setReadinessFilter}
+                options={[
+                  ["All", "Readiness: All"],
+                  ["Ready Now", "Ready Now"],
+                  ["Prerequisite Locked", "Prereq Locked"],
+                ]}
+              />
+            </div>
+
+            <div className="flex items-center justify-between">
+              <h2 className="font-display text-base font-bold text-[#F5F5F5]">
+                Problems ({filteredProblems.length})
+              </h2>
+              {hasFilters && (
+                <button
                   type="button"
                   onClick={() => {
-                    setPhaseFilter(tab);
-                    setSubPatternFilter("All");
+                    setSearch("");
+                    setPhaseFilter("All");
+                    setDiffFilter("All");
+                    setSourceFilter("All");
+                    setReadinessFilter("All");
+                    setStatusFilter("All");
                   }}
-                  className={`rounded-lg px-3 py-1.5 text-xs font-medium transition cursor-pointer ${
-                    phaseFilter === tab
-                      ? "bg-emerald-500 text-zinc-950 font-semibold"
-                      : "border border-zinc-800 bg-zinc-900/60 text-zinc-300 hover:border-zinc-700"
-                  }`}
+                  className="text-xs font-bold text-[#FF1E2D] hover:text-white cursor-pointer"
                 >
-                  {tab}
+                  Reset ›
                 </button>
-              ))}
+              )}
             </div>
 
-            {/* Search & Filters */}
-            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-6">
-              <div className="relative lg:col-span-2">
-                <Search className="absolute left-3 top-2.5 h-3.5 w-3.5 text-zinc-500" />
-                <input
-                  type="text"
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Search #, title, LC #, or algorithm..."
-                  className="w-full rounded-lg border border-zinc-800 bg-zinc-900 pl-8 pr-3 py-2 text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-emerald-500/60 focus:outline-none"
-                />
-              </div>
+            {/* Noir Problem Cards */}
+            <div className="space-y-2.5">
+              {filteredProblems.map((p) => {
+                const prog = progressMap.get(p.id);
+                const prereq = getPrerequisiteState(p, progressMap);
+                const solved = Boolean(prog?.solved);
+                const diffDot =
+                  p.difficulty === "Easy"
+                    ? "bg-emerald-400"
+                    : p.difficulty === "Hard"
+                      ? "bg-[#FF5722]"
+                      : "bg-amber-400";
 
-              <select
-                value={subPatternFilter}
-                onChange={(e) => setSubPatternFilter(e.target.value)}
-                className="rounded-lg border border-zinc-800 bg-zinc-900 px-2.5 py-2 text-xs text-zinc-200 focus:outline-none"
-              >
-                <option value="All">All Sub-Patterns</option>
-                {subPatterns.map((sp) => (
-                  <option key={sp} value={sp}>
-                    {sp}
-                  </option>
-                ))}
-              </select>
+                return (
+                  <div
+                    key={p.id}
+                    id={`problem-row-${p.id}`}
+                    className="noir-card rounded-[18px] px-4 py-3 flex items-center gap-3 hover:border-white/20 transition"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setDrawerProblemId(p.id)}
+                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] border border-white/10 bg-[#1C1C20] font-mono text-xs font-bold cursor-pointer"
+                    >
+                      <span className={solved ? "text-emerald-400" : "text-[#A1A1AA]"}>
+                        #{p.id}
+                      </span>
+                    </button>
 
-              <select
-                value={diffFilter}
-                onChange={(e) => setDiffFilter(e.target.value)}
-                className="rounded-lg border border-zinc-800 bg-zinc-900 px-2.5 py-2 text-xs text-zinc-200 focus:outline-none"
-              >
-                <option value="All">All Difficulties</option>
-                <option value="Easy">Easy</option>
-                <option value="Medium">Medium</option>
-                <option value="Hard">Hard</option>
-              </select>
+                    <div className="min-w-0 flex-1">
+                      <button
+                        type="button"
+                        onClick={() => setDrawerProblemId(p.id)}
+                        className="text-left text-sm font-bold text-[#F5F5F5] hover:text-[#FF1E2D] transition cursor-pointer"
+                      >
+                        {p.title}
+                      </button>
+                      <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-[#A1A1AA]">
+                        <span className={`h-2 w-2 rounded-full ${diffDot}`} />
+                        <span className="truncate">
+                          {p.sub_pattern} • {p.difficulty}
+                        </span>
+                        {prereq.status === "locked" && (
+                          <button
+                            type="button"
+                            onClick={() =>
+                              handleJumpToProblem(prereq.missingIds[0])
+                            }
+                            className="rounded-full border border-amber-400/40 bg-amber-500/15 px-2.5 py-0.5 text-[10.5px] font-semibold text-amber-300 hover:bg-amber-500/25 cursor-pointer"
+                          >
+                            Needs #{prereq.missingIds.join(", #")} (jump)
+                          </button>
+                        )}
+                      </div>
+                    </div>
 
-              <select
-                value={sourceFilter}
-                onChange={(e) => setSourceFilter(e.target.value)}
-                className="rounded-lg border border-zinc-800 bg-zinc-900 px-2.5 py-2 text-xs text-zinc-200 focus:outline-none"
-              >
-                <option value="All">All Sources</option>
-                <option value="Striver A2Z">Striver A2Z</option>
-                <option value="Related LC">Related LC</option>
-              </select>
+                    <a
+                      href={p.practice_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title={`Open ${p.platform}`}
+                      className="rounded-full p-2 text-[#A1A1AA] hover:text-white transition"
+                    >
+                      <ExternalLink className="h-4 w-4" />
+                    </a>
 
-              <div className="grid grid-cols-2 gap-2">
-                <select
-                  value={readinessFilter}
-                  onChange={(e) => setReadinessFilter(e.target.value)}
-                  className="rounded-lg border border-zinc-800 bg-zinc-900 px-2 py-2 text-xs text-zinc-200 focus:outline-none"
-                >
-                  <option value="All">Readiness</option>
-                  <option value="Ready Now">Ready Now</option>
-                  <option value="Prerequisite Locked">Prereq Locked</option>
-                </select>
-
-                <select
-                  value={statusFilter}
-                  onChange={(e) => setStatusFilter(e.target.value)}
-                  className="rounded-lg border border-zinc-800 bg-zinc-900 px-2 py-2 text-xs text-zinc-200 focus:outline-none"
-                >
-                  <option value="All">Status</option>
-                  <option value="Todo">Todo</option>
-                  <option value="Attempted">Attempted</option>
-                  <option value="Solved">Solved</option>
-                  <option value="Due for Revision">Due</option>
-                </select>
-              </div>
-            </div>
-
-            <div className="text-xs text-zinc-500">
-              Showing {filteredProblems.length} of {problems.length} problems
-              (ordered by Solve Order #)
-            </div>
-
-            {/* Problem Table */}
-            <div className="overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900/40">
-              <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs">
-                  <thead className="border-b border-zinc-800 bg-zinc-950/70 text-zinc-400">
-                    <tr>
-                      <th className="px-3 py-3 font-medium w-14">#</th>
-                      <th className="px-3 py-3 font-medium">Problem &amp; Pattern</th>
-                      <th className="px-3 py-3 font-medium w-24">Difficulty</th>
-                      <th className="px-3 py-3 font-medium w-36">Readiness</th>
-                      <th className="px-3 py-3 font-medium w-28">Practice</th>
-                      <th className="px-3 py-3 font-medium text-center w-20">Attempted</th>
-                      <th className="px-3 py-3 font-medium text-center w-20">Solved</th>
-                      <th className="px-3 py-3 font-medium text-center w-16">Notes</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-zinc-800/70">
-                    {filteredProblems.map((p) => {
-                      const prog = progressMap.get(p.id);
-                      const prereq = getPrerequisiteState(p, progressMap);
-                      const due = isDueForRevision(prog);
-
-                      return (
-                        <tr
-                          key={p.id}
-                          id={`problem-row-${p.id}`}
-                          className={`transition hover:bg-zinc-900/70 ${
-                            prog?.solved ? "bg-emerald-950/10" : ""
-                          }`}
-                        >
-                          <td className="px-3 py-3 font-mono font-semibold text-zinc-400">
-                            {p.id}
-                          </td>
-                          <td className="px-3 py-3">
-                            <button
-                              type="button"
-                              onClick={() => setDrawerProblemId(p.id)}
-                              className="text-left font-medium text-zinc-100 hover:text-emerald-400 transition cursor-pointer"
-                            >
-                              {p.title}
-                            </button>
-                            <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[11px] text-zinc-500">
-                              <span>{p.sub_pattern}</span>
-                              <span>•</span>
-                              <span
-                                className={
-                                  p.source.toLowerCase().includes("striver")
-                                    ? "text-sky-400/90"
-                                    : "text-zinc-400"
-                                }
-                              >
-                                {p.source}
-                              </span>
-                              {due && (
-                                <span className="rounded bg-amber-500/15 px-1.5 py-0.2 text-[10px] font-medium text-amber-300">
-                                  Due
-                                </span>
-                              )}
-                            </div>
-                          </td>
-                          <td className="px-3 py-3">
-                            <span
-                              className={`inline-block rounded-md px-2 py-0.5 text-[11px] font-medium ${
-                                p.difficulty === "Easy"
-                                  ? "bg-emerald-500/15 text-emerald-300"
-                                  : p.difficulty === "Medium"
-                                    ? "bg-amber-500/15 text-amber-300"
-                                    : "bg-rose-500/15 text-rose-300"
-                              }`}
-                            >
-                              {p.difficulty}
-                            </span>
-                          </td>
-                          <td className="px-3 py-3">
-                            {prereq.status === "locked" ? (
-                              <div className="flex flex-wrap gap-1">
-                                {prereq.missingIds.map((pid) => (
-                                  <button
-                                    key={pid}
-                                    type="button"
-                                    onClick={() => handleJumpToProblem(pid)}
-                                    title={`Jump to prerequisite #${pid}`}
-                                    className="inline-flex items-center gap-1 rounded-md border border-amber-500/30 bg-amber-500/10 hover:bg-amber-500/20 px-2 py-0.5 text-[11px] font-medium text-amber-300 cursor-pointer"
-                                  >
-                                    <Lock className="h-3 w-3" />#{pid}
-                                  </button>
-                                ))}
-                              </div>
-                            ) : prereq.status === "unlocked" ? (
-                              <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/10 px-2 py-0.5 text-[11px] text-emerald-300">
-                                <Unlock className="h-3 w-3" />
-                                Unlocked
-                              </span>
-                            ) : prereq.status === "concept_review" ? (
-                              <span className="inline-block rounded-md bg-zinc-800 px-2 py-0.5 text-[11px] text-zinc-300">
-                                Learn Algo
-                              </span>
-                            ) : (
-                              <span className="text-[11px] text-zinc-500">
-                                Ready
-                              </span>
-                            )}
-                          </td>
-                          <td className="px-3 py-3">
-                            <a
-                              href={p.practice_url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 rounded-md border border-zinc-800 bg-zinc-950 hover:border-zinc-700 px-2.5 py-1 text-[11px] font-medium text-zinc-200 transition"
-                            >
-                              {p.platform}
-                              <ExternalLink className="h-3 w-3 text-zinc-400" />
-                            </a>
-                          </td>
-                          <td className="px-3 py-3 text-center">
-                            <button
-                              type="button"
-                              onClick={() => handleToggleAttempted(p)}
-                              aria-label={`Toggle attempted for #${p.id}`}
-                              className="inline-flex items-center justify-center rounded p-1 hover:bg-zinc-800 cursor-pointer"
-                            >
-                              {prog?.attempted ? (
-                                <CheckCircle2 className="h-4 w-4 text-sky-400" />
-                              ) : (
-                                <Circle className="h-4 w-4 text-zinc-600" />
-                              )}
-                            </button>
-                          </td>
-                          <td className="px-3 py-3 text-center">
-                            <button
-                              type="button"
-                              onClick={() => handleToggleSolved(p)}
-                              aria-label={`Toggle solved for #${p.id}`}
-                              className="inline-flex items-center justify-center rounded p-1 hover:bg-zinc-800 cursor-pointer"
-                            >
-                              {prog?.solved ? (
-                                <CheckCircle2 className="h-4 w-4 text-emerald-400" />
-                              ) : (
-                                <Circle className="h-4 w-4 text-zinc-600" />
-                              )}
-                            </button>
-                          </td>
-                          <td className="px-3 py-3 text-center">
-                            <button
-                              type="button"
-                              onClick={() => setDrawerProblemId(p.id)}
-                              className={`inline-flex items-center justify-center rounded p-1 hover:bg-zinc-800 cursor-pointer ${
-                                prog?.mistake_notes || prog?.code_snippet
-                                  ? "text-emerald-400"
-                                  : "text-zinc-500"
-                              }`}
-                            >
-                              <FileText className="h-4 w-4" />
-                            </button>
-                          </td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
+                    <button
+                      type="button"
+                      onClick={() => handleToggleSolved(p)}
+                      aria-label={`Toggle solved for #${p.id}`}
+                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition active:scale-95 cursor-pointer ${
+                        solved
+                          ? "border-emerald-400 bg-emerald-500/20 text-emerald-400"
+                          : "border-white/15 bg-transparent text-[#6B6B73] hover:border-white/30"
+                      }`}
+                    >
+                      {solved ? (
+                        <Check className="h-4 w-4 stroke-[3]" />
+                      ) : (
+                        <span className="h-1.5 w-1.5 rounded-full bg-current" />
+                      )}
+                    </button>
+                  </div>
+                );
+              })}
             </div>
           </div>
         )}
 
         {activeTab === "revision" && (
           <div className="space-y-4">
-            <div>
-              <h2 className="text-base font-semibold text-zinc-100">
+            <div className="flex items-center gap-2.5">
+              <span className="h-2 w-2 rounded-full bg-[#FF1E2D] noir-live-dot" />
+              <h2 className="font-display text-lg font-bold text-[#F5F5F5]">
                 Due for Revision ({dueProblems.length})
               </h2>
-              <p className="text-xs text-zinc-400">
-                Solved problems whose spaced-repetition interval has elapsed.
-                Re-solve blind and re-rate your confidence.
-              </p>
             </div>
 
             {dueProblems.length === 0 ? (
-              <div className="rounded-xl border border-zinc-800 bg-zinc-900/40 p-10 text-center text-sm text-zinc-400">
-                You are all caught up! No overdue problems right now.
+              <div className="noir-card rounded-[24px] py-14 px-6 flex flex-col items-center text-center">
+                <div className="flex h-16 w-16 items-center justify-center rounded-full border border-white/15 bg-[#1C1C20] text-emerald-400 shadow-[0_0_24px_rgba(16,185,129,0.2)] mb-4">
+                  <Verified className="h-8 w-8" />
+                </div>
+                <h3 className="font-display text-xl font-bold text-[#F5F5F5]">
+                  ALL CAUGHT UP
+                </h3>
+                <p className="mt-1 text-xs text-[#A1A1AA]">
+                  No overdue spaced-repetition reviews right now.
+                </p>
               </div>
             ) : (
               <div className="grid gap-3 md:grid-cols-2">
@@ -835,23 +808,17 @@ export function TrackerApp() {
                   return (
                     <div
                       key={p.id}
-                      className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-4 space-y-3"
+                      className="noir-card rounded-[22px] border-l-4 border-l-[#E50914] p-5 space-y-3"
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div>
-                          <div className="text-xs text-zinc-400">
-                            #{p.id} • {p.phase_tab} •{" "}
-                            <span className="text-amber-300">
-                              Due{" "}
-                              {new Date(
-                                prog.next_review_at!
-                              ).toLocaleDateString()}
-                            </span>
+                          <div className="text-[11px] font-bold uppercase tracking-wider text-[#FF1E2D]">
+                            #{p.id} • {p.phase_tab}
                           </div>
                           <button
                             type="button"
                             onClick={() => setDrawerProblemId(p.id)}
-                            className="mt-1 text-left text-sm font-semibold text-zinc-100 hover:text-emerald-400 cursor-pointer"
+                            className="mt-1 text-left font-display text-base font-bold text-[#F5F5F5] hover:text-[#FF1E2D] cursor-pointer"
                           >
                             {p.title}
                           </button>
@@ -860,7 +827,7 @@ export function TrackerApp() {
                           href={p.practice_url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="shrink-0 inline-flex items-center gap-1 rounded-md border border-zinc-800 bg-zinc-950 px-2.5 py-1 text-xs text-zinc-200 hover:border-zinc-700"
+                          className="shrink-0 inline-flex items-center gap-1 rounded-full border border-white/10 bg-[#1C1C20] px-3 py-1 text-xs font-semibold text-[#F5F5F5]"
                         >
                           {p.platform}
                           <ExternalLink className="h-3 w-3" />
@@ -868,34 +835,36 @@ export function TrackerApp() {
                       </div>
 
                       {prog.mistake_notes && (
-                        <div className="rounded-md bg-zinc-950/80 px-3 py-2 text-xs text-zinc-300 border border-zinc-800/80">
-                          <span className="text-zinc-500">Note: </span>
+                        <div className="rounded-[12px] border border-white/10 bg-[#1C1C20] px-3.5 py-2.5 text-xs text-[#A1A1AA]">
                           {prog.mistake_notes}
                         </div>
                       )}
 
-                      <div className="flex items-center justify-between gap-2 pt-1">
-                        <span className="text-[11px] text-zinc-500">
-                          Re-rate after review:
-                        </span>
-                        <div className="flex gap-1.5">
-                          {(["struggled", "effort", "clean"] as Confidence[]).map(
-                            (c) => (
+                      <div className="grid grid-cols-3 gap-2 pt-1">
+                        {(["struggled", "effort", "clean"] as Confidence[]).map(
+                          (c) => {
+                            const col =
+                              c === "struggled"
+                                ? "border-[#FF1E2D]/55 bg-[#E50914]/15 text-[#FF1E2D]"
+                                : c === "effort"
+                                  ? "border-amber-400/55 bg-amber-500/15 text-amber-300"
+                                  : "border-emerald-400/55 bg-emerald-500/15 text-emerald-300";
+                            return (
                               <button
                                 key={c}
                                 type="button"
                                 onClick={() => handleRateConfidence(p, c)}
-                                className="rounded-md border border-zinc-800 bg-zinc-950 hover:border-emerald-500/50 px-2.5 py-1 text-[11px] font-medium text-zinc-200 cursor-pointer"
+                                className={`rounded-full border py-2 text-xs font-bold transition active:scale-95 cursor-pointer ${col}`}
                               >
                                 {c === "struggled"
-                                  ? "Struggled (3d)"
+                                  ? "3d"
                                   : c === "effort"
-                                    ? "Effort (7d)"
-                                    : "Clean (21d)"}
+                                    ? "7d"
+                                    : "21d"}
                               </button>
-                            )
-                          )}
-                        </div>
+                            );
+                          }
+                        )}
                       </div>
                     </div>
                   );
@@ -923,10 +892,64 @@ export function TrackerApp() {
             progressMap={progressMap}
             sessions={sessions}
             dailyGoal={dailyGoal}
+            userEmail={user.email}
             onUpdateDailyGoal={handleUpdateDailyGoal}
           />
         )}
       </main>
+
+      {/* Floating Glassmorphic Pill Navbar */}
+      <nav className="fixed bottom-4 left-1/2 z-40 w-[min(92vw,420px)] -translate-x-1/2 rounded-[32px] border border-white/15 bg-[#151518]/85 backdrop-blur-xl p-1.5 shadow-[0_14px_34px_rgba(0,0,0,0.65)]">
+        <div className="relative grid grid-cols-4 h-14">
+          {/* Sliding Red Highlight */}
+          <div
+            className="absolute top-0.5 bottom-0.5 w-[calc(25%-4px)] left-0.5 rounded-[24px] bg-[#E50914]/20 border border-[#E50914]/50 shadow-[0_0_20px_rgba(229,9,20,0.3)] transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)]"
+            style={{ transform: `translateX(${activeNavIndex * 100}%)` }}
+          />
+
+          {NAV_TABS.map((t) => {
+            const active = activeTab === t.id;
+            const badge = t.id === "revision" ? dueProblems.length : 0;
+            const Icon =
+              t.id === "tracker"
+                ? ListChecks
+                : t.id === "revision"
+                  ? CalendarClock
+                  : t.id === "focus"
+                    ? Play
+                    : UserIcon;
+
+            return (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => setActiveTab(t.id)}
+                className="relative z-10 flex flex-col items-center justify-center gap-0.5 cursor-pointer"
+              >
+                <div
+                  className={`relative transition-transform duration-200 ${
+                    active ? "-translate-y-0.5 scale-110 text-[#FF1E2D]" : "text-[#6B6B73]"
+                  }`}
+                >
+                  <Icon className="h-5 w-5" />
+                  {badge > 0 && (
+                    <span className="absolute -right-2.5 -top-1.5 rounded-full bg-[#E50914] px-1.5 py-0.2 text-[9px] font-bold text-white shadow-[0_0_8px_rgba(229,9,20,0.6)]">
+                      {badge}
+                    </span>
+                  )}
+                </div>
+                <span
+                  className={`text-[10px] font-semibold ${
+                    active ? "text-[#FF1E2D]" : "text-[#6B6B73]"
+                  }`}
+                >
+                  {t.label}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </nav>
 
       <ProblemDrawer
         problem={drawerProblem}
@@ -951,36 +974,45 @@ export function TrackerApp() {
   );
 }
 
-function TabButton({
-  active,
-  onClick,
-  icon,
-  label,
-  badge,
-}: {
-  active: boolean;
-  onClick: () => void;
-  icon: React.ReactNode;
-  label: string;
-  badge?: number;
-}) {
+function DifficultyChip({ difficulty }: { difficulty: string }) {
+  const cls =
+    difficulty === "Easy"
+      ? "text-emerald-300 bg-emerald-500/15 border-emerald-500/35"
+      : difficulty === "Hard"
+        ? "text-[#FF7043] bg-[#FF5722]/15 border-[#FF5722]/35"
+        : "text-amber-300 bg-amber-500/15 border-amber-500/35";
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition cursor-pointer ${
+    <span className={`rounded-full border px-3 py-1 text-[11px] font-semibold ${cls}`}>
+      {difficulty}
+    </span>
+  );
+}
+
+function NoirSelect({
+  value,
+  onChange,
+  options,
+}: {
+  value: string;
+  onChange: (val: string) => void;
+  options: [string, string][];
+}) {
+  const active = value !== "All";
+  return (
+    <select
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+      className={`rounded-full border px-3.5 py-2 text-xs font-semibold focus:outline-none transition cursor-pointer ${
         active
-          ? "bg-zinc-800 text-zinc-100"
-          : "text-zinc-400 hover:text-zinc-200"
+          ? "border-[#E50914]/60 bg-[#E50914]/15 text-[#FF1E2D]"
+          : "border-white/10 bg-[#151518] text-[#F5F5F5]"
       }`}
     >
-      {icon}
-      <span>{label}</span>
-      {badge !== undefined && badge > 0 && (
-        <span className="rounded-full bg-amber-500/20 px-1.5 py-0.2 text-[10px] font-semibold text-amber-300">
-          {badge}
-        </span>
-      )}
-    </button>
+      {options.map(([val, label]) => (
+        <option key={val} value={val} className="bg-[#1C1C20] text-[#F5F5F5]">
+          {label}
+        </option>
+      ))}
+    </select>
   );
 }

@@ -10,12 +10,8 @@ import {
   Eye,
   EyeOff,
   ExternalLink,
-  Shuffle,
-  CheckCircle2,
-  Circle,
-  FileText,
+  Save,
   Lock,
-  Timer,
 } from "lucide-react";
 
 interface FocusModeProps {
@@ -44,6 +40,7 @@ export function FocusMode({
   }, [problems, progressMap]);
 
   const [activeProblem, setActiveProblem] = useState<Problem | null>(nextUnsolved);
+  const [mode, setMode] = useState<"next" | "random">("next");
   const [revealHint, setRevealHint] = useState(false);
   const [secondsLeft, setSecondsLeft] = useState(DEFAULT_SECONDS);
   const [running, setRunning] = useState(false);
@@ -79,6 +76,7 @@ export function FocusMode({
 
   function selectNextUp() {
     setRunning(false);
+    setMode("next");
     setSecondsLeft(DEFAULT_SECONDS);
     setElapsedSinceLog(0);
     setRevealHint(false);
@@ -90,6 +88,7 @@ export function FocusMode({
     if (solved.length === 0) return;
     const pick = solved[Math.floor(Math.random() * solved.length)];
     setRunning(false);
+    setMode("random");
     setSecondsLeft(DEFAULT_SECONDS);
     setElapsedSinceLog(0);
     setRevealHint(false);
@@ -107,7 +106,7 @@ export function FocusMode({
 
   if (!activeProblem) {
     return (
-      <div className="rounded-xl border border-zinc-800 bg-zinc-900/40 p-8 text-center text-sm text-zinc-400">
+      <div className="noir-card rounded-[22px] p-8 text-center text-sm text-[#A1A1AA]">
         No problems loaded yet.
       </div>
     );
@@ -118,258 +117,274 @@ export function FocusMode({
   const mm = String(Math.floor(secondsLeft / 60)).padStart(2, "0");
   const ss = String(secondsLeft % 60).padStart(2, "0");
 
+  const radius = 88;
+  const circumference = 2 * Math.PI * radius;
+  const progressRatio = secondsLeft / DEFAULT_SECONDS;
+  const dashOffset = circumference * (1 - progressRatio);
+  const hasSolved = problems.some((p) => progressMap.get(p.id)?.solved);
+
   return (
-    <div className="grid gap-6 lg:grid-cols-3">
-      {/* Main Problem Card */}
-      <div className="lg:col-span-2 rounded-xl border border-zinc-800 bg-zinc-900/50 p-6 space-y-5">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
-            <span className="rounded-md bg-emerald-500/15 px-2.5 py-1 text-xs font-semibold text-emerald-300">
-              {prog?.solved ? "Refresher Mode" : "Next Up in Solve Order"}
-            </span>
-            <span className="text-xs text-zinc-400">
-              {activeProblem.phase_tab} • {activeProblem.sub_pattern}
-            </span>
-          </div>
+    <div className="space-y-5">
+      {/* Segmented Mode Toggle */}
+      <div className="relative grid grid-cols-2 rounded-full bg-[#151518] p-1 border border-white/10 max-w-md">
+        <div
+          className={`absolute top-1 bottom-1 w-[calc(50%-4px)] rounded-full bg-[#E50914]/20 border border-[#E50914]/60 shadow-[0_0_14px_rgba(229,9,20,0.25)] transition-transform duration-300 ease-out ${
+            mode === "random" ? "translate-x-[calc(100%+4px)]" : "translate-x-0"
+          }`}
+        />
+        <button
+          type="button"
+          onClick={selectNextUp}
+          className={`relative z-10 rounded-full py-2 text-xs font-semibold transition cursor-pointer ${
+            mode === "next" ? "text-white" : "text-[#A1A1AA]"
+          }`}
+        >
+          Next Unsolved
+        </button>
+        <button
+          type="button"
+          disabled={!hasSolved}
+          onClick={selectRandomSolved}
+          className={`relative z-10 rounded-full py-2 text-xs font-semibold transition disabled:opacity-40 cursor-pointer ${
+            mode === "random" ? "text-white" : "text-[#A1A1AA]"
+          }`}
+        >
+          Random Solved
+        </button>
+      </div>
 
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={selectNextUp}
-              className="rounded-lg border border-zinc-800 bg-zinc-950 hover:border-zinc-700 px-3 py-1.5 text-xs font-medium text-zinc-300 transition cursor-pointer"
-            >
-              Next Unsolved
-            </button>
-            <button
-              type="button"
-              onClick={selectRandomSolved}
-              disabled={
-                problems.filter((p) => progressMap.get(p.id)?.solved).length === 0
-              }
-              className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-950 hover:border-zinc-700 disabled:opacity-40 px-3 py-1.5 text-xs font-medium text-zinc-300 transition cursor-pointer"
-            >
-              <Shuffle className="h-3.5 w-3.5" />
-              Random Solved Refresher
-            </button>
-          </div>
-        </div>
-
-        <div>
-          <div className="flex items-center gap-2.5 mb-2">
-            <span className="font-mono text-sm font-bold text-zinc-400">
+      <div className="grid gap-5 lg:grid-cols-5">
+        {/* Problem Card (3/5 width) */}
+        <div className="lg:col-span-3 noir-card rounded-[24px] p-6 space-y-5">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="rounded-full bg-[#E50914]/15 border border-[#E50914]/40 px-2.5 py-0.5 text-[11px] font-bold text-[#FF1E2D]">
               #{activeProblem.id}
             </span>
             <span
-              className={`rounded-md px-2 py-0.5 text-xs font-medium ${
+              className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${
                 activeProblem.difficulty === "Easy"
-                  ? "bg-emerald-500/15 text-emerald-300"
-                  : activeProblem.difficulty === "Medium"
-                    ? "bg-amber-500/15 text-amber-300"
-                    : "bg-rose-500/15 text-rose-300"
+                  ? "text-emerald-300 bg-emerald-500/15 border-emerald-500/35"
+                  : activeProblem.difficulty === "Hard"
+                    ? "text-[#FF7043] bg-[#FF5722]/15 border-[#FF5722]/35"
+                    : "text-amber-300 bg-amber-500/15 border-amber-500/35"
               }`}
             >
               {activeProblem.difficulty}
             </span>
-            <span className="rounded-md bg-zinc-800 px-2 py-0.5 text-xs text-zinc-300">
-              {activeProblem.source}
+            <span className="text-xs text-[#A1A1AA]">
+              {activeProblem.phase_tab} • {activeProblem.sub_pattern}
             </span>
           </div>
-          <h2 className="text-xl font-semibold text-zinc-100">
+
+          <h2 className="font-display text-2xl font-bold tracking-tight text-[#F5F5F5]">
             {activeProblem.title}
           </h2>
-        </div>
 
-        {prereq.status === "locked" && (
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3.5 py-2.5 text-xs text-amber-200">
-            <span className="inline-flex items-center gap-1.5">
-              <Lock className="h-3.5 w-3.5" />
-              Missing prerequisite: {activeProblem.readiness}
-            </span>
-            <div className="flex gap-2">
-              {prereq.missingIds.map((pid) => (
-                <button
-                  key={pid}
-                  type="button"
-                  onClick={() => {
-                    const found = problems.find((p) => p.id === pid);
-                    if (found) setActiveProblem(found);
-                    else onJumpToProblem(pid);
-                  }}
-                  className="rounded bg-amber-500/20 hover:bg-amber-500/30 px-2 py-0.5 font-medium cursor-pointer"
-                >
-                  Practice #{pid} first
-                </button>
-              ))}
+          {prereq.status === "locked" && (
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-[16px] border border-amber-400/35 bg-amber-500/10 px-4 py-2.5 text-xs text-amber-300">
+              <span className="inline-flex items-center gap-1.5 font-semibold">
+                <Lock className="h-3.5 w-3.5" />
+                Missing prerequisite: {activeProblem.readiness}
+              </span>
+              <div className="flex gap-2">
+                {prereq.missingIds.map((pid) => (
+                  <button
+                    key={pid}
+                    type="button"
+                    onClick={() => {
+                      const found = problems.find((p) => p.id === pid);
+                      if (found) setActiveProblem(found);
+                      else onJumpToProblem(pid);
+                    }}
+                    className="rounded-full bg-[#1C1C20] border border-amber-400/40 px-3 py-0.5 font-semibold cursor-pointer"
+                  >
+                    Practice #{pid} first
+                  </button>
+                ))}
+              </div>
             </div>
-          </div>
-        )}
+          )}
 
-        <div className="rounded-lg border border-zinc-800 bg-zinc-950/70 p-4">
-          <div className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-1">
-            How It Is Related
-          </div>
-          <p className="text-sm text-zinc-300 leading-relaxed">
+          <p className="text-sm text-[#A1A1AA] leading-relaxed">
             {activeProblem.how_related}
           </p>
-        </div>
 
-        {/* Blind Hint Box */}
-        <div className="rounded-lg border border-zinc-800 bg-zinc-950/70 p-4">
-          <div className="flex items-center justify-between mb-1.5">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
-              Underlying Algorithm Hint
-            </span>
+          {/* Blind Hint */}
+          <div className="rounded-[16px] border border-white/10 bg-[#1C1C20] p-4">
+            <div className="flex items-center justify-between mb-1.5">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#A1A1AA]">
+                Algorithm Hint
+              </span>
+              <button
+                type="button"
+                onClick={() => setRevealHint(!revealHint)}
+                className="inline-flex items-center gap-1 text-xs font-bold text-[#FF1E2D] hover:text-white cursor-pointer"
+              >
+                {revealHint ? (
+                  <>
+                    <EyeOff className="h-3.5 w-3.5" /> Hide
+                  </>
+                ) : (
+                  <>
+                    <Eye className="h-3.5 w-3.5" /> Reveal
+                  </>
+                )}
+              </button>
+            </div>
+            <p
+              className={`text-sm ${
+                revealHint
+                  ? "font-semibold text-emerald-300"
+                  : "text-[#6B6B73]"
+              }`}
+            >
+              {revealHint
+                ? activeProblem.underlying_algo || "None"
+                : "Attempt blind for 15–25 minutes before revealing."}
+            </p>
+          </div>
+
+          {/* Actions */}
+          <div className="flex flex-wrap items-center gap-2.5 pt-1">
+            <a
+              href={activeProblem.practice_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-[15px] bg-[#E50914] hover:bg-[#FF1E2D] px-4 py-2.5 text-xs font-semibold text-white noir-red-glow transition"
+            >
+              Open {activeProblem.platform}
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+
             <button
               type="button"
-              onClick={() => setRevealHint(!revealHint)}
-              className="inline-flex items-center gap-1 text-xs font-medium text-emerald-400 hover:text-emerald-300 cursor-pointer"
+              onClick={() => onToggleAttempted(activeProblem)}
+              className={`rounded-[15px] border px-4 py-2.5 text-xs font-semibold transition cursor-pointer ${
+                prog?.attempted
+                  ? "border-amber-400/50 bg-amber-500/15 text-amber-300"
+                  : "border-white/10 bg-[#1C1C20] text-[#F5F5F5] hover:border-white/20"
+              }`}
             >
-              {revealHint ? (
-                <>
-                  <EyeOff className="h-3.5 w-3.5" /> Hide Hint
-                </>
-              ) : (
-                <>
-                  <Eye className="h-3.5 w-3.5" /> Reveal Hint
-                </>
-              )}
+              {prog?.attempted ? "Attempted ✓" : "Attempted"}
+            </button>
+
+            <button
+              type="button"
+              onClick={async () => {
+                if (elapsedSinceLog > 0) await handleLogTime();
+                onToggleSolved(activeProblem);
+              }}
+              className={`rounded-[15px] border px-4 py-2.5 text-xs font-semibold transition cursor-pointer ${
+                prog?.solved
+                  ? "border-emerald-400/50 bg-emerald-500/15 text-emerald-300"
+                  : "border-white/10 bg-[#1C1C20] text-[#F5F5F5] hover:border-white/20"
+              }`}
+            >
+              {prog?.solved ? "Solved ✓" : "Mark Solved"}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onOpenDrawer(activeProblem)}
+              className="rounded-[15px] border border-white/10 px-4 py-2.5 text-xs font-semibold text-[#A1A1AA] hover:text-white transition cursor-pointer"
+            >
+              Notes &amp; Code
             </button>
           </div>
-          {revealHint ? (
-            <p className="text-sm font-medium text-emerald-300">
-              {activeProblem.underlying_algo || "None"}
-            </p>
-          ) : (
-            <p className="text-xs text-zinc-500">
-              Attempt blind for 15–25 minutes before revealing the algorithm pattern.
-            </p>
-          )}
         </div>
 
-        {/* Action Row */}
-        <div className="flex flex-wrap items-center gap-2.5 pt-1">
-          <a
-            href={activeProblem.practice_url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 px-4 py-2 text-xs font-semibold text-zinc-950 transition"
-          >
-            Solve on {activeProblem.platform}
-            <ExternalLink className="h-3.5 w-3.5" />
-          </a>
-
-          <button
-            type="button"
-            onClick={() => onToggleAttempted(activeProblem)}
-            className={`inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-2 text-xs font-medium transition cursor-pointer ${
-              prog?.attempted
-                ? "border-sky-500/40 bg-sky-500/15 text-sky-300"
-                : "border-zinc-800 bg-zinc-950 text-zinc-300 hover:border-zinc-700"
-            }`}
-          >
-            {prog?.attempted ? (
-              <CheckCircle2 className="h-3.5 w-3.5" />
-            ) : (
-              <Circle className="h-3.5 w-3.5" />
-            )}
-            Attempted
-          </button>
-
-          <button
-            type="button"
-            onClick={async () => {
-              if (elapsedSinceLog > 0) await handleLogTime();
-              onToggleSolved(activeProblem);
-            }}
-            className={`inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-2 text-xs font-medium transition cursor-pointer ${
-              prog?.solved
-                ? "border-emerald-500/40 bg-emerald-500/15 text-emerald-300"
-                : "border-zinc-800 bg-zinc-950 text-zinc-300 hover:border-zinc-700"
-            }`}
-          >
-            {prog?.solved ? (
-              <CheckCircle2 className="h-3.5 w-3.5" />
-            ) : (
-              <Circle className="h-3.5 w-3.5" />
-            )}
-            Mark Solved
-          </button>
-
-          <button
-            type="button"
-            onClick={() => onOpenDrawer(activeProblem)}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-950 hover:border-zinc-700 px-3.5 py-2 text-xs font-medium text-zinc-300 transition cursor-pointer"
-          >
-            <FileText className="h-3.5 w-3.5" />
-            Mistake Log &amp; Code
-          </button>
-        </div>
-      </div>
-
-      {/* 25-Minute Blind Attempt Timer */}
-      <div className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-6 flex flex-col justify-between space-y-5">
-        <div>
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-3">
-            <Timer className="h-4 w-4 text-emerald-400" />
-            Blind Attempt Timer
+        {/* Circular Player Timer (2/5 width) */}
+        <div className="lg:col-span-2 noir-card rounded-[24px] p-6 flex flex-col items-center justify-between space-y-6">
+          <div className="inline-flex items-center gap-2">
+            {running && <span className="h-2 w-2 rounded-full bg-[#FF1E2D] noir-live-dot" />}
+            <span className="text-[11px] font-bold uppercase tracking-widest text-[#A1A1AA]">
+              Blind Attempt Player
+            </span>
           </div>
-          <div className="rounded-xl border border-zinc-800 bg-zinc-950 py-8 text-center">
-            <div className="font-mono text-5xl font-bold tracking-tight text-zinc-100">
-              {mm}:{ss}
-            </div>
-            <div className="mt-2 text-xs text-zinc-500">
-              Total logged on #{activeProblem.id}:{" "}
-              <span className="text-zinc-300 font-medium">
-                {formatDuration((prog?.time_spent_sec ?? 0) + elapsedSinceLog)}
+
+          <div
+            className={`relative flex items-center justify-center rounded-full transition-shadow duration-500 ${
+              running ? "shadow-[0_0_40px_rgba(229,9,20,0.28)]" : ""
+            }`}
+          >
+            <svg width="210" height="210" className="-rotate-90">
+              <defs>
+                <linearGradient id="noirRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#E50914" />
+                  <stop offset="100%" stopColor="#FF1E2D" />
+                </linearGradient>
+              </defs>
+              <circle
+                cx="105"
+                cy="105"
+                r={radius}
+                fill="none"
+                stroke="#1C1C20"
+                strokeWidth="10"
+              />
+              <circle
+                cx="105"
+                cy="105"
+                r={radius}
+                fill="none"
+                stroke="url(#noirRingGrad)"
+                strokeWidth="10"
+                strokeLinecap="round"
+                strokeDasharray={circumference}
+                strokeDashoffset={dashOffset}
+                className="transition-[stroke-dashoffset] duration-700 ease-linear"
+              />
+            </svg>
+            <div className="absolute inset-0 flex flex-col items-center justify-center">
+              <span className="font-mono text-4xl font-bold tracking-tight text-[#F5F5F5]">
+                {mm}:{ss}
+              </span>
+              <span className="mt-1 text-[10px] font-bold uppercase tracking-widest text-[#6B6B73]">
+                Logged {formatDuration((prog?.time_spent_sec ?? 0) + elapsedSinceLog)}
               </span>
             </div>
           </div>
-        </div>
 
-        <div className="space-y-2.5">
-          <div className="grid grid-cols-2 gap-2">
+          {/* Player Controls */}
+          <div className="flex items-center justify-center gap-5">
             <button
               type="button"
-              onClick={() => setRunning(!running)}
-              className={`inline-flex items-center justify-center gap-1.5 rounded-lg py-2.5 text-xs font-semibold transition cursor-pointer ${
-                running
-                  ? "bg-amber-500 hover:bg-amber-400 text-zinc-950"
-                  : "bg-emerald-500 hover:bg-emerald-400 text-zinc-950"
-              }`}
-            >
-              {running ? (
-                <>
-                  <Pause className="h-4 w-4" /> Pause
-                </>
-              ) : (
-                <>
-                  <Play className="h-4 w-4" /> Start 25m
-                </>
-              )}
-            </button>
-            <button
-              type="button"
+              title="Reset 25m"
               onClick={() => {
                 setRunning(false);
                 setSecondsLeft(DEFAULT_SECONDS);
               }}
-              className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-950 hover:border-zinc-700 py-2.5 text-xs font-medium text-zinc-300 transition cursor-pointer"
+              className="flex h-12 w-12 items-center justify-center rounded-full border border-white/15 bg-[#1C1C20] text-[#F5F5F5] hover:border-white/30 active:scale-95 transition cursor-pointer"
             >
-              <RotateCcw className="h-3.5 w-3.5" /> Reset
+              <RotateCcw className="h-5 w-5" />
+            </button>
+
+            <button
+              type="button"
+              title={running ? "Pause" : "Start 25m"}
+              onClick={() => setRunning(!running)}
+              className="flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-[#E50914] to-[#FF1E2D] text-white noir-red-glow hover:scale-105 active:scale-95 transition cursor-pointer"
+            >
+              {running ? (
+                <Pause className="h-7 w-7" />
+              ) : (
+                <Play className="h-7 w-7 translate-x-0.5" />
+              )}
+            </button>
+
+            <button
+              type="button"
+              title="Save Session Time"
+              disabled={elapsedSinceLog === 0}
+              onClick={handleLogTime}
+              className="flex h-12 w-12 items-center justify-center rounded-full border border-white/15 bg-[#1C1C20] text-[#F5F5F5] hover:border-white/30 disabled:opacity-35 active:scale-95 transition cursor-pointer"
+            >
+              <Save className="h-5 w-5" />
             </button>
           </div>
 
-          <button
-            type="button"
-            disabled={elapsedSinceLog === 0}
-            onClick={handleLogTime}
-            className="w-full rounded-lg border border-zinc-800 bg-zinc-950 hover:border-zinc-700 disabled:opacity-40 py-2 text-xs font-medium text-zinc-300 transition cursor-pointer"
-          >
-            Save Session Time ({formatDuration(elapsedSinceLog)})
-          </button>
-
           {logStatus && (
-            <p className="text-center text-xs text-emerald-400">{logStatus}</p>
+            <p className="text-xs font-medium text-emerald-400">{logStatus}</p>
           )}
         </div>
       </div>
