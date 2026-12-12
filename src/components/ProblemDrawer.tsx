@@ -9,6 +9,12 @@ import {
 } from "@/lib/types";
 import { formatDuration, getPrerequisiteState } from "@/lib/dsa-utils";
 import {
+  extractJavaCode,
+  generateProblemNotes,
+  getSavedGeminiKey,
+  saveGeminiKey,
+} from "@/lib/gemini";
+import {
   X,
   ExternalLink,
   Eye,
@@ -19,6 +25,8 @@ import {
   Unlock,
   Save,
   Clock,
+  Sparkles,
+  Loader2,
 } from "lucide-react";
 
 interface ProblemDrawerProps {
@@ -52,13 +60,22 @@ export function ProblemDrawer({
   const [codeSnippet, setCodeSnippet] = useState("");
   const [revealHint, setRevealHint] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [generating, setGenerating] = useState(false);
+  const [aiError, setAiError] = useState<string | null>(null);
+  const [showKeyInput, setShowKeyInput] = useState(false);
+  const [keyDraft, setKeyDraft] = useState("");
+  const [previewNotes, setPreviewNotes] = useState(false);
   const [savedBanner, setSavedBanner] = useState(false);
 
   useEffect(() => {
     if (problem) {
-      setMistakeNotes(progress?.mistake_notes ?? "");
+      const notes = progress?.mistake_notes ?? "";
+      setMistakeNotes(notes);
       setCodeSnippet(progress?.code_snippet ?? "");
       setRevealHint(Boolean(progress?.solved));
+      setPreviewNotes(notes.includes("📌 Problem Information"));
+      setAiError(null);
+      setShowKeyInput(false);
       setSavedBanner(false);
     }
   }, [problem, progress?.mistake_notes, progress?.code_snippet, progress?.solved]);
@@ -82,6 +99,37 @@ export function ProblemDrawer({
       setTimeout(() => setSavedBanner(false), 2000);
     } finally {
       setSaving(false);
+    }
+  }
+
+  async function handleGenerateAiNotes(customKey?: string) {
+    if (!problem) return;
+    if (!customKey && !getSavedGeminiKey()) {
+      setShowKeyInput(true);
+      return;
+    }
+    setGenerating(true);
+    setAiError(null);
+    try {
+      const generated = await generateProblemNotes(problem, customKey);
+      const extractedJava = extractJavaCode(generated);
+      const nextCode =
+        !codeSnippet.trim() && extractedJava ? extractedJava : codeSnippet;
+      setMistakeNotes(generated);
+      setCodeSnippet(nextCode);
+      setPreviewNotes(true);
+      await onSaveNotes(problem.id, generated, nextCode);
+      setSavedBanner(true);
+      setTimeout(() => setSavedBanner(false), 2500);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : "Failed to generate notes";
+      if (msg === "MISSING_GEMINI_KEY") {
+        setShowKeyInput(true);
+      } else {
+        setAiError(msg);
+      }
+    } finally {
+      setGenerating(false);
     }
   }
 
@@ -294,16 +342,84 @@ export function ProblemDrawer({
             </div>
           )}
 
-          {/* Mistake Notes */}
+          {/* AI Notes + Mistake Notes */}
           <div>
-            <SectionAccentHeading title="Mistake Notes" />
-            <textarea
-              rows={3}
-              value={mistakeNotes}
-              onChange={(e) => setMistakeNotes(e.target.value)}
-              placeholder='e.g., "Missed duplicate skip in 3Sum"'
-              className="mt-2 w-full rounded-[16px] border border-white/10 bg-[#1C1C20] p-3.5 text-sm text-[#F5F5F5] placeholder:text-[#6B6B73] focus:border-[#E50914] focus:outline-none transition"
-            />
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <SectionAccentHeading title="AI & Mistake Notes" />
+              <div className="flex items-center gap-2">
+                {mistakeNotes.trim() && (
+                  <button
+                    type="button"
+                    onClick={() => setPreviewNotes(!previewNotes)}
+                    className="rounded-full border border-white/10 bg-[#1C1C20] px-2.5 py-1 text-[11px] font-semibold text-[#A1A1AA] hover:text-white cursor-pointer"
+                  >
+                    {previewNotes ? "Edit" : "Preview"}
+                  </button>
+                )}
+                <button
+                  type="button"
+                  disabled={generating}
+                  onClick={() => handleGenerateAiNotes()}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#E50914]/50 bg-[#E50914]/15 hover:bg-[#E50914]/25 disabled:opacity-50 px-3 py-1 text-[11px] font-bold text-[#FF1E2D] transition cursor-pointer"
+                >
+                  {generating ? (
+                    <Loader2 className="h-3 w-3 animate-spin" />
+                  ) : (
+                    <Sparkles className="h-3 w-3" />
+                  )}
+                  {generating ? "Generating..." : "Generate Notes with AI"}
+                </button>
+              </div>
+            </div>
+
+            {showKeyInput && (
+              <div className="mt-2.5 noir-card rounded-[16px] p-3 space-y-2 border border-[#E50914]/40">
+                <p className="text-xs text-[#A1A1AA]">
+                  Enter your Gemini API key once (saved locally in this browser):
+                </p>
+                <div className="flex gap-2">
+                  <input
+                    type="password"
+                    value={keyDraft}
+                    onChange={(e) => setKeyDraft(e.target.value)}
+                    placeholder="AQ.Ab8... or AIza..."
+                    className="flex-1 rounded-[12px] border border-white/10 bg-[#1C1C20] px-3 py-1.5 text-xs text-[#F5F5F5] focus:border-[#E50914] focus:outline-none"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (!keyDraft.trim()) return;
+                      saveGeminiKey(keyDraft);
+                      setShowKeyInput(false);
+                      handleGenerateAiNotes(keyDraft.trim());
+                    }}
+                    className="rounded-[12px] bg-[#E50914] px-3 py-1.5 text-xs font-semibold text-white cursor-pointer"
+                  >
+                    Save &amp; Generate
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {aiError && (
+              <div className="mt-2 rounded-[12px] border border-[#FF1E2D]/40 bg-[#E50914]/15 px-3 py-2 text-xs text-[#FFB4AA]">
+                {aiError}
+              </div>
+            )}
+
+            {previewNotes && mistakeNotes.trim() ? (
+              <div className="mt-2 noir-card rounded-[16px] p-4 max-h-96 overflow-y-auto whitespace-pre-wrap text-xs leading-relaxed text-[#E5E2E1]">
+                {mistakeNotes}
+              </div>
+            ) : (
+              <textarea
+                rows={6}
+                value={mistakeNotes}
+                onChange={(e) => setMistakeNotes(e.target.value)}
+                placeholder='Click "Generate Notes with AI" or log your own mistakes here...'
+                className="mt-2 w-full rounded-[16px] border border-white/10 bg-[#1C1C20] p-3.5 text-sm text-[#F5F5F5] placeholder:text-[#6B6B73] focus:border-[#E50914] focus:outline-none transition"
+              />
+            )}
           </div>
 
           {/* Code */}
