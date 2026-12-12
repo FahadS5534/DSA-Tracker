@@ -51,7 +51,6 @@ export function TrackerApp() {
   );
   const [sessions, setSessions] = useState<StudySession[]>([]);
   const [dailyGoal, setDailyGoal] = useState<number>(3);
-  const [storageLabel, setStorageLabel] = useState<string>("Local Postgres");
   const [loadingData, setLoadingData] = useState(true);
 
   const [activeTab, setActiveTab] = useState<NavTab>("tracker");
@@ -84,31 +83,10 @@ export function TrackerApp() {
     }
   }, []);
 
-  const loadData = useCallback(async () => {
+  const loadData = useCallback(() => {
     setLoadingData(true);
-    try {
-      const res = await fetch("/api/state", { cache: "no-store" });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = await res.json();
-
-      if (Array.isArray(data.problems) && data.problems.length > 0) {
-        setProblems(data.problems as Problem[]);
-      }
-
-      const map = new Map<number, UserProgress>();
-      for (const row of (data.progress ?? []) as UserProgress[]) {
-        map.set(row.problem_id, row);
-      }
-      setProgressMap(map);
-      setSessions((data.sessions ?? []) as StudySession[]);
-      setDailyGoal(Number(data.dailyGoal ?? 3));
-      setStorageLabel("Local Postgres");
-    } catch {
-      loadFromLocalBrowser();
-      setStorageLabel("Browser Local");
-    } finally {
-      setLoadingData(false);
-    }
+    loadFromLocalBrowser();
+    setLoadingData(false);
   }, [loadFromLocalBrowser]);
 
   useEffect(() => {
@@ -143,12 +121,6 @@ export function TrackerApp() {
       try {
         localStorage.setItem(LS_SESSIONS, JSON.stringify(nextList));
       } catch {}
-
-      await fetch("/api/sessions", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(nextRow),
-      }).catch(() => {});
     },
     [sessions]
   );
@@ -179,12 +151,6 @@ export function TrackerApp() {
           JSON.stringify(Array.from(next.values()))
         );
       } catch {}
-
-      await fetch("/api/progress", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(merged),
-      }).catch(() => {});
     },
     [progressMap]
   );
@@ -282,11 +248,6 @@ export function TrackerApp() {
     try {
       localStorage.setItem(LS_GOAL, String(goal));
     } catch {}
-    await fetch("/api/settings", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ daily_goal: goal }),
-    }).catch(() => {});
   }, []);
 
   const handleJumpToProblem = useCallback((id: number) => {
@@ -436,7 +397,7 @@ export function TrackerApp() {
 
           <div className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-900 px-2.5 py-1.5 text-xs text-zinc-400">
             <Database className="h-3.5 w-3.5 text-emerald-400" />
-            <span>{loadingData ? "Loading..." : storageLabel}</span>
+            <span>{loadingData ? "Loading..." : "Browser Local"}</span>
           </div>
         </div>
       </header>
