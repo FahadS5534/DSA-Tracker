@@ -15,6 +15,7 @@ import {
   getSavedGeminiKey,
   saveGeminiKey,
 } from "@/lib/gemini";
+import { LiquidGlass } from "@/components/ui/liquid-glass";
 import {
   X,
   ExternalLink,
@@ -457,7 +458,7 @@ export function ProblemDrawer({
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-between border-t border-white/10 px-6 py-3.5 bg-[#070912]/90">
+        <div className="flex items-center justify-between border-t border-white/10 px-6 py-3.5 bg-[#0B0D14]/95">
           <span className="text-xs font-medium text-emerald-400">
             {savedBanner ? "Saved & synced to Supabase" : ""}
           </span>
@@ -465,10 +466,19 @@ export function ProblemDrawer({
             type="button"
             disabled={saving}
             onClick={handleSave}
-            className="inline-flex items-center gap-2 rounded-full bg-[#38BDF8] hover:bg-[#7DD3FC] active:scale-[0.98] disabled:opacity-50 px-5 py-2 text-xs font-bold text-slate-950 liquid-glow transition cursor-pointer"
+            className="rounded-full active:scale-[0.98] disabled:opacity-50 transition cursor-pointer"
           >
-            <Save className="h-3.5 w-3.5" />
-            {saving ? "Saving..." : "Save Notes & Code"}
+            <LiquidGlass
+              radius={999}
+              tint={0.22}
+              scale={22}
+              bevelDepth={10}
+              className="border border-[#38BDF8]/65 bg-[#38BDF8]/25"
+              contentClassName="inline-flex items-center gap-2 px-5 py-2 text-xs font-bold text-[#F5F7FA]"
+            >
+              <Save className="h-3.5 w-3.5" />
+              {saving ? "Saving..." : "Save Notes & Code"}
+            </LiquidGlass>
           </button>
         </div>
       </div>

@@ -76,6 +76,9 @@ export function TrackerApp() {
   const [confidenceTarget, setConfidenceTarget] = useState<Problem | null>(null);
 
   useEffect(() => {
+    const savedReduced = localStorage.getItem("dsa_reduced_glass") === "true";
+    document.documentElement.dataset.reducedGlass = savedReduced ? "true" : "false";
+
     if (!isSupabaseConfigured) {
       setAuthChecked(true);
       setLoadingData(false);
@@ -476,16 +479,16 @@ export function TrackerApp() {
 
   return (
     <div className="min-h-screen pb-28">
-      {/* Floating Glass App Bar */}
-      <header className="sticky top-0 z-30 border-b border-white/10 bg-[#070912]/65 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3.5">
-          <div className="flex items-center gap-3">
-            <span className="font-display text-base font-bold tracking-tight text-[#F8FAFC]">
+      {/* Flat Translucent Top Header (no blur) */}
+      <header className="sticky top-0 z-30 border-b border-white/10 bg-[#0B0D14]/90">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
+          <div>
+            <div className="font-display text-base font-bold tracking-tight text-[#F5F7FA]">
               DSA Tracker
-            </span>
-            <span className="hidden sm:inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[11px] font-semibold text-[#CBD5E1]">
+            </div>
+            <div className="text-[11px] text-[#94A3B8]">
               {solvedCount} / {problems.length || 214} solved • Live
-            </span>
+            </div>
           </div>
 
           <div className="flex items-center gap-2">
@@ -536,7 +539,7 @@ export function TrackerApp() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search #, title, LC #, or algorithm..."
-                className="w-full rounded-full border border-white/15 bg-[#121624]/85 pl-11 pr-10 py-3 text-sm text-[#F8FAFC] placeholder:text-[#8492A6] focus:border-[#38BDF8] focus:shadow-[0_0_18px_rgba(56,189,248,0.22)] focus:outline-none transition"
+                className="w-full rounded-full border border-white/15 bg-[#151822] pl-11 pr-10 py-3 text-sm text-[#F5F7FA] placeholder:text-[#8492A6] focus:border-[#38BDF8] focus:outline-none transition"
               />
               {search && (
                 <button
@@ -564,8 +567,8 @@ export function TrackerApp() {
                       onClick={() => setPhaseFilter(tab)}
                       className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-all duration-200 cursor-pointer ${
                         selected
-                          ? "bg-[#38BDF8]/20 border border-[#38BDF8] text-[#F8FAFC] shadow-[0_0_14px_rgba(56,189,248,0.25)]"
-                          : "border border-white/10 bg-[#121624]/80 text-[#CBD5E1] hover:text-white"
+                          ? "bg-[#38BDF8]/18 border border-[#38BDF8] text-[#F5F7FA]"
+                          : "border border-white/10 bg-[#151822] text-[#CBD5E1] hover:text-white"
                       }`}
                     >
                       {tab}
@@ -682,6 +685,25 @@ export function TrackerApp() {
                         <span className="truncate">
                           {p.sub_pattern} • {p.difficulty}
                         </span>
+                        <span
+                          className={`text-[11px] font-semibold ${
+                            isDueForRevision(prog)
+                              ? "text-rose-300"
+                              : solved
+                                ? "text-emerald-300"
+                                : prog?.attempted
+                                  ? "text-amber-300"
+                                  : "text-[#94A3B8]"
+                          }`}
+                        >
+                          • {isDueForRevision(prog)
+                            ? "Due"
+                            : solved
+                              ? "Solved"
+                              : prog?.attempted
+                                ? "Attempted"
+                                : "Todo"}
+                        </span>
                         {prereq.status === "locked" && (
                           <button
                             type="button"
@@ -737,15 +759,10 @@ export function TrackerApp() {
 
             {dueProblems.length === 0 ? (
               <div className="liquid-content-card rounded-[28px] py-14 px-6 flex flex-col items-center text-center">
-                <LiquidGlass
-                  radius={999}
-                  tint={0.12}
-                  scale={24}
-                  className="mb-4 flex h-18 w-18 items-center justify-center border border-white/25"
-                >
+                <div className="mb-4 flex h-18 w-18 items-center justify-center rounded-full border border-white/10 bg-[#10131B]">
                   <Verified className="h-8 w-8 text-emerald-400" />
-                </LiquidGlass>
-                <h3 className="font-display text-xl font-bold text-[#F8FAFC]">
+                </div>
+                <h3 className="font-display text-xl font-bold text-[#F5F7FA]">
                   All caught up
                 </h3>
                 <p className="mt-1 text-xs text-[#CBD5E1]">
@@ -793,28 +810,20 @@ export function TrackerApp() {
 
                       <div className="grid grid-cols-3 gap-2 pt-1">
                         {(["struggled", "effort", "clean"] as Confidence[]).map(
-                          (c) => {
-                            const col =
-                              c === "struggled"
-                                ? "border-rose-400/50 bg-rose-500/15 text-rose-200"
+                          (c) => (
+                            <button
+                              key={c}
+                              type="button"
+                              onClick={() => handleRateConfidence(p, c)}
+                              className="rounded-full border border-white/15 bg-[#10131B] hover:bg-white/10 py-2 text-xs font-semibold text-[#F5F7FA] transition active:scale-95 cursor-pointer"
+                            >
+                              {c === "struggled"
+                                ? "3d"
                                 : c === "effort"
-                                  ? "border-amber-400/50 bg-amber-500/15 text-amber-200"
-                                  : "border-emerald-400/50 bg-emerald-500/15 text-emerald-200";
-                            return (
-                              <button
-                                key={c}
-                                type="button"
-                                onClick={() => handleRateConfidence(p, c)}
-                                className={`rounded-full border py-2 text-xs font-bold transition active:scale-95 cursor-pointer ${col}`}
-                              >
-                                {c === "struggled"
-                                  ? "3d"
-                                  : c === "effort"
-                                    ? "7d"
-                                    : "21d"}
-                              </button>
-                            );
-                          }
+                                  ? "7d"
+                                  : "21d"}
+                            </button>
+                          )
                         )}
                       </div>
                     </div>
@@ -860,9 +869,9 @@ export function TrackerApp() {
           className="border border-white/25 p-1.5 shadow-[0_14px_38px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.35)]"
         >
           <div className="relative grid grid-cols-4 h-14">
-            {/* Sliding Liquid Bubble */}
+            {/* Sliding Monochrome Liquid Bubble */}
             <div
-              className="absolute top-0.5 bottom-0.5 w-[calc(25%-4px)] left-0.5 rounded-full bg-gradient-to-br from-[#38BDF8]/30 to-white/15 border border-white/40 shadow-[0_0_18px_rgba(56,189,248,0.28)] transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)]"
+              className="absolute top-0.5 bottom-0.5 w-[calc(25%-4px)] left-0.5 rounded-full bg-white/15 border border-white/30 transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)]"
               style={{ transform: `translateX(${activeNavIndex * 100}%)` }}
             />
 

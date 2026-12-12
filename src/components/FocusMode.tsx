@@ -249,7 +249,7 @@ export function FocusMode({
               href={activeProblem.practice_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-[#38BDF8] hover:bg-[#7DD3FC] px-4 py-2.5 text-xs font-bold text-slate-950 liquid-glow transition"
+              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#10131B] hover:bg-white/10 px-4 py-2.5 text-xs font-semibold text-[#F5F7FA] transition"
             >
               Open {activeProblem.platform}
               <ExternalLink className="h-3.5 w-3.5" />
@@ -292,58 +292,50 @@ export function FocusMode({
           </div>
         </div>
 
-        {/* Liquid Glass Disc Timer */}
+        {/* Flat Timer Card + ONE prominent glass Start/Pause button */}
         <div className="lg:col-span-2 liquid-content-card rounded-[28px] p-6 flex flex-col items-center justify-between space-y-6">
           <span className="text-[11px] font-bold uppercase tracking-widest text-[#94A3B8]">
             Blind Attempt Timer
           </span>
 
-          <LiquidGlass
-            radius={999}
-            tint={running ? 0.14 : 0.08}
-            scale={28}
-            bevelDepth={14}
-            className="border border-white/20 shadow-[0_14px_40px_rgba(0,0,0,0.4)]"
-          >
-            <div className="relative flex h-[214px] w-[214px] items-center justify-center">
-              <svg width="214" height="214" className="-rotate-90">
-                <defs>
-                  <linearGradient id="liquidRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#38BDF8" />
-                    <stop offset="100%" stopColor="#10B981" />
-                  </linearGradient>
-                </defs>
-                <circle
-                  cx="107"
-                  cy="107"
-                  r={radius}
-                  fill="none"
-                  stroke="rgba(255,255,255,0.1)"
-                  strokeWidth="9"
-                />
-                <circle
-                  cx="107"
-                  cy="107"
-                  r={radius}
-                  fill="none"
-                  stroke="url(#liquidRingGrad)"
-                  strokeWidth="9"
-                  strokeLinecap="round"
-                  strokeDasharray={circumference}
-                  strokeDashoffset={dashOffset}
-                  className="transition-[stroke-dashoffset] duration-700 ease-linear"
-                />
-              </svg>
-              <div className="absolute inset-0 flex flex-col items-center justify-center">
-                <span className="font-mono text-4xl font-bold tracking-tight text-[#F8FAFC]">
-                  {mm}:{ss}
-                </span>
-                <span className="mt-1 text-[10px] font-bold uppercase tracking-widest text-[#94A3B8]">
-                  Logged {formatDuration((prog?.time_spent_sec ?? 0) + elapsedSinceLog)}
-                </span>
-              </div>
+          <div className="relative flex h-[214px] w-[214px] items-center justify-center rounded-full border border-white/10 bg-[#10131B]">
+            <svg width="214" height="214" className="-rotate-90">
+              <defs>
+                <linearGradient id="liquidRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#38BDF8" />
+                  <stop offset="100%" stopColor="#10B981" />
+                </linearGradient>
+              </defs>
+              <circle
+                cx="107"
+                cy="107"
+                r={radius}
+                fill="none"
+                stroke="rgba(255,255,255,0.1)"
+                strokeWidth="9"
+              />
+              <circle
+                cx="107"
+                cy="107"
+                r={radius}
+                fill="none"
+                stroke="url(#liquidRingGrad)"
+                strokeWidth="9"
+                strokeLinecap="round"
+                strokeDasharray={circumference}
+                strokeDashoffset={dashOffset}
+                className="transition-[stroke-dashoffset] duration-700 ease-linear"
+              />
+            </svg>
+            <div className="absolute inset-0 flex flex-col items-center justify-center">
+              <span className="font-mono text-4xl font-bold tracking-tight text-[#F8FAFC]">
+                {mm}:{ss}
+              </span>
+              <span className="mt-1 text-[10px] font-bold uppercase tracking-widest text-[#94A3B8]">
+                Logged {formatDuration((prog?.time_spent_sec ?? 0) + elapsedSinceLog)}
+              </span>
             </div>
-          </LiquidGlass>
+          </div>
 
           <div className="flex flex-wrap items-center justify-center gap-2.5">
             <button
@@ -352,7 +344,7 @@ export function FocusMode({
                 setRunning(false);
                 setSecondsLeft(DEFAULT_SECONDS);
               }}
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 hover:bg-white/15 px-4 py-2.5 text-xs font-semibold text-[#F8FAFC] active:scale-95 transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#10131B] hover:bg-white/10 px-4 py-2.5 text-xs font-semibold text-[#F8FAFC] active:scale-95 transition cursor-pointer"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               Reset
@@ -361,24 +353,33 @@ export function FocusMode({
             <button
               type="button"
               onClick={() => setRunning(!running)}
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#38BDF8] hover:bg-[#7DD3FC] px-5 py-2.5 text-xs font-bold text-slate-950 liquid-glow active:scale-95 transition cursor-pointer"
+              className="rounded-full active:scale-95 transition cursor-pointer"
             >
-              {running ? (
-                <>
-                  <Pause className="h-4 w-4" /> Pause
-                </>
-              ) : (
-                <>
-                  <Play className="h-4 w-4" /> Start 25m
-                </>
-              )}
+              <LiquidGlass
+                radius={999}
+                tint={0.22}
+                scale={22}
+                bevelDepth={10}
+                className="border border-[#38BDF8]/65 bg-[#38BDF8]/25"
+                contentClassName="inline-flex items-center gap-1.5 px-5 py-2.5 text-xs font-bold text-[#F5F7FA]"
+              >
+                {running ? (
+                  <>
+                    <Pause className="h-4 w-4" /> Pause
+                  </>
+                ) : (
+                  <>
+                    <Play className="h-4 w-4" /> Start 25m
+                  </>
+                )}
+              </LiquidGlass>
             </button>
 
             <button
               type="button"
               disabled={elapsedSinceLog === 0}
               onClick={handleLogTime}
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 hover:bg-white/15 disabled:opacity-35 px-4 py-2.5 text-xs font-semibold text-[#F8FAFC] active:scale-95 transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#10131B] hover:bg-white/10 disabled:opacity-35 px-4 py-2.5 text-xs font-semibold text-[#F8FAFC] active:scale-95 transition cursor-pointer"
             >
               <Save className="h-3.5 w-3.5" />
               Save

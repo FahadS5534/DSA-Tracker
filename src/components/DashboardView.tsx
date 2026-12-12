@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { PHASE_TABS, Problem, StudySession, UserProgress } from "@/lib/types";
 import {
   computeStreaks,
@@ -29,6 +29,19 @@ export function DashboardView({
   onUpdateDailyGoal,
 }: DashboardViewProps) {
   const [goalInput, setGoalInput] = useState(String(dailyGoal));
+  const [reducedGlass, setReducedGlass] = useState(false);
+
+  useEffect(() => {
+    const saved = localStorage.getItem("dsa_reduced_glass") === "true";
+    setReducedGlass(saved);
+    document.documentElement.dataset.reducedGlass = saved ? "true" : "false";
+  }, []);
+
+  function toggleReducedGlass(next: boolean) {
+    setReducedGlass(next);
+    localStorage.setItem("dsa_reduced_glass", String(next));
+    document.documentElement.dataset.reducedGlass = next ? "true" : "false";
+  }
 
   const stats = useMemo(() => {
     const total = problems.length;
@@ -100,7 +113,7 @@ export function DashboardView({
       {/* Header Card */}
       <div className="liquid-content-card rounded-[28px] p-6 space-y-5">
         <div className="flex items-center gap-4">
-          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#38BDF8] to-[#0284C7] font-display text-2xl font-bold text-slate-950 liquid-glow">
+          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#38BDF8] font-display text-2xl font-bold text-slate-950">
             {initial}
           </div>
           <div className="min-w-0">
@@ -179,9 +192,9 @@ export function DashboardView({
             </span>
           </div>
 
-          <div className="h-2 w-full overflow-hidden rounded-full bg-[#0C0F1A] border border-white/10">
+          <div className="h-2 w-full overflow-hidden rounded-full bg-[#10131B] border border-white/10">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-[#38BDF8] to-[#10B981] shadow-[0_0_10px_rgba(56,189,248,0.5)] transition-all duration-500"
+              className="h-full rounded-full bg-gradient-to-r from-[#38BDF8] to-[#10B981] transition-all duration-500"
               style={{
                 width: `${Math.min(100, Math.round((todaySolved / Math.max(1, dailyGoal)) * 100))}%`,
               }}
@@ -222,10 +235,10 @@ export function DashboardView({
           </h3>
           <div className="flex items-center gap-1.5 text-[11px] text-[#8492A6]">
             <span>Less</span>
-            <span className="h-3 w-3 rounded-[4px] bg-[#0C0F1A]" />
+            <span className="h-3 w-3 rounded-[4px] bg-[#10131B]" />
             <span className="h-3 w-3 rounded-[4px] bg-[#38BDF8]/35" />
             <span className="h-3 w-3 rounded-[4px] bg-[#38BDF8]/70" />
-            <span className="h-3 w-3 rounded-[4px] bg-[#38BDF8] shadow-[0_0_6px_rgba(56,189,248,0.6)]" />
+            <span className="h-3 w-3 rounded-[4px] bg-[#38BDF8]" />
             <span>More</span>
           </div>
         </div>
@@ -233,12 +246,12 @@ export function DashboardView({
           {heatmapDays.map((d) => {
             const bg =
               d.count === 0
-                ? "bg-[#0C0F1A]"
+                ? "bg-[#10131B]"
                 : d.count === 1
                   ? "bg-[#38BDF8]/35"
                   : d.count <= 3
                     ? "bg-[#38BDF8]/70"
-                    : "bg-[#38BDF8] shadow-[0_0_6px_rgba(56,189,248,0.55)]";
+                    : "bg-[#38BDF8]";
             return (
               <div
                 key={d.date}
@@ -309,6 +322,32 @@ export function DashboardView({
             </tbody>
           </table>
         </div>
+      </div>
+      {/* Appearance: Reduced Glass */}
+      <div className="liquid-content-card rounded-[26px] p-5 flex items-center justify-between gap-4">
+        <div>
+          <h3 className="text-sm font-semibold text-[#F5F7FA]">Reduced glass</h3>
+          <p className="text-xs text-[#94A3B8]">
+            Use solid surfaces with no backdrop refraction or blur
+          </p>
+        </div>
+        <button
+          type="button"
+          role="switch"
+          aria-checked={reducedGlass}
+          onClick={() => toggleReducedGlass(!reducedGlass)}
+          className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full border transition cursor-pointer ${
+            reducedGlass
+              ? "border-[#38BDF8] bg-[#38BDF8]"
+              : "border-white/15 bg-[#10131B]"
+          }`}
+        >
+          <span
+            className={`inline-block h-5 w-5 rounded-full bg-white transition-transform ${
+              reducedGlass ? "translate-x-6" : "translate-x-1"
+            }`}
+          />
+        </button>
       </div>
     </div>
   );

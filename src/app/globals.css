@@ -2,9 +2,9 @@
 
 :root {
   color-scheme: dark;
-  --lq-bg: #070912;
-  --lq-surface: rgba(18, 22, 36, 0.84);
-  --lq-surface-nested: rgba(12, 15, 26, 0.8);
+  --lq-bg: #0b0d14;
+  --lq-surface: #151822;
+  --lq-surface-nested: #10131b;
   --lq-border: rgba(255, 255, 255, 0.1);
   --lq-rim: rgba(255, 255, 255, 0.22);
   --lq-accent: #38bdf8;
@@ -13,15 +13,23 @@
 body {
   background-color: var(--lq-bg);
   background-image:
-    radial-gradient(circle at 15% 12%, rgba(79, 70, 229, 0.28), transparent 42%),
-    radial-gradient(circle at 85% 18%, rgba(6, 182, 212, 0.22), transparent 40%),
-    radial-gradient(circle at 75% 78%, rgba(217, 70, 239, 0.18), transparent 44%),
-    radial-gradient(circle at 20% 80%, rgba(20, 184, 166, 0.2), transparent 42%),
-    radial-gradient(circle at 50% 48%, rgba(249, 115, 22, 0.1), transparent 38%);
+    radial-gradient(circle at 18% 14%, rgba(79, 70, 229, 0.15), transparent 44%),
+    radial-gradient(circle at 82% 20%, rgba(6, 182, 212, 0.12), transparent 42%),
+    radial-gradient(circle at 24% 82%, rgba(20, 184, 166, 0.1), transparent 44%);
   background-attachment: fixed;
-  color: #f8fafc;
+  color: #f5f7fa;
   font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
+}
+
+[data-reduced-glass="true"] body {
+  background-image: none;
+}
+
+[data-reduced-glass="true"] [data-refract] {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background-color: #151822 !important;
 }
 
 .font-display {
@@ -32,16 +40,10 @@ body {
   font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
+/* Flat content surface — no backdrop blur, no heavy shadow */
 .liquid-content-card {
-  background: linear-gradient(135deg, rgba(20, 25, 42, 0.88), rgba(14, 18, 30, 0.82));
+  background: var(--lq-surface);
   border: 1px solid var(--lq-border);
-  box-shadow:
-    0 10px 28px rgba(0, 0, 0, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.14);
-}
-
-.liquid-glow {
-  box-shadow: 0 8px 24px rgba(56, 189, 248, 0.3);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -56,7 +58,7 @@ body {
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #070912;
+  background: var(--lq-bg);
 }
 ::-webkit-scrollbar-thumb {
   background: rgba(148, 163, 184, 0.25);
