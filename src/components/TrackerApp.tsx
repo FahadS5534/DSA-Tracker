@@ -23,6 +23,7 @@ import { ConfidenceModal } from "./ConfidenceModal";
 import { ProblemDrawer } from "./ProblemDrawer";
 import { FocusMode } from "./FocusMode";
 import { DashboardView } from "./DashboardView";
+import { LiquidGlass } from "./ui/liquid-glass";
 import {
   ListChecks,
   CalendarClock,
@@ -898,57 +899,66 @@ export function TrackerApp() {
         )}
       </main>
 
-      {/* Floating Glassmorphic Pill Navbar */}
-      <nav className="fixed bottom-4 left-1/2 z-40 w-[min(92vw,420px)] -translate-x-1/2 rounded-[32px] border border-white/15 bg-[#151518]/85 backdrop-blur-xl p-1.5 shadow-[0_14px_34px_rgba(0,0,0,0.65)]">
-        <div className="relative grid grid-cols-4 h-14">
-          {/* Sliding Red Highlight */}
-          <div
-            className="absolute top-0.5 bottom-0.5 w-[calc(25%-4px)] left-0.5 rounded-[24px] bg-[#E50914]/20 border border-[#E50914]/50 shadow-[0_0_20px_rgba(229,9,20,0.3)] transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)]"
-            style={{ transform: `translateX(${activeNavIndex * 100}%)` }}
-          />
+      {/* Floating Liquid Glass Pill Navbar */}
+      <nav className="fixed bottom-4 left-1/2 z-40 w-[min(92vw,420px)] -translate-x-1/2">
+        <LiquidGlass
+          radius={32}
+          tint={0.08}
+          scale={28}
+          bevelDepth={12}
+          aberration={3}
+          className="border border-white/15 bg-[#151518]/75 p-1.5 shadow-[0_14px_34px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.2)]"
+        >
+          <div className="relative grid grid-cols-4 h-14">
+            {/* Sliding Red Highlight */}
+            <div
+              className="absolute top-0.5 bottom-0.5 w-[calc(25%-4px)] left-0.5 rounded-[24px] bg-[#E50914]/20 border border-[#E50914]/50 shadow-[0_0_20px_rgba(229,9,20,0.3)] transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)]"
+              style={{ transform: `translateX(${activeNavIndex * 100}%)` }}
+            />
 
-          {NAV_TABS.map((t) => {
-            const active = activeTab === t.id;
-            const badge = t.id === "revision" ? dueProblems.length : 0;
-            const Icon =
-              t.id === "tracker"
-                ? ListChecks
-                : t.id === "revision"
-                  ? CalendarClock
-                  : t.id === "focus"
-                    ? Play
-                    : UserIcon;
+            {NAV_TABS.map((t) => {
+              const active = activeTab === t.id;
+              const badge = t.id === "revision" ? dueProblems.length : 0;
+              const Icon =
+                t.id === "tracker"
+                  ? ListChecks
+                  : t.id === "revision"
+                    ? CalendarClock
+                    : t.id === "focus"
+                      ? Play
+                      : UserIcon;
 
-            return (
-              <button
-                key={t.id}
-                type="button"
-                onClick={() => setActiveTab(t.id)}
-                className="relative z-10 flex flex-col items-center justify-center gap-0.5 cursor-pointer"
-              >
-                <div
-                  className={`relative transition-transform duration-200 ${
-                    active ? "-translate-y-0.5 scale-110 text-[#FF1E2D]" : "text-[#6B6B73]"
-                  }`}
+              return (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => setActiveTab(t.id)}
+                  className="relative z-10 flex flex-col items-center justify-center gap-0.5 cursor-pointer"
                 >
-                  <Icon className="h-5 w-5" />
-                  {badge > 0 && (
-                    <span className="absolute -right-2.5 -top-1.5 rounded-full bg-[#E50914] px-1.5 py-0.2 text-[9px] font-bold text-white shadow-[0_0_8px_rgba(229,9,20,0.6)]">
-                      {badge}
-                    </span>
-                  )}
-                </div>
-                <span
-                  className={`text-[10px] font-semibold ${
-                    active ? "text-[#FF1E2D]" : "text-[#6B6B73]"
-                  }`}
-                >
-                  {t.label}
-                </span>
-              </button>
-            );
-          })}
-        </div>
+                  <div
+                    className={`relative transition-transform duration-200 ${
+                      active ? "-translate-y-0.5 scale-110 text-[#FF1E2D]" : "text-[#6B6B73]"
+                    }`}
+                  >
+                    <Icon className="h-5 w-5" />
+                    {badge > 0 && (
+                      <span className="absolute -right-2.5 -top-1.5 rounded-full bg-[#E50914] px-1.5 py-0.2 text-[9px] font-bold text-white shadow-[0_0_8px_rgba(229,9,20,0.6)]">
+                        {badge}
+                      </span>
+                    )}
+                  </div>
+                  <span
+                    className={`text-[10px] font-semibold ${
+                      active ? "text-[#FF1E2D]" : "text-[#6B6B73]"
+                    }`}
+                  >
+                    {t.label}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </LiquidGlass>
       </nav>
 
       <ProblemDrawer
