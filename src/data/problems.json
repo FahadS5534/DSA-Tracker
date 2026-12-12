@@ -1,0 +1,3282 @@
+[
+  {
+    "id": 1,
+    "phase_tab": "1. Arrays",
+    "sub_pattern": "Arrays - Fundamentals",
+    "title": "Largest & Second Largest Element (Striver A2Z)",
+    "practice_url": "https://www.geeksforgeeks.org/problems/second-largest3735/1",
+    "platform": "GFG",
+    "difficulty": "Easy",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Core single-pass refresher from Striver Fundamentals; rebuilds tracking running maximums without sorting.",
+    "readiness": "Yes",
+    "prerequisite_ids": [],
+    "underlying_algo": "None \u2014 single linear scan with two variables"
+  },
+  {
+    "id": 2,
+    "phase_tab": "1. Arrays",
+    "sub_pattern": "Arrays - Fundamentals",
+    "title": "Check if Array Is Sorted and Rotated (LC 1752)",
+    "practice_url": "https://leetcode.com/problems/check-if-array-is-sorted-and-rotated/",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "source": "Related LeetCode",
+    "how_related": "Directly tests Striver's sorted-array & rotation intuition by counting circular order drops (at most 1).",
+    "readiness": "Yes",
+    "prerequisite_ids": [],
+    "underlying_algo": "None \u2014 circular index comparison (i+1) % n"
+  },
+  {
+    "id": 3,
+    "phase_tab": "1. Arrays",
+    "sub_pattern": "Arrays - Fundamentals",
+    "title": "Remove Duplicates from Sorted Array (LC 26)",
+    "practice_url": "https://leetcode.com/problems/remove-duplicates-from-sorted-array/",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver Logic Building anchor for in-place array compaction using slow/fast write pointers.",
+    "readiness": "Yes",
+    "prerequisite_ids": [],
+    "underlying_algo": "In-place slow/fast write pointer"
+  },
+  {
+    "id": 4,
+    "phase_tab": "1. Arrays",
+    "sub_pattern": "Arrays - Fundamentals",
+    "title": "Remove Duplicates from Sorted Array II (LC 80)",
+    "practice_url": "https://leetcode.com/problems/remove-duplicates-from-sorted-array-ii/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Direct twist on LC 26 allowing each element at most twice by comparing against nums[k-2].",
+    "readiness": "Yes",
+    "prerequisite_ids": [],
+    "underlying_algo": "In-place write pointer comparing with k-2"
+  },
+  {
+    "id": 5,
+    "phase_tab": "1. Arrays",
+    "sub_pattern": "Arrays - Fundamentals",
+    "title": "Move Zeroes (LC 283)",
+    "practice_url": "https://leetcode.com/problems/move-zeroes/",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver Logic Building anchor for stable in-place partitioning while preserving relative order.",
+    "readiness": "Yes",
+    "prerequisite_ids": [],
+    "underlying_algo": "In-place write pointer / swap partitioning"
+  },
+  {
+    "id": 6,
+    "phase_tab": "1. Arrays",
+    "sub_pattern": "Arrays - Fundamentals",
+    "title": "Apply Operations to an Array (LC 2460)",
+    "practice_url": "https://leetcode.com/problems/apply-operations-to-an-array/",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "source": "Related LeetCode",
+    "how_related": "Combines adjacent simulation with LC 283 (Move Zeroes) compaction at the end.",
+    "readiness": "Yes",
+    "prerequisite_ids": [],
+    "underlying_algo": "Simulation + Move Zeroes compaction"
+  },
+  {
+    "id": 7,
+    "phase_tab": "1. Arrays",
+    "sub_pattern": "Arrays - Fundamentals",
+    "title": "Rotate Array (LC 189)",
+    "practice_url": "https://leetcode.com/problems/rotate-array/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver Fundamentals 'Left/Right Rotate by K Places'; reinforces O(1) space via triple reversal.",
+    "readiness": "Yes",
+    "prerequisite_ids": [],
+    "underlying_algo": "Three-step reversal algorithm"
+  },
+  {
+    "id": 8,
+    "phase_tab": "1. Arrays",
+    "sub_pattern": "Arrays - Fundamentals",
+    "title": "Max Consecutive Ones (LC 485)",
+    "practice_url": "https://leetcode.com/problems/max-consecutive-ones/",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver Fundamentals anchor for streak counting; foundation for Max Consecutive Ones III.",
+    "readiness": "Yes",
+    "prerequisite_ids": [],
+    "underlying_algo": "None \u2014 running streak counter"
+  },
+  {
+    "id": 9,
+    "phase_tab": "1. Arrays",
+    "sub_pattern": "Arrays - Fundamentals",
+    "title": "Missing Number (LC 268)",
+    "practice_url": "https://leetcode.com/problems/missing-number/",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver Logic Building anchor; uses Gauss sum or XOR cancellation to find the missing index.",
+    "readiness": "Yes",
+    "prerequisite_ids": [],
+    "underlying_algo": "Gauss sum formula n(n+1)/2 or XOR cancellation"
+  },
+  {
+    "id": 10,
+    "phase_tab": "1. Arrays",
+    "sub_pattern": "Arrays - Fundamentals",
+    "title": "Single Number (LC 136)",
+    "practice_url": "https://leetcode.com/problems/single-number/",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "source": "Related LeetCode",
+    "how_related": "Uses the exact same XOR self-cancellation property introduced in Missing Number (LC 268).",
+    "readiness": "Yes",
+    "prerequisite_ids": [],
+    "underlying_algo": "Bitwise XOR cancellation (a ^ a = 0)"
+  },
+  {
+    "id": 11,
+    "phase_tab": "1. Arrays",
+    "sub_pattern": "Arrays - Fundamentals",
+    "title": "Union & Intersection of Two Sorted Arrays (Striver A2Z / LC 349)",
+    "practice_url": "https://leetcode.com/problems/intersection-of-two-arrays/",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver Logic Building merge-step drill; builds muscle memory for two-array pointer traversal.",
+    "readiness": "Yes",
+    "prerequisite_ids": [],
+    "underlying_algo": "Merge-sort style two-pointer traversal"
+  },
+  {
+    "id": 12,
+    "phase_tab": "1. Arrays",
+    "sub_pattern": "Arrays - Fundamentals",
+    "title": "Intersection of Two Arrays II (LC 350)",
+    "practice_url": "https://leetcode.com/problems/intersection-of-two-arrays-ii/",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "source": "Related LeetCode",
+    "how_related": "Twist on LC 349 that preserves element multiplicity using frequency maps or sorted two pointers.",
+    "readiness": "Yes",
+    "prerequisite_ids": [],
+    "underlying_algo": "HashMap frequency counting or sorted two pointers"
+  },
+  {
+    "id": 13,
+    "phase_tab": "1. Arrays",
+    "sub_pattern": "Arrays - Fundamentals",
+    "title": "Find All Numbers Disappeared in an Array (LC 448)",
+    "practice_url": "https://leetcode.com/problems/find-all-numbers-disappeared-in-an-array/",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "source": "Related LeetCode",
+    "how_related": "Extends Missing Number (LC 268) to multiple missing values in O(1) space via index sign marking.",
+    "readiness": "After #9",
+    "prerequisite_ids": [
+      9
+    ],
+    "underlying_algo": "Cyclic sort / in-place index negation marking"
+  },
+  {
+    "id": 14,
+    "phase_tab": "1. Arrays",
+    "sub_pattern": "Arrays - Fundamentals",
+    "title": "Find All Duplicates in an Array (LC 442)",
+    "practice_url": "https://leetcode.com/problems/find-all-duplicates-in-an-array/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Same in-place index negation trick as LC 448, flagging indices already flipped negative.",
+    "readiness": "After #13",
+    "prerequisite_ids": [
+      13
+    ],
+    "underlying_algo": "In-place index negation marking (values in 1..n)"
+  },
+  {
+    "id": 15,
+    "phase_tab": "1. Arrays",
+    "sub_pattern": "Arrays - Prefix Sum & Hashing",
+    "title": "Two Sum (LC 1)",
+    "practice_url": "https://leetcode.com/problems/two-sum/",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver Medium FAQ anchor for complement lookup in O(n) via hash map.",
+    "readiness": "Yes",
+    "prerequisite_ids": [],
+    "underlying_algo": "HashMap complement lookup"
+  },
+  {
+    "id": 16,
+    "phase_tab": "1. Arrays",
+    "sub_pattern": "Arrays - Prefix Sum & Hashing",
+    "title": "Running Sum of 1d Array (LC 1480)",
+    "practice_url": "https://leetcode.com/problems/running-sum-of-1d-array/",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "source": "Related LeetCode",
+    "how_related": "Warmup for building prefix sums in place before tackling subarray sum problems.",
+    "readiness": "Yes",
+    "prerequisite_ids": [],
+    "underlying_algo": "Prefix sum construction"
+  },
+  {
+    "id": 17,
+    "phase_tab": "1. Arrays",
+    "sub_pattern": "Arrays - Prefix Sum & Hashing",
+    "title": "Find Pivot Index (LC 724)",
+    "practice_url": "https://leetcode.com/problems/find-pivot-index/",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "source": "Related LeetCode",
+    "how_related": "Applies total sum minus left prefix sum to balance left and right array partitions in O(1) space.",
+    "readiness": "Yes",
+    "prerequisite_ids": [],
+    "underlying_algo": "Prefix / suffix sum balance"
+  },
+  {
+    "id": 18,
+    "phase_tab": "1. Arrays",
+    "sub_pattern": "Arrays - Prefix Sum & Hashing",
+    "title": "Product of Array Except Self (LC 238)",
+    "practice_url": "https://leetcode.com/problems/product-of-array-except-self/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Multiplicative twin of LC 724; combines prefix product and suffix product without division.",
+    "readiness": "Yes",
+    "prerequisite_ids": [],
+    "underlying_algo": "Prefix and suffix product arrays (O(1) extra space)"
+  },
+  {
+    "id": 19,
+    "phase_tab": "1. Arrays",
+    "sub_pattern": "Arrays - Prefix Sum & Hashing",
+    "title": "Subarray Sum Equals K (LC 560)",
+    "practice_url": "https://leetcode.com/problems/subarray-sum-equals-k/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Direct bridge from Two Sum (LC 1) to subarrays: looks up (prefixSum - k) frequencies in a HashMap.",
+    "readiness": "After #15",
+    "prerequisite_ids": [
+      15
+    ],
+    "underlying_algo": "Prefix Sum + HashMap frequency counting"
+  },
+  {
+    "id": 20,
+    "phase_tab": "1. Arrays",
+    "sub_pattern": "Arrays - Prefix Sum & Hashing",
+    "title": "Maximum Size Subarray Sum Equals k (LC 325)",
+    "practice_url": "https://leetcode.com/problems/maximum-size-subarray-sum-equals-k/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Longest-length twin of LC 560; stores the earliest index of each prefix sum instead of counts.",
+    "readiness": "After #19",
+    "prerequisite_ids": [
+      19
+    ],
+    "underlying_algo": "Prefix Sum + HashMap (earliest occurrence index)"
+  },
+  {
+    "id": 21,
+    "phase_tab": "1. Arrays",
+    "sub_pattern": "Arrays - Prefix Sum & Hashing",
+    "title": "Contiguous Array (LC 525)",
+    "practice_url": "https://leetcode.com/problems/contiguous-array/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Twist on LC 325: convert 0s to -1 so equal 0s and 1s reduces to longest subarray with sum 0.",
+    "readiness": "After #20",
+    "prerequisite_ids": [
+      20
+    ],
+    "underlying_algo": "0 -> -1 transformation + Prefix Sum HashMap"
+  },
+  {
+    "id": 22,
+    "phase_tab": "1. Arrays",
+    "sub_pattern": "Arrays - Prefix Sum & Hashing",
+    "title": "Continuous Subarray Sum (LC 523)",
+    "practice_url": "https://leetcode.com/problems/continuous-subarray-sum/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Modular twist on LC 325: two equal remainders (prefix % k) at distance >= 2 give a multiple of k.",
+    "readiness": "After #20",
+    "prerequisite_ids": [
+      20
+    ],
+    "underlying_algo": "Prefix Sum Modulo K + HashMap earliest index"
+  },
+  {
+    "id": 23,
+    "phase_tab": "1. Arrays",
+    "sub_pattern": "Arrays - Prefix Sum & Hashing",
+    "title": "Subarray Sums Divisible by K (LC 974)",
+    "practice_url": "https://leetcode.com/problems/subarray-sums-divisible-by-k/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Counting twin of LC 523; normalizes negative remainders ((sum % k) + k) % k and counts pairs.",
+    "readiness": "After #22",
+    "prerequisite_ids": [
+      22
+    ],
+    "underlying_algo": "Prefix Sum Modulo K + remainder frequency map"
+  },
+  {
+    "id": 24,
+    "phase_tab": "1. Arrays",
+    "sub_pattern": "Arrays - Prefix Sum & Hashing",
+    "title": "Make Sum Divisible by P (LC 1590)",
+    "practice_url": "https://leetcode.com/problems/make-sum-divisible-by-p/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Shortest-subarray twist on LC 523: find smallest subarray with sum congruent to (total % p).",
+    "readiness": "After #23",
+    "prerequisite_ids": [
+      23
+    ],
+    "underlying_algo": "Prefix Sum Modulo P + HashMap latest index"
+  },
+  {
+    "id": 25,
+    "phase_tab": "1. Arrays",
+    "sub_pattern": "Arrays - Prefix Sum & Hashing",
+    "title": "Count Number of Bad Pairs (LC 2364)",
+    "practice_url": "https://leetcode.com/problems/count-number-of-bad-pairs/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Rearranges j - i != nums[j] - nums[i] into nums[i] - i == nums[j] - j, then counts good pairs via HashMap.",
+    "readiness": "After #15",
+    "prerequisite_ids": [
+      15
+    ],
+    "underlying_algo": "Algebraic rearrangement + HashMap counting"
+  },
+  {
+    "id": 26,
+    "phase_tab": "1. Arrays",
+    "sub_pattern": "Arrays - Prefix Sum & Hashing",
+    "title": "Longest Consecutive Sequence (LC 128)",
+    "practice_url": "https://leetcode.com/problems/longest-consecutive-sequence/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Classic hashing pattern: start counting streak only when (num - 1) is absent from the HashSet.",
+    "readiness": "Yes",
+    "prerequisite_ids": [],
+    "underlying_algo": "HashSet sequence-start detection (O(n))"
+  },
+  {
+    "id": 27,
+    "phase_tab": "1. Arrays",
+    "sub_pattern": "Arrays - Kadane's Algorithm",
+    "title": "Maximum Subarray (LC 53)",
+    "practice_url": "https://leetcode.com/problems/maximum-subarray/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver Medium FAQ anchor for Kadane's algorithm: reset running sum whenever it drops below 0.",
+    "readiness": "Yes",
+    "prerequisite_ids": [],
+    "underlying_algo": "Kadane's Algorithm (local vs global max)"
+  },
+  {
+    "id": 28,
+    "phase_tab": "1. Arrays",
+    "sub_pattern": "Arrays - Kadane's Algorithm",
+    "title": "Best Time to Buy and Sell Stock (LC 121)",
+    "practice_url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "source": "Related LeetCode",
+    "how_related": "Equivalent to Kadane's on daily price differences; tracks minimum buy price seen so far.",
+    "readiness": "Yes",
+    "prerequisite_ids": [],
+    "underlying_algo": "Running minimum tracking (1-pass greedy)"
+  },
+  {
+    "id": 29,
+    "phase_tab": "1. Arrays",
+    "sub_pattern": "Arrays - Kadane's Algorithm",
+    "title": "Best Time to Buy and Sell Stock II (LC 122)",
+    "practice_url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Extends LC 121 to unlimited transactions by summing every positive day-over-day price delta.",
+    "readiness": "Yes",
+    "prerequisite_ids": [],
+    "underlying_algo": "Greedy positive-difference accumulation"
+  },
+  {
+    "id": 30,
+    "phase_tab": "1. Arrays",
+    "sub_pattern": "Arrays - Kadane's Algorithm",
+    "title": "Best Sightseeing Pair (LC 1014)",
+    "practice_url": "https://leetcode.com/problems/best-sightseeing-pair/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Splits values[i] + i and values[j] - j so you track running max(values[i] + i), just like LC 121.",
+    "readiness": "After #28",
+    "prerequisite_ids": [
+      28
+    ],
+    "underlying_algo": "Algebraic split + running prefix maximum"
+  },
+  {
+    "id": 31,
+    "phase_tab": "1. Arrays",
+    "sub_pattern": "Arrays - Kadane's Algorithm",
+    "title": "Maximum Absolute Sum of Any Subarray (LC 1749)",
+    "practice_url": "https://leetcode.com/problems/maximum-absolute-sum-of-any-subarray/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Runs both max-Kadane and min-Kadane (or max prefix - min prefix) in one pass.",
+    "readiness": "After #27",
+    "prerequisite_ids": [
+      27
+    ],
+    "underlying_algo": "Dual Kadane's (max & min subarray) or prefix range"
+  },
+  {
+    "id": 32,
+    "phase_tab": "1. Arrays",
+    "sub_pattern": "Arrays - Kadane's Algorithm",
+    "title": "Maximum Sum Circular Subarray (LC 918)",
+    "practice_url": "https://leetcode.com/problems/maximum-sum-circular-subarray/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Circular twist on LC 53: answer is max(normal Kadane, totalSum - min Kadane) with all-negative guard.",
+    "readiness": "After #31",
+    "prerequisite_ids": [
+      31
+    ],
+    "underlying_algo": "Kadane's + circular wrap-around via total - minSubarray"
+  },
+  {
+    "id": 33,
+    "phase_tab": "1. Arrays",
+    "sub_pattern": "Arrays - Kadane's Algorithm",
+    "title": "Maximum Subarray Sum with One Deletion (LC 1186)",
+    "practice_url": "https://leetcode.com/problems/maximum-subarray-sum-with-one-deletion/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "DP twist on Kadane's tracking best subarray ending at i with 0 deletions vs 1 deletion.",
+    "readiness": "After #27",
+    "prerequisite_ids": [
+      27
+    ],
+    "underlying_algo": "2-state Kadane's DP (noDelete, oneDelete)"
+  },
+  {
+    "id": 34,
+    "phase_tab": "1. Arrays",
+    "sub_pattern": "Arrays - Kadane's Algorithm",
+    "title": "Maximum Product Subarray (LC 152)",
+    "practice_url": "https://leetcode.com/problems/maximum-product-subarray/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver Hard FAQ anchor; negative numbers flip signs so track both running max and running min (or prefix/suffix).",
+    "readiness": "After #27",
+    "prerequisite_ids": [
+      27
+    ],
+    "underlying_algo": "Modified Kadane's tracking maxProd & minProd (or prefix/suffix)"
+  },
+  {
+    "id": 35,
+    "phase_tab": "1. Arrays",
+    "sub_pattern": "Arrays - Dutch National Flag & Rearrangement",
+    "title": "Sort Colors (LC 75)",
+    "practice_url": "https://leetcode.com/problems/sort-colors/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver Medium FAQ ('Sort 0s, 1s, 2s'); canonical 3-way in-place partitioning in one pass.",
+    "readiness": "Yes",
+    "prerequisite_ids": [],
+    "underlying_algo": "Dutch National Flag 3-pointer partitioning"
+  },
+  {
+    "id": 36,
+    "phase_tab": "1. Arrays",
+    "sub_pattern": "Arrays - Dutch National Flag & Rearrangement",
+    "title": "Leaders in an Array (Striver A2Z / LC 1299)",
+    "practice_url": "https://leetcode.com/problems/replace-elements-with-greatest-element-on-right-side/",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver Medium FAQ anchor; scans right-to-left maintaining the suffix maximum (LC 1299 is the direct variant).",
+    "readiness": "Yes",
+    "prerequisite_ids": [],
+    "underlying_algo": "Right-to-left suffix maximum scan"
+  },
+  {
+    "id": 37,
+    "phase_tab": "1. Arrays",
+    "sub_pattern": "Arrays - Dutch National Flag & Rearrangement",
+    "title": "Rearrange Array Elements by Sign (LC 2149)",
+    "practice_url": "https://leetcode.com/problems/rearrange-array-elements-by-sign/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver Medium FAQ anchor; places positives at even indices and negatives at odd indices.",
+    "readiness": "Yes",
+    "prerequisite_ids": [],
+    "underlying_algo": "Two-index placement (even/odd pointers)"
+  },
+  {
+    "id": 38,
+    "phase_tab": "1. Arrays",
+    "sub_pattern": "Arrays - Dutch National Flag & Rearrangement",
+    "title": "Wiggle Sort II (LC 324)",
+    "practice_url": "https://leetcode.com/problems/wiggle-sort-ii/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Harder alternating rearrangement combining Dutch National Flag 3-way partition with virtual indexing.",
+    "readiness": "After #35",
+    "prerequisite_ids": [
+      35
+    ],
+    "underlying_algo": "Median finding + virtual-index 3-way partitioning"
+  },
+  {
+    "id": 39,
+    "phase_tab": "1. Arrays",
+    "sub_pattern": "Arrays - Boyer-Moore Voting",
+    "title": "Majority Element (LC 169)",
+    "practice_url": "https://leetcode.com/problems/majority-element/",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver Medium FAQ anchor; cancels out non-majority pairs in O(1) space.",
+    "readiness": "Yes",
+    "prerequisite_ids": [],
+    "underlying_algo": "Boyer-Moore Majority Vote Algorithm"
+  },
+  {
+    "id": 40,
+    "phase_tab": "1. Arrays",
+    "sub_pattern": "Arrays - Boyer-Moore Voting",
+    "title": "Majority Element II (LC 229)",
+    "practice_url": "https://leetcode.com/problems/majority-element-ii/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver Hard FAQ anchor; extends Boyer-Moore to 2 candidates for > n/3 frequency plus verification pass.",
+    "readiness": "After #39",
+    "prerequisite_ids": [
+      39
+    ],
+    "underlying_algo": "Extended Boyer-Moore (2 candidates) + verification"
+  },
+  {
+    "id": 41,
+    "phase_tab": "1. Arrays",
+    "sub_pattern": "Arrays - Next Permutation",
+    "title": "Next Permutation (LC 31)",
+    "practice_url": "https://leetcode.com/problems/next-permutation/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver Medium FAQ anchor; find rightmost ascent, swap with next larger suffix digit, reverse suffix.",
+    "readiness": "Yes",
+    "prerequisite_ids": [],
+    "underlying_algo": "Lexicographical pivot + swap + suffix reverse"
+  },
+  {
+    "id": 42,
+    "phase_tab": "1. Arrays",
+    "sub_pattern": "Arrays - Next Permutation",
+    "title": "Next Greater Element III (LC 556)",
+    "practice_url": "https://leetcode.com/problems/next-greater-element-iii/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Applies Next Permutation (LC 31) directly to the digits of a 32-bit integer with overflow check.",
+    "readiness": "After #41",
+    "prerequisite_ids": [
+      41
+    ],
+    "underlying_algo": "Next Permutation on digit array + 32-bit bounds check"
+  },
+  {
+    "id": 43,
+    "phase_tab": "1. Arrays",
+    "sub_pattern": "Arrays - K-Sum",
+    "title": "3Sum (LC 15)",
+    "practice_url": "https://leetcode.com/problems/3sum/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver Medium FAQ anchor; sorts array, fixes one element, runs two pointers while skipping duplicates.",
+    "readiness": "After #15",
+    "prerequisite_ids": [
+      15
+    ],
+    "underlying_algo": "Sorting + Two Pointers + duplicate skipping"
+  },
+  {
+    "id": 44,
+    "phase_tab": "1. Arrays",
+    "sub_pattern": "Arrays - K-Sum",
+    "title": "3Sum Closest (LC 16)",
+    "practice_url": "https://leetcode.com/problems/3sum-closest/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Optimization twist on LC 15 minimizing |sum - target| instead of matching 0.",
+    "readiness": "After #43",
+    "prerequisite_ids": [
+      43
+    ],
+    "underlying_algo": "Sorting + Two Pointers minimizing absolute delta"
+  },
+  {
+    "id": 45,
+    "phase_tab": "1. Arrays",
+    "sub_pattern": "Arrays - K-Sum",
+    "title": "4Sum (LC 18)",
+    "practice_url": "https://leetcode.com/problems/4sum/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver Medium FAQ anchor; adds an outer loop over 3Sum with 64-bit sum overflow protection.",
+    "readiness": "After #43",
+    "prerequisite_ids": [
+      43
+    ],
+    "underlying_algo": "Sorting + nested loops + Two Pointers + pruning"
+  },
+  {
+    "id": 46,
+    "phase_tab": "1. Arrays",
+    "sub_pattern": "Arrays - K-Sum",
+    "title": "4Sum II (LC 454)",
+    "practice_url": "https://leetcode.com/problems/4sum-ii/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Meet-in-the-middle hashing twist on LC 18 across 4 separate arrays in O(n^2) instead of O(n^3).",
+    "readiness": "After #15",
+    "prerequisite_ids": [
+      15
+    ],
+    "underlying_algo": "Meet-in-the-middle pair sums + HashMap"
+  },
+  {
+    "id": 47,
+    "phase_tab": "1. Arrays",
+    "sub_pattern": "Arrays - Matrix",
+    "title": "Pascal's Triangle (LC 118)",
+    "practice_url": "https://leetcode.com/problems/pascals-triangle/",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver Medium FAQ (Pascal's Triangle I/II/III); builds rows from adjacent upper elements or nCr.",
+    "readiness": "Yes",
+    "prerequisite_ids": [],
+    "underlying_algo": "Row-by-row DP / binomial coefficient nCr"
+  },
+  {
+    "id": 48,
+    "phase_tab": "1. Arrays",
+    "sub_pattern": "Arrays - Matrix",
+    "title": "Pascal's Triangle II (LC 119)",
+    "practice_url": "https://leetcode.com/problems/pascals-triangle-ii/",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "source": "Related LeetCode",
+    "how_related": "Space-optimized LC 118 returning only row k in O(k) space by updating right-to-left or using nCr.",
+    "readiness": "Yes",
+    "prerequisite_ids": [],
+    "underlying_algo": "1D reverse-pass DP or iterative nCr formula"
+  },
+  {
+    "id": 49,
+    "phase_tab": "1. Arrays",
+    "sub_pattern": "Arrays - Matrix",
+    "title": "Set Matrix Zeroes (LC 73)",
+    "practice_url": "https://leetcode.com/problems/set-matrix-zeroes/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver Medium FAQ anchor; uses first row and first column as O(1) in-place zero markers.",
+    "readiness": "Yes",
+    "prerequisite_ids": [],
+    "underlying_algo": "In-place first-row/first-col marker flags"
+  },
+  {
+    "id": 50,
+    "phase_tab": "1. Arrays",
+    "sub_pattern": "Arrays - Matrix",
+    "title": "Rotate Image (LC 48)",
+    "practice_url": "https://leetcode.com/problems/rotate-image/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver Medium FAQ ('Rotate Matrix by 90 Degrees'); transpose matrix then reverse each row.",
+    "readiness": "Yes",
+    "prerequisite_ids": [],
+    "underlying_algo": "In-place matrix transpose + horizontal row reversal"
+  },
+  {
+    "id": 51,
+    "phase_tab": "1. Arrays",
+    "sub_pattern": "Arrays - Matrix",
+    "title": "Spiral Matrix (LC 54)",
+    "practice_url": "https://leetcode.com/problems/spiral-matrix/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver Medium FAQ anchor; peels matrix layer-by-layer using top/bottom/left/right boundaries.",
+    "readiness": "Yes",
+    "prerequisite_ids": [],
+    "underlying_algo": "4-boundary layer simulation"
+  },
+  {
+    "id": 52,
+    "phase_tab": "1. Arrays",
+    "sub_pattern": "Arrays - Matrix",
+    "title": "Spiral Matrix II (LC 59)",
+    "practice_url": "https://leetcode.com/problems/spiral-matrix-ii/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Inverse of LC 54: fills an n x n grid from 1 to n^2 using the exact same 4-boundary loop.",
+    "readiness": "After #51",
+    "prerequisite_ids": [
+      51
+    ],
+    "underlying_algo": "4-boundary spiral generation"
+  },
+  {
+    "id": 53,
+    "phase_tab": "1. Arrays",
+    "sub_pattern": "Arrays - Matrix",
+    "title": "Diagonal Traverse (LC 498)",
+    "practice_url": "https://leetcode.com/problems/diagonal-traverse/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Boundary-simulation sibling of Spiral Matrix; groups cells by (r + c) or flips direction at edges.",
+    "readiness": "After #51",
+    "prerequisite_ids": [
+      51
+    ],
+    "underlying_algo": "Diagonal invariant (r + c) / edge direction switching"
+  },
+  {
+    "id": 54,
+    "phase_tab": "1. Arrays",
+    "sub_pattern": "Arrays - Matrix",
+    "title": "Game of Life (LC 289)",
+    "practice_url": "https://leetcode.com/problems/game-of-life/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "In-place state encoding twist inspired by Set Matrix Zeroes (LC 73): uses 2-bit transitions (2/3).",
+    "readiness": "After #49",
+    "prerequisite_ids": [
+      49
+    ],
+    "underlying_algo": "In-place bitmask / multi-state encoding"
+  },
+  {
+    "id": 55,
+    "phase_tab": "1. Arrays",
+    "sub_pattern": "Arrays - Intervals & Merging",
+    "title": "Merge Sorted Array (LC 88)",
+    "practice_url": "https://leetcode.com/problems/merge-sorted-array/",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver Hard FAQ ('Merge two sorted arrays without extra space'); fills nums1 from the back to avoid overwrites.",
+    "readiness": "Yes",
+    "prerequisite_ids": [],
+    "underlying_algo": "Reverse two-pointer merge (or Gap method / Shell sort)"
+  },
+  {
+    "id": 56,
+    "phase_tab": "1. Arrays",
+    "sub_pattern": "Arrays - Intervals & Merging",
+    "title": "Merge Intervals (LC 56)",
+    "practice_url": "https://leetcode.com/problems/merge-intervals/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Canonical interval sorting + linear merge pattern built on array sorting fundamentals.",
+    "readiness": "Yes",
+    "prerequisite_ids": [],
+    "underlying_algo": "Sort by start time + greedy interval merge"
+  },
+  {
+    "id": 57,
+    "phase_tab": "1. Arrays",
+    "sub_pattern": "Arrays - Intervals & Merging",
+    "title": "Insert Interval (LC 57)",
+    "practice_url": "https://leetcode.com/problems/insert-interval/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Linear-time twist on LC 56 inserting one new interval into an already-sorted non-overlapping list.",
+    "readiness": "After #56",
+    "prerequisite_ids": [
+      56
+    ],
+    "underlying_algo": "3-phase interval scan (before, overlap merge, after)"
+  },
+  {
+    "id": 58,
+    "phase_tab": "1. Arrays",
+    "sub_pattern": "Arrays - Intervals & Merging",
+    "title": "Non-overlapping Intervals (LC 435)",
+    "practice_url": "https://leetcode.com/problems/non-overlapping-intervals/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Greedy scheduling sibling of LC 56: sort by end time to keep maximum non-overlapping intervals.",
+    "readiness": "After #56",
+    "prerequisite_ids": [
+      56
+    ],
+    "underlying_algo": "Sort by end time + greedy activity selection"
+  },
+  {
+    "id": 59,
+    "phase_tab": "1. Arrays",
+    "sub_pattern": "Arrays - Intervals & Merging",
+    "title": "Interval List Intersections (LC 986)",
+    "practice_url": "https://leetcode.com/problems/interval-list-intersections/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Combines Merge Intervals with two-pointer intersection logic from Union/Intersection of Sorted Arrays.",
+    "readiness": "After #56",
+    "prerequisite_ids": [
+      56
+    ],
+    "underlying_algo": "Two-pointer interval overlap (max(start), min(end))"
+  },
+  {
+    "id": 60,
+    "phase_tab": "1. Arrays",
+    "sub_pattern": "Arrays - Hard Math & Cycle",
+    "title": "Find the Repeating and Missing Number (Striver A2Z / LC 645)",
+    "practice_url": "https://leetcode.com/problems/set-mismatch/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver Hard FAQ anchor; solves two equations using sum & sum-of-squares (or XOR bucket split).",
+    "readiness": "After #9",
+    "prerequisite_ids": [
+      9
+    ],
+    "underlying_algo": "Math (Sum & Sum of Squares) or XOR bit partitioning"
+  },
+  {
+    "id": 61,
+    "phase_tab": "1. Arrays",
+    "sub_pattern": "Arrays - Hard Math & Cycle",
+    "title": "Find the Duplicate Number (LC 287)",
+    "practice_url": "https://leetcode.com/problems/find-the-duplicate-number/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Read-only O(1)-space twist on finding duplicates by treating values as linked-list next pointers.",
+    "readiness": "No \u2014 learn cycle detection",
+    "prerequisite_ids": [],
+    "underlying_algo": "Floyd's Tortoise and Hare Cycle Detection"
+  },
+  {
+    "id": 62,
+    "phase_tab": "1. Arrays",
+    "sub_pattern": "Arrays - Hard Math & Cycle",
+    "title": "First Missing Positive (LC 41)",
+    "practice_url": "https://leetcode.com/problems/first-missing-positive/",
+    "platform": "LeetCode",
+    "difficulty": "Hard",
+    "source": "Related LeetCode",
+    "how_related": "Hard culmination of Missing Number (LC 268) & index marking: places each value v in [1..n] at index v-1.",
+    "readiness": "After #13",
+    "prerequisite_ids": [
+      13
+    ],
+    "underlying_algo": "Cyclic Sort (in-place index placement)"
+  },
+  {
+    "id": 63,
+    "phase_tab": "1. Arrays",
+    "sub_pattern": "Arrays - Merge Sort & Inversions",
+    "title": "Count Inversions (Striver A2Z / Classic)",
+    "practice_url": "https://www.geeksforgeeks.org/problems/inversion-of-array-1587115620/1",
+    "platform": "GFG",
+    "difficulty": "Hard",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver Hard FAQ anchor; counts pairs (i < j, a[i] > a[j]) during the merge step of Merge Sort.",
+    "readiness": "No \u2014 learn Merge Sort counting",
+    "prerequisite_ids": [],
+    "underlying_algo": "Divide & Conquer (Merge Sort inversion counting)"
+  },
+  {
+    "id": 64,
+    "phase_tab": "1. Arrays",
+    "sub_pattern": "Arrays - Merge Sort & Inversions",
+    "title": "Reverse Pairs (LC 493)",
+    "practice_url": "https://leetcode.com/problems/reverse-pairs/",
+    "platform": "LeetCode",
+    "difficulty": "Hard",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver Hard FAQ anchor; decouples the a[i] > 2*a[j] two-pointer count pass from the merge pass.",
+    "readiness": "After #63",
+    "prerequisite_ids": [
+      63
+    ],
+    "underlying_algo": "Merge Sort + separate two-pointer count before merge"
+  },
+  {
+    "id": 65,
+    "phase_tab": "1. Arrays",
+    "sub_pattern": "Arrays - Merge Sort & Inversions",
+    "title": "Count of Smaller Numbers After Self (LC 315)",
+    "practice_url": "https://leetcode.com/problems/count-of-smaller-numbers-after-self/",
+    "platform": "LeetCode",
+    "difficulty": "Hard",
+    "source": "Related LeetCode",
+    "how_related": "Per-index version of Count Inversions; tracks original indices during Merge Sort (or Fenwick Tree).",
+    "readiness": "After #63",
+    "prerequisite_ids": [
+      63
+    ],
+    "underlying_algo": "Merge Sort on (value, index) pairs or BIT/Fenwick Tree"
+  },
+  {
+    "id": 66,
+    "phase_tab": "2. Sliding Window & 2P",
+    "sub_pattern": "Two Pointers - Opposite Ends",
+    "title": "Two Sum II - Input Array Is Sorted (LC 167)",
+    "practice_url": "https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Foundational sorted two-pointer pattern; shifts left/right inward based on sum comparison.",
+    "readiness": "Yes",
+    "prerequisite_ids": [],
+    "underlying_algo": "Opposite-end converging two pointers"
+  },
+  {
+    "id": 67,
+    "phase_tab": "2. Sliding Window & 2P",
+    "sub_pattern": "Two Pointers - Opposite Ends",
+    "title": "Valid Palindrome (LC 125)",
+    "practice_url": "https://leetcode.com/problems/valid-palindrome/",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "source": "Related LeetCode",
+    "how_related": "Reinforces opposite-end pointer movement with character filtering and boundary guards.",
+    "readiness": "Yes",
+    "prerequisite_ids": [],
+    "underlying_algo": "Opposite-end two pointers"
+  },
+  {
+    "id": 68,
+    "phase_tab": "2. Sliding Window & 2P",
+    "sub_pattern": "Two Pointers - Opposite Ends",
+    "title": "Squares of a Sorted Array (LC 977)",
+    "practice_url": "https://leetcode.com/problems/squares-of-a-sorted-array/",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "source": "Related LeetCode",
+    "how_related": "Uses opposite-end pointers to pick the larger magnitude square and fill the result from back to front.",
+    "readiness": "Yes",
+    "prerequisite_ids": [],
+    "underlying_algo": "Opposite-end merge from largest magnitude"
+  },
+  {
+    "id": 69,
+    "phase_tab": "2. Sliding Window & 2P",
+    "sub_pattern": "Two Pointers - Opposite Ends",
+    "title": "Container With Most Water (LC 11)",
+    "practice_url": "https://leetcode.com/problems/container-with-most-water/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Greedy two-pointer classic: always move the shorter wall inward because moving the taller wall cannot increase area.",
+    "readiness": "Yes",
+    "prerequisite_ids": [],
+    "underlying_algo": "Greedy opposite-end two pointers"
+  },
+  {
+    "id": 70,
+    "phase_tab": "2. Sliding Window & 2P",
+    "sub_pattern": "Two Pointers - Opposite Ends",
+    "title": "Boats to Save People (LC 881)",
+    "practice_url": "https://leetcode.com/problems/boats-to-save-people/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Pairs heaviest person with lightest person if within limit using sorted opposite-end pointers.",
+    "readiness": "Yes",
+    "prerequisite_ids": [],
+    "underlying_algo": "Sorting + greedy opposite-end pairing"
+  },
+  {
+    "id": 71,
+    "phase_tab": "2. Sliding Window & 2P",
+    "sub_pattern": "Two Pointers - Opposite Ends",
+    "title": "Valid Triangle Number (LC 611)",
+    "practice_url": "https://leetcode.com/problems/valid-triangle-number/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Fixes largest side c and counts all pairs (a + b > c) in O(n) via opposite-end pointers (like 3Sum).",
+    "readiness": "After #43",
+    "prerequisite_ids": [
+      43
+    ],
+    "underlying_algo": "Sorting + opposite-end pair counting (r - l)"
+  },
+  {
+    "id": 72,
+    "phase_tab": "2. Sliding Window & 2P",
+    "sub_pattern": "Two Pointers - Opposite Ends",
+    "title": "Number of Subsequences That Satisfy the Given Sum Condition (LC 1498)",
+    "practice_url": "https://leetcode.com/problems/number-of-subsequences-that-satisfy-the-given-sum-condition/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Counts valid subsets using sorted opposite pointers + powers of 2 (2^(r-l)) since order doesn't affect min/max.",
+    "readiness": "After #71",
+    "prerequisite_ids": [
+      71
+    ],
+    "underlying_algo": "Sorting + two pointers + precomputed powers of 2 mod 1e9+7"
+  },
+  {
+    "id": 73,
+    "phase_tab": "2. Sliding Window & 2P",
+    "sub_pattern": "Two Pointers - Opposite Ends",
+    "title": "Trapping Rain Water (LC 42)",
+    "practice_url": "https://leetcode.com/problems/trapping-rain-water/",
+    "platform": "LeetCode",
+    "difficulty": "Hard",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Appears in Striver Stack FAQs too; optimal O(1) space solution uses opposite pointers tracking leftMax & rightMax.",
+    "readiness": "After #69",
+    "prerequisite_ids": [
+      69
+    ],
+    "underlying_algo": "Opposite-end two pointers with prefix/suffix max invariant"
+  },
+  {
+    "id": 74,
+    "phase_tab": "2. Sliding Window & 2P",
+    "sub_pattern": "Sliding Window - Fixed Window",
+    "title": "Maximum Average Subarray I (LC 643)",
+    "practice_url": "https://leetcode.com/problems/maximum-average-subarray-i/",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "source": "Related LeetCode",
+    "how_related": "Cleanest fixed-size window warmup: add right element, drop left element once window reaches size k.",
+    "readiness": "Yes",
+    "prerequisite_ids": [],
+    "underlying_algo": "Fixed-size sliding window (add right, remove left)"
+  },
+  {
+    "id": 75,
+    "phase_tab": "2. Sliding Window & 2P",
+    "sub_pattern": "Sliding Window - Fixed Window",
+    "title": "Number of Sub-arrays of Size K and Average >= Threshold (LC 1343)",
+    "practice_url": "https://leetcode.com/problems/number-of-sub-arrays-of-size-k-and-average-greater-than-or-equal-to-threshold/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Direct counting twin of LC 643 checking runningSum >= k * threshold on each window step.",
+    "readiness": "Yes",
+    "prerequisite_ids": [],
+    "underlying_algo": "Fixed-size sliding window sum check"
+  },
+  {
+    "id": 76,
+    "phase_tab": "2. Sliding Window & 2P",
+    "sub_pattern": "Sliding Window - Fixed Window",
+    "title": "Maximum Number of Vowels in a Substring of Given Length (LC 1456)",
+    "practice_url": "https://leetcode.com/problems/maximum-number-of-vowels-in-a-substring-of-given-length/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Applies fixed-size window template to string character predicates.",
+    "readiness": "Yes",
+    "prerequisite_ids": [],
+    "underlying_algo": "Fixed-size sliding window character counter"
+  },
+  {
+    "id": 77,
+    "phase_tab": "2. Sliding Window & 2P",
+    "sub_pattern": "Sliding Window - Fixed Window",
+    "title": "Maximum Points You Can Obtain from Cards (LC 1423)",
+    "practice_url": "https://leetcode.com/problems/maximum-points-you-can-obtain-from-cards/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver Constant Window anchor; picking k cards from ends equals minimizing the middle window of size n - k.",
+    "readiness": "Yes",
+    "prerequisite_ids": [],
+    "underlying_algo": "Complementary fixed-size window (total - min middle window)"
+  },
+  {
+    "id": 78,
+    "phase_tab": "2. Sliding Window & 2P",
+    "sub_pattern": "Sliding Window - Fixed Window",
+    "title": "Grumpy Bookstore Owner (LC 1052)",
+    "practice_url": "https://leetcode.com/problems/grumpy-bookstore-owner/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Fixed window of size minutes maximizing extra saved customers on top of baseline satisfied customers.",
+    "readiness": "After #74",
+    "prerequisite_ids": [
+      74
+    ],
+    "underlying_algo": "Baseline sum + fixed-size window gain maximization"
+  },
+  {
+    "id": 79,
+    "phase_tab": "2. Sliding Window & 2P",
+    "sub_pattern": "Sliding Window - Fixed Window",
+    "title": "Maximum Sum of Distinct Subarrays With Length K (LC 2461)",
+    "practice_url": "https://leetcode.com/problems/maximum-sum-of-distinct-subarrays-with-length-k/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Adds a frequency map uniqueness constraint to the fixed-size window template.",
+    "readiness": "After #74",
+    "prerequisite_ids": [
+      74
+    ],
+    "underlying_algo": "Fixed-size window + HashMap distinct count"
+  },
+  {
+    "id": 80,
+    "phase_tab": "2. Sliding Window & 2P",
+    "sub_pattern": "Sliding Window - Fixed Window",
+    "title": "Permutation in String (LC 567)",
+    "practice_url": "https://leetcode.com/problems/permutation-in-string/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Fixed window of size len(s1) matching character frequency arrays (26-int array or matches counter).",
+    "readiness": "After #74",
+    "prerequisite_ids": [
+      74
+    ],
+    "underlying_algo": "Fixed-size window + 26-char frequency array matching"
+  },
+  {
+    "id": 81,
+    "phase_tab": "2. Sliding Window & 2P",
+    "sub_pattern": "Sliding Window - Fixed Window",
+    "title": "Find All Anagrams in a String (LC 438)",
+    "practice_url": "https://leetcode.com/problems/find-all-anagrams-in-a-string/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Records every starting index where the LC 567 frequency match holds.",
+    "readiness": "After #80",
+    "prerequisite_ids": [
+      80
+    ],
+    "underlying_algo": "Fixed-size window + 26-char frequency array matching"
+  },
+  {
+    "id": 82,
+    "phase_tab": "2. Sliding Window & 2P",
+    "sub_pattern": "Sliding Window - Fixed Window",
+    "title": "Defuse the Bomb (LC 1652)",
+    "practice_url": "https://leetcode.com/problems/defuse-the-bomb/",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "source": "Related LeetCode",
+    "how_related": "Circular fixed-size sliding window handling both forward (k > 0) and backward (k < 0) windows.",
+    "readiness": "Yes",
+    "prerequisite_ids": [],
+    "underlying_algo": "Circular fixed-size sliding window"
+  },
+  {
+    "id": 83,
+    "phase_tab": "2. Sliding Window & 2P",
+    "sub_pattern": "Sliding Window - Variable (Longest)",
+    "title": "Longest Substring Without Repeating Characters (LC 3)",
+    "practice_url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver Longest Window anchor; jumps left pointer past last seen index of duplicate character.",
+    "readiness": "Yes",
+    "prerequisite_ids": [],
+    "underlying_algo": "Variable sliding window + last-seen index map"
+  },
+  {
+    "id": 84,
+    "phase_tab": "2. Sliding Window & 2P",
+    "sub_pattern": "Sliding Window - Variable (Longest)",
+    "title": "Maximum Erasure Value (LC 1695)",
+    "practice_url": "https://leetcode.com/problems/maximum-erasure-value/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Sum-maximization twin of LC 3: find max sum of a subarray with all unique elements.",
+    "readiness": "After #83",
+    "prerequisite_ids": [
+      83
+    ],
+    "underlying_algo": "Variable sliding window + HashSet + running sum"
+  },
+  {
+    "id": 85,
+    "phase_tab": "2. Sliding Window & 2P",
+    "sub_pattern": "Sliding Window - Variable (Longest)",
+    "title": "Max Consecutive Ones III (LC 1004)",
+    "practice_url": "https://leetcode.com/problems/max-consecutive-ones-iii/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver Longest Window anchor; allows at most k zeros in the window before shrinking left.",
+    "readiness": "Yes",
+    "prerequisite_ids": [],
+    "underlying_algo": "Variable sliding window (shrink when zeros > k)"
+  },
+  {
+    "id": 86,
+    "phase_tab": "2. Sliding Window & 2P",
+    "sub_pattern": "Sliding Window - Variable (Longest)",
+    "title": "Longest Subarray of 1's After Deleting One Element (LC 1493)",
+    "practice_url": "https://leetcode.com/problems/longest-subarray-of-1s-after-deleting-one-element/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Special case of LC 1004 with k = 1, subtracting 1 from length because one element must be deleted.",
+    "readiness": "After #85",
+    "prerequisite_ids": [
+      85
+    ],
+    "underlying_algo": "Variable sliding window (at most 1 zero)"
+  },
+  {
+    "id": 87,
+    "phase_tab": "2. Sliding Window & 2P",
+    "sub_pattern": "Sliding Window - Variable (Longest)",
+    "title": "Maximize the Confusion of an Exam (LC 2024)",
+    "practice_url": "https://leetcode.com/problems/maximize-the-confusion-of-an-exam/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Runs LC 1004 logic for both 'T' and 'F' (or tracks maxFreq in window like LC 424).",
+    "readiness": "After #85",
+    "prerequisite_ids": [
+      85
+    ],
+    "underlying_algo": "Variable sliding window (windowLen - maxFreq <= k)"
+  },
+  {
+    "id": 88,
+    "phase_tab": "2. Sliding Window & 2P",
+    "sub_pattern": "Sliding Window - Variable (Longest)",
+    "title": "Fruit Into Baskets (LC 904)",
+    "practice_url": "https://leetcode.com/problems/fruit-into-baskets/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver Longest Window anchor; longest subarray with at most 2 distinct fruit types.",
+    "readiness": "Yes",
+    "prerequisite_ids": [],
+    "underlying_algo": "Variable sliding window + HashMap (size <= 2)"
+  },
+  {
+    "id": 89,
+    "phase_tab": "2. Sliding Window & 2P",
+    "sub_pattern": "Sliding Window - Variable (Longest)",
+    "title": "Longest Substring with At Most K Distinct Characters (LC 340)",
+    "practice_url": "https://leetcode.com/problems/longest-substring-with-at-most-k-distinct-characters/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver Longest Window anchor; generalizes Fruit Into Baskets (LC 904) from 2 to k distinct characters.",
+    "readiness": "After #88",
+    "prerequisite_ids": [
+      88
+    ],
+    "underlying_algo": "Variable sliding window + HashMap (size <= k)"
+  },
+  {
+    "id": 90,
+    "phase_tab": "2. Sliding Window & 2P",
+    "sub_pattern": "Sliding Window - Variable (Longest)",
+    "title": "Length of Longest Subarray With at Most K Frequency (LC 2958)",
+    "practice_url": "https://leetcode.com/problems/length-of-longest-subarray-with-at-most-k-frequency/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Variant of LC 340 constraining max frequency per element <= k rather than distinct count <= k.",
+    "readiness": "After #88",
+    "prerequisite_ids": [
+      88
+    ],
+    "underlying_algo": "Variable sliding window + element frequency cap"
+  },
+  {
+    "id": 91,
+    "phase_tab": "2. Sliding Window & 2P",
+    "sub_pattern": "Sliding Window - Variable (Longest)",
+    "title": "Longest Repeating Character Replacement (LC 424)",
+    "practice_url": "https://leetcode.com/problems/longest-repeating-character-replacement/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver Longest Window anchor; shrinks only when (windowLen - maxFreq) > k (no need to decrement maxFreq).",
+    "readiness": "After #85",
+    "prerequisite_ids": [
+      85
+    ],
+    "underlying_algo": "Variable sliding window + non-shrinking maxFreq optimization"
+  },
+  {
+    "id": 92,
+    "phase_tab": "2. Sliding Window & 2P",
+    "sub_pattern": "Sliding Window - Variable (Longest)",
+    "title": "Frequency of the Most Frequent Element (LC 1838)",
+    "practice_url": "https://leetcode.com/problems/frequency-of-the-most-frequent-element/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Sorts array first, then expands window while (nums[r] * windowLen - windowSum) <= k.",
+    "readiness": "After #91",
+    "prerequisite_ids": [
+      91
+    ],
+    "underlying_algo": "Sorting + variable sliding window cost invariant"
+  },
+  {
+    "id": 93,
+    "phase_tab": "2. Sliding Window & 2P",
+    "sub_pattern": "Sliding Window - Variable (Smallest)",
+    "title": "Minimum Size Subarray Sum (LC 209)",
+    "practice_url": "https://leetcode.com/problems/minimum-size-subarray-sum/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Canonical shortest-window pattern for positive numbers: shrink while windowSum >= target.",
+    "readiness": "Yes",
+    "prerequisite_ids": [],
+    "underlying_algo": "Variable shrinking window (positive array monotonicity)"
+  },
+  {
+    "id": 94,
+    "phase_tab": "2. Sliding Window & 2P",
+    "sub_pattern": "Sliding Window - Variable (Smallest)",
+    "title": "Minimum Operations to Reduce X to Zero (LC 1658)",
+    "practice_url": "https://leetcode.com/problems/minimum-operations-to-reduce-x-to-zero/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Complementary window twist (like LC 1423): find longest middle subarray with sum = totalSum - x.",
+    "readiness": "After #77",
+    "prerequisite_ids": [
+      77
+    ],
+    "underlying_algo": "Complementary variable sliding window"
+  },
+  {
+    "id": 95,
+    "phase_tab": "2. Sliding Window & 2P",
+    "sub_pattern": "Sliding Window - Variable (Smallest)",
+    "title": "Minimum Window Substring (LC 76)",
+    "practice_url": "https://leetcode.com/problems/minimum-window-substring/",
+    "platform": "LeetCode",
+    "difficulty": "Hard",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver Smallest Window anchor; tracks 'formed == required' distinct char counts to shrink valid windows.",
+    "readiness": "After #80",
+    "prerequisite_ids": [
+      80
+    ],
+    "underlying_algo": "Variable sliding window + need/have counter invariant"
+  },
+  {
+    "id": 96,
+    "phase_tab": "2. Sliding Window & 2P",
+    "sub_pattern": "Sliding Window - Variable (Smallest)",
+    "title": "Minimum Window Subsequence (LC 727)",
+    "practice_url": "https://leetcode.com/problems/minimum-window-subsequence/",
+    "platform": "LeetCode",
+    "difficulty": "Hard",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver Smallest Window anchor; requires subsequence order via forward match then backward tight shrink.",
+    "readiness": "No \u2014 learn forward/backward two-pointer scan",
+    "prerequisite_ids": [],
+    "underlying_algo": "Forward subsequence match + backward shrink (or DP)"
+  },
+  {
+    "id": 97,
+    "phase_tab": "2. Sliding Window & 2P",
+    "sub_pattern": "Sliding Window - Counting Subarrays",
+    "title": "Subarray Product Less Than K (LC 713)",
+    "practice_url": "https://leetcode.com/problems/subarray-product-less-than-k/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Introduces counting valid subarrays ending at r by adding (r - l + 1) at each step.",
+    "readiness": "After #93",
+    "prerequisite_ids": [
+      93
+    ],
+    "underlying_algo": "Variable window + (r - l + 1) subarray counting"
+  },
+  {
+    "id": 98,
+    "phase_tab": "2. Sliding Window & 2P",
+    "sub_pattern": "Sliding Window - Counting Subarrays",
+    "title": "Count Subarrays With Score Less Than K (LC 2302)",
+    "practice_url": "https://leetcode.com/problems/count-subarrays-with-score-less-than-k/",
+    "platform": "LeetCode",
+    "difficulty": "Hard",
+    "source": "Related LeetCode",
+    "how_related": "Direct twist on LC 713 replacing product with score = windowSum * windowLength.",
+    "readiness": "After #97",
+    "prerequisite_ids": [
+      97
+    ],
+    "underlying_algo": "Variable window + (r - l + 1) counting on sum*len"
+  },
+  {
+    "id": 99,
+    "phase_tab": "2. Sliding Window & 2P",
+    "sub_pattern": "Sliding Window - Counting Subarrays",
+    "title": "Number of Substrings Containing All Three Characters (LC 1358)",
+    "practice_url": "https://leetcode.com/problems/number-of-substrings-containing-all-three-characters/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver Counting anchor; once window has a,b,c, every suffix adds (n - r) or tracks 1 + min(lastA, lastB, lastC).",
+    "readiness": "After #97",
+    "prerequisite_ids": [
+      97
+    ],
+    "underlying_algo": "Last-seen minimum index or shrink-and-add (n - r)"
+  },
+  {
+    "id": 100,
+    "phase_tab": "2. Sliding Window & 2P",
+    "sub_pattern": "Sliding Window - Counting Subarrays",
+    "title": "Count Complete Subarrays in an Array (LC 2799)",
+    "practice_url": "https://leetcode.com/problems/count-complete-subarrays-in-an-array/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Generalizes LC 1358 from {a,b,c} to all distinct elements present in the whole array.",
+    "readiness": "After #99",
+    "prerequisite_ids": [
+      99
+    ],
+    "underlying_algo": "Variable window + add (n - r) when distinct == totalDistinct"
+  },
+  {
+    "id": 101,
+    "phase_tab": "2. Sliding Window & 2P",
+    "sub_pattern": "Sliding Window - Counting Subarrays",
+    "title": "Count Subarrays Where Max Element Appears at Least K Times (LC 2962)",
+    "practice_url": "https://leetcode.com/problems/count-subarrays-where-max-element-appears-at-least-k-times/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Same 'at least K' counting template as LC 1358: shrink while maxCount >= k and add l (or n - r).",
+    "readiness": "After #99",
+    "prerequisite_ids": [
+      99
+    ],
+    "underlying_algo": "Variable sliding window 'at least K' counting"
+  },
+  {
+    "id": 102,
+    "phase_tab": "2. Sliding Window & 2P",
+    "sub_pattern": "Sliding Window - Counting Subarrays",
+    "title": "Binary Subarrays With Sum (LC 930)",
+    "practice_url": "https://leetcode.com/problems/binary-subarrays-with-sum/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver Counting anchor; introduces the exact(k) = atMost(k) - atMost(k - 1) trick for O(1) space.",
+    "readiness": "No \u2014 learn atMost(k) - atMost(k-1)",
+    "prerequisite_ids": [],
+    "underlying_algo": "AtMost(k) - AtMost(k-1) sliding window decomposition"
+  },
+  {
+    "id": 103,
+    "phase_tab": "2. Sliding Window & 2P",
+    "sub_pattern": "Sliding Window - Counting Subarrays",
+    "title": "Count Number of Nice Subarrays (LC 1248)",
+    "practice_url": "https://leetcode.com/problems/count-number-of-nice-subarrays/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver Counting anchor; maps odd -> 1 and even -> 0, reducing directly to LC 930.",
+    "readiness": "After #102",
+    "prerequisite_ids": [
+      102
+    ],
+    "underlying_algo": "Parity reduction + AtMost(k) - AtMost(k-1)"
+  },
+  {
+    "id": 104,
+    "phase_tab": "2. Sliding Window & 2P",
+    "sub_pattern": "Sliding Window - Counting Subarrays",
+    "title": "Subarrays with K Different Integers (LC 992)",
+    "practice_url": "https://leetcode.com/problems/subarrays-with-k-different-integers/",
+    "platform": "LeetCode",
+    "difficulty": "Hard",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver Counting Hard anchor; applies AtMost(k) - AtMost(k-1) with a HashMap of distinct integers.",
+    "readiness": "After #102",
+    "prerequisite_ids": [
+      102
+    ],
+    "underlying_algo": "AtMost(k) - AtMost(k-1) + HashMap distinct count"
+  },
+  {
+    "id": 105,
+    "phase_tab": "2. Sliding Window & 2P",
+    "sub_pattern": "Sliding Window - Hard Twists",
+    "title": "Substring with Concatenation of All Words (LC 30)",
+    "practice_url": "https://leetcode.com/problems/substring-with-concatenation-of-all-words/",
+    "platform": "LeetCode",
+    "difficulty": "Hard",
+    "source": "Related LeetCode",
+    "how_related": "Word-level sliding window running wordLen offset passes, extending LC 438 & LC 76 to fixed-length tokens.",
+    "readiness": "After #95",
+    "prerequisite_ids": [
+      95
+    ],
+    "underlying_algo": "Offset-aligned word-level sliding window + HashMap"
+  },
+  {
+    "id": 106,
+    "phase_tab": "2. Sliding Window & 2P",
+    "sub_pattern": "Sliding Window - Hard Twists",
+    "title": "Count Subarrays With Fixed Bounds (LC 2444)",
+    "practice_url": "https://leetcode.com/problems/count-subarrays-with-fixed-bounds/",
+    "platform": "LeetCode",
+    "difficulty": "Hard",
+    "source": "Related LeetCode",
+    "how_related": "Tracks latest bad index, latest minK index, and latest maxK index\u2014same last-seen mindset as LC 1358.",
+    "readiness": "After #99",
+    "prerequisite_ids": [
+      99
+    ],
+    "underlying_algo": "Three-marker last-seen index tracking (min(lastMin, lastMax) - badIdx)"
+  },
+  {
+    "id": 107,
+    "phase_tab": "2. Sliding Window & 2P",
+    "sub_pattern": "Sliding Window - Hard Twists",
+    "title": "Smallest Range Covering Elements from K Lists (LC 632)",
+    "practice_url": "https://leetcode.com/problems/smallest-range-covering-elements-from-k-lists/",
+    "platform": "LeetCode",
+    "difficulty": "Hard",
+    "source": "Related LeetCode",
+    "how_related": "Merges k lists into (val, listId) pairs and runs Minimum Window Substring (LC 76) to cover all k list IDs.",
+    "readiness": "After #95",
+    "prerequisite_ids": [
+      95
+    ],
+    "underlying_algo": "Merge/Sort + Minimum Window covering K groups (or Min-Heap)"
+  },
+  {
+    "id": 108,
+    "phase_tab": "3. Stack & Queues",
+    "sub_pattern": "Stack & Queue - Implementation",
+    "title": "Implement Stack & Queue using Arrays / Linked List (Striver A2Z)",
+    "practice_url": "https://www.geeksforgeeks.org/problems/implement-stack-using-array/1",
+    "platform": "GFG",
+    "difficulty": "Easy",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver Implementation refresher; rebuilds LIFO/FIFO pointers, circular array modulo, and head/tail nodes.",
+    "readiness": "Yes",
+    "prerequisite_ids": [],
+    "underlying_algo": "Circular buffer indexing / Linked List head-tail pointers"
+  },
+  {
+    "id": 109,
+    "phase_tab": "3. Stack & Queues",
+    "sub_pattern": "Stack & Queue - Implementation",
+    "title": "Implement Stack using Queues (LC 225)",
+    "practice_url": "https://leetcode.com/problems/implement-stack-using-queues/",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver Implementation anchor; rotates queue size-1 times on push so newest item moves to front.",
+    "readiness": "Yes",
+    "prerequisite_ids": [],
+    "underlying_algo": "Single-queue rotation simulation"
+  },
+  {
+    "id": 110,
+    "phase_tab": "3. Stack & Queues",
+    "sub_pattern": "Stack & Queue - Implementation",
+    "title": "Implement Queue using Stacks (LC 232)",
+    "practice_url": "https://leetcode.com/problems/implement-queue-using-stacks/",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver Implementation anchor; lazy transfer from input stack to output stack gives amortized O(1).",
+    "readiness": "Yes",
+    "prerequisite_ids": [],
+    "underlying_algo": "Two-stack amortized O(1) lazy transfer"
+  },
+  {
+    "id": 111,
+    "phase_tab": "3. Stack & Queues",
+    "sub_pattern": "Stack & Queue - Implementation",
+    "title": "Design Circular Queue (LC 622)",
+    "practice_url": "https://leetcode.com/problems/design-circular-queue/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Production-grade version of Striver's array-based queue using front, count, and capacity modulo arithmetic.",
+    "readiness": "Yes",
+    "prerequisite_ids": [],
+    "underlying_algo": "Circular ring buffer arithmetic"
+  },
+  {
+    "id": 112,
+    "phase_tab": "3. Stack & Queues",
+    "sub_pattern": "Stack & Queue - Implementation",
+    "title": "Min Stack (LC 155)",
+    "practice_url": "https://leetcode.com/problems/min-stack/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver FAQ anchor; stores (val, currentMin) pairs or encoded 2*val - minVal for O(1) getMin.",
+    "readiness": "Yes",
+    "prerequisite_ids": [],
+    "underlying_algo": "Auxiliary min-tracking stack or 2*val - minVal encoding"
+  },
+  {
+    "id": 113,
+    "phase_tab": "3. Stack & Queues",
+    "sub_pattern": "Stack & Queue - Implementation",
+    "title": "LRU Cache (LC 146)",
+    "practice_url": "https://leetcode.com/problems/lru-cache/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver FAQ anchor; combines Doubly Linked List (O(1) move-to-front/evict) with HashMap (O(1) lookup).",
+    "readiness": "No \u2014 review Doubly Linked List + HashMap",
+    "prerequisite_ids": [],
+    "underlying_algo": "HashMap + Doubly Linked List with dummy head/tail"
+  },
+  {
+    "id": 114,
+    "phase_tab": "3. Stack & Queues",
+    "sub_pattern": "Stack & Queue - Implementation",
+    "title": "LFU Cache (LC 460)",
+    "practice_url": "https://leetcode.com/problems/lfu-cache/",
+    "platform": "LeetCode",
+    "difficulty": "Hard",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver FAQ Hard anchor; extends LRU Cache with frequency buckets (map of freq -> DLL) and minFreq pointer.",
+    "readiness": "After #113",
+    "prerequisite_ids": [
+      113
+    ],
+    "underlying_algo": "HashMap + Frequency-bucketed Doubly Linked Lists"
+  },
+  {
+    "id": 115,
+    "phase_tab": "3. Stack & Queues",
+    "sub_pattern": "Stack & Queue - Implementation",
+    "title": "Maximum Frequency Stack (LC 895)",
+    "practice_url": "https://leetcode.com/problems/maximum-frequency-stack/",
+    "platform": "LeetCode",
+    "difficulty": "Hard",
+    "source": "Related LeetCode",
+    "how_related": "Stack-only cousin of LFU Cache (LC 460): maps each frequency to a stack of elements and tracks maxFreq.",
+    "readiness": "After #114",
+    "prerequisite_ids": [
+      114
+    ],
+    "underlying_algo": "Frequency-to-Stack HashMap + maxFreq tracking"
+  },
+  {
+    "id": 116,
+    "phase_tab": "3. Stack & Queues",
+    "sub_pattern": "Stack - Parentheses & Parsing",
+    "title": "Valid Parentheses (LC 20)",
+    "practice_url": "https://leetcode.com/problems/valid-parentheses/",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver Implementation anchor ('Balanced Parenthesis'); canonical LIFO bracket matching.",
+    "readiness": "Yes",
+    "prerequisite_ids": [],
+    "underlying_algo": "None \u2014 basic LIFO bracket matching"
+  },
+  {
+    "id": 117,
+    "phase_tab": "3. Stack & Queues",
+    "sub_pattern": "Stack - Parentheses & Parsing",
+    "title": "Minimum Add to Make Parentheses Valid (LC 921)",
+    "practice_url": "https://leetcode.com/problems/minimum-add-to-make-parentheses-valid/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Counts unmatched '(' and ')' using LC 20 balance logic without even needing a physical stack.",
+    "readiness": "Yes",
+    "prerequisite_ids": [],
+    "underlying_algo": "Open/close balance counter"
+  },
+  {
+    "id": 118,
+    "phase_tab": "3. Stack & Queues",
+    "sub_pattern": "Stack - Parentheses & Parsing",
+    "title": "Minimum Remove to Make Valid Parentheses (LC 1249)",
+    "practice_url": "https://leetcode.com/problems/minimum-remove-to-make-valid-parentheses/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Stores indices of unmatched '(' on stack and marks unmatched ')' for deletion.",
+    "readiness": "After #116",
+    "prerequisite_ids": [
+      116
+    ],
+    "underlying_algo": "Index stack for unmatched bracket removal"
+  },
+  {
+    "id": 119,
+    "phase_tab": "3. Stack & Queues",
+    "sub_pattern": "Stack - Parentheses & Parsing",
+    "title": "Valid Parenthesis String (LC 678)",
+    "practice_url": "https://leetcode.com/problems/valid-parenthesis-string/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Wildcard '*' twist on LC 20; tracks minOpen and maxOpen range (or two stacks for '(' and '*').",
+    "readiness": "After #116",
+    "prerequisite_ids": [
+      116
+    ],
+    "underlying_algo": "Greedy [minOpen, maxOpen] interval tracking or two stacks"
+  },
+  {
+    "id": 120,
+    "phase_tab": "3. Stack & Queues",
+    "sub_pattern": "Stack - Parentheses & Parsing",
+    "title": "Longest Valid Parentheses (LC 32)",
+    "practice_url": "https://leetcode.com/problems/longest-valid-parentheses/",
+    "platform": "LeetCode",
+    "difficulty": "Hard",
+    "source": "Related LeetCode",
+    "how_related": "Hard twist on LC 20: push -1 as base sentinel index and compute i - stack.top() on every valid pop.",
+    "readiness": "After #116",
+    "prerequisite_ids": [
+      116
+    ],
+    "underlying_algo": "Index stack with base sentinel -1"
+  },
+  {
+    "id": 121,
+    "phase_tab": "3. Stack & Queues",
+    "sub_pattern": "Stack - Parentheses & Parsing",
+    "title": "Remove All Adjacent Duplicates In String (LC 1047)",
+    "practice_url": "https://leetcode.com/problems/remove-all-adjacent-duplicates-in-string/",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "source": "Related LeetCode",
+    "how_related": "Cancellation-stack sibling of Valid Parentheses; pops when current char equals stack top.",
+    "readiness": "Yes",
+    "prerequisite_ids": [],
+    "underlying_algo": "Adjacent cancellation stack"
+  },
+  {
+    "id": 122,
+    "phase_tab": "3. Stack & Queues",
+    "sub_pattern": "Stack - Parentheses & Parsing",
+    "title": "Remove All Adjacent Duplicates in String II (LC 1209)",
+    "practice_url": "https://leetcode.com/problems/remove-all-adjacent-duplicates-in-string-ii/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Generalizes LC 1047 to k adjacent duplicates by storing (char, runCount) pairs on the stack.",
+    "readiness": "After #121",
+    "prerequisite_ids": [
+      121
+    ],
+    "underlying_algo": "Stack of (char, count) pairs"
+  },
+  {
+    "id": 123,
+    "phase_tab": "3. Stack & Queues",
+    "sub_pattern": "Stack - Parentheses & Parsing",
+    "title": "Simplify Path (LC 71)",
+    "practice_url": "https://leetcode.com/problems/simplify-path/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Applies push/pop stack semantics to Unix directory tokens ('.', '..', folder names).",
+    "readiness": "Yes",
+    "prerequisite_ids": [],
+    "underlying_algo": "Token split + directory stack"
+  },
+  {
+    "id": 124,
+    "phase_tab": "3. Stack & Queues",
+    "sub_pattern": "Stack - Parentheses & Parsing",
+    "title": "Decode String (LC 394)",
+    "practice_url": "https://leetcode.com/problems/decode-string/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Nested bracket evaluation using two stacks (repeat counts & previous string prefixes).",
+    "readiness": "After #116",
+    "prerequisite_ids": [
+      116
+    ],
+    "underlying_algo": "Nested context stack (count stack + string stack)"
+  },
+  {
+    "id": 125,
+    "phase_tab": "3. Stack & Queues",
+    "sub_pattern": "Stack - Expressions & Calculators",
+    "title": "Infix / Prefix / Postfix Conversions (Striver A2Z \u2014 6 drills)",
+    "practice_url": "https://www.geeksforgeeks.org/problems/infix-to-postfix-1587115620/1",
+    "platform": "GFG",
+    "difficulty": "Medium",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver Conversions section (all 6 directions); teaches operator precedence, associativity, and operand stacks.",
+    "readiness": "No \u2014 review Shunting-Yard precedence rules",
+    "prerequisite_ids": [],
+    "underlying_algo": "Shunting-Yard operator stack & operand stack"
+  },
+  {
+    "id": 126,
+    "phase_tab": "3. Stack & Queues",
+    "sub_pattern": "Stack - Expressions & Calculators",
+    "title": "Evaluate Reverse Polish Notation (LC 150)",
+    "practice_url": "https://leetcode.com/problems/evaluate-reverse-polish-notation/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Direct evaluation of Postfix expressions from Striver's conversion drills.",
+    "readiness": "After #125",
+    "prerequisite_ids": [
+      125
+    ],
+    "underlying_algo": "Postfix operand stack evaluation"
+  },
+  {
+    "id": 127,
+    "phase_tab": "3. Stack & Queues",
+    "sub_pattern": "Stack - Expressions & Calculators",
+    "title": "Basic Calculator II (LC 227)",
+    "practice_url": "https://leetcode.com/problems/basic-calculator-ii/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Evaluates +, -, *, / without parentheses by immediately resolving * and / with stack top.",
+    "readiness": "After #126",
+    "prerequisite_ids": [
+      126
+    ],
+    "underlying_algo": "Deferred addition/subtraction stack (immediate * and /)"
+  },
+  {
+    "id": 128,
+    "phase_tab": "3. Stack & Queues",
+    "sub_pattern": "Stack - Expressions & Calculators",
+    "title": "Basic Calculator (LC 224)",
+    "practice_url": "https://leetcode.com/problems/basic-calculator/",
+    "platform": "LeetCode",
+    "difficulty": "Hard",
+    "source": "Related LeetCode",
+    "how_related": "Adds parentheses and unary minus to LC 227 using a sign/result context stack.",
+    "readiness": "After #127",
+    "prerequisite_ids": [
+      127
+    ],
+    "underlying_algo": "Running result + sign context stack for parentheses"
+  },
+  {
+    "id": 129,
+    "phase_tab": "3. Stack & Queues",
+    "sub_pattern": "Stack - Monotonic Stack",
+    "title": "Next Greater Element I (LC 496)",
+    "practice_url": "https://leetcode.com/problems/next-greater-element-i/",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver Monotonic Stack anchor; builds decreasing stack right-to-left (or left-to-right) and maps answers.",
+    "readiness": "No \u2014 learn Monotonic Stack template",
+    "prerequisite_ids": [],
+    "underlying_algo": "Monotonic Decreasing Stack + HashMap"
+  },
+  {
+    "id": 130,
+    "phase_tab": "3. Stack & Queues",
+    "sub_pattern": "Stack - Monotonic Stack",
+    "title": "Next Greater Element II (LC 503)",
+    "practice_url": "https://leetcode.com/problems/next-greater-element-ii/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver Monotonic Stack anchor; handles circular array by looping 2*n times with i % n.",
+    "readiness": "After #129",
+    "prerequisite_ids": [
+      129
+    ],
+    "underlying_algo": "Monotonic Decreasing Stack on doubled circular pass (2n)"
+  },
+  {
+    "id": 131,
+    "phase_tab": "3. Stack & Queues",
+    "sub_pattern": "Stack - Monotonic Stack",
+    "title": "Daily Temperatures (LC 739)",
+    "practice_url": "https://leetcode.com/problems/daily-temperatures/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Index-distance version of Next Greater Element: stores indices on stack and records (i - prevIdx).",
+    "readiness": "After #129",
+    "prerequisite_ids": [
+      129
+    ],
+    "underlying_algo": "Monotonic Decreasing Index Stack"
+  },
+  {
+    "id": 132,
+    "phase_tab": "3. Stack & Queues",
+    "sub_pattern": "Stack - Monotonic Stack",
+    "title": "Final Prices With a Special Discount in a Shop (LC 1475)",
+    "practice_url": "https://leetcode.com/problems/final-prices-with-a-special-discount-in-a-shop/",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "source": "Related LeetCode",
+    "how_related": "Direct LeetCode equivalent of Striver's Next Smaller (or Equal) Element to the Right.",
+    "readiness": "After #129",
+    "prerequisite_ids": [
+      129
+    ],
+    "underlying_algo": "Monotonic Increasing Stack (Next Smaller or Equal)"
+  },
+  {
+    "id": 133,
+    "phase_tab": "3. Stack & Queues",
+    "sub_pattern": "Stack - Monotonic Stack",
+    "title": "Online Stock Span (LC 901)",
+    "practice_url": "https://leetcode.com/problems/online-stock-span/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver FAQ anchor ('Stock span problem'); Previous Greater Element storing (price, span) pairs.",
+    "readiness": "After #129",
+    "prerequisite_ids": [
+      129
+    ],
+    "underlying_algo": "Monotonic Decreasing Stack accumulating spans (PGE)"
+  },
+  {
+    "id": 134,
+    "phase_tab": "3. Stack & Queues",
+    "sub_pattern": "Stack - Monotonic Stack",
+    "title": "Asteroid Collision (LC 735)",
+    "practice_url": "https://leetcode.com/problems/asteroid-collision/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver Monotonic Stack anchor; resolves right-moving vs left-moving collisions with a surviving stack.",
+    "readiness": "Yes",
+    "prerequisite_ids": [],
+    "underlying_algo": "Simulation / collision resolution stack"
+  },
+  {
+    "id": 135,
+    "phase_tab": "3. Stack & Queues",
+    "sub_pattern": "Stack - Monotonic Stack",
+    "title": "Car Fleet (LC 853)",
+    "practice_url": "https://leetcode.com/problems/car-fleet/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Collision-stack cousin of LC 735: sort by position descending and merge cars with arrivalTime <= fleetTime.",
+    "readiness": "After #134",
+    "prerequisite_ids": [
+      134
+    ],
+    "underlying_algo": "Sorting + monotonic arrival-time stack"
+  },
+  {
+    "id": 136,
+    "phase_tab": "3. Stack & Queues",
+    "sub_pattern": "Stack - Monotonic Stack",
+    "title": "Remove K Digits (LC 402)",
+    "practice_url": "https://leetcode.com/problems/remove-k-digits/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver Monotonic Stack anchor; greedily pops larger previous digits to form lexicographically smallest number.",
+    "readiness": "After #129",
+    "prerequisite_ids": [
+      129
+    ],
+    "underlying_algo": "Greedy Monotonic Increasing Stack + leading-zero strip"
+  },
+  {
+    "id": 137,
+    "phase_tab": "3. Stack & Queues",
+    "sub_pattern": "Stack - Monotonic Stack",
+    "title": "Remove Duplicate Letters (LC 316)",
+    "practice_url": "https://leetcode.com/problems/remove-duplicate-letters/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Harder greedy monotonic stack (like LC 402): pop larger char only if it appears again later.",
+    "readiness": "After #136",
+    "prerequisite_ids": [
+      136
+    ],
+    "underlying_algo": "Monotonic Stack + remaining frequency / last-index check"
+  },
+  {
+    "id": 138,
+    "phase_tab": "3. Stack & Queues",
+    "sub_pattern": "Stack - Monotonic Stack",
+    "title": "132 Pattern (LC 456)",
+    "practice_url": "https://leetcode.com/problems/132-pattern/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Scans right-to-left with decreasing stack to maximize the '2' candidate popped by a larger '3'.",
+    "readiness": "After #129",
+    "prerequisite_ids": [
+      129
+    ],
+    "underlying_algo": "Reverse Monotonic Decreasing Stack tracking max popped '2'"
+  },
+  {
+    "id": 139,
+    "phase_tab": "3. Stack & Queues",
+    "sub_pattern": "Stack - Monotonic Stack",
+    "title": "Maximum Width Ramp (LC 962)",
+    "practice_url": "https://leetcode.com/problems/maximum-width-ramp/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Builds decreasing stack of candidate left endpoints, then sweeps right-to-left popping valid ramps.",
+    "readiness": "After #129",
+    "prerequisite_ids": [
+      129
+    ],
+    "underlying_algo": "Monotonic Decreasing Candidate Stack + reverse sweep"
+  },
+  {
+    "id": 140,
+    "phase_tab": "3. Stack & Queues",
+    "sub_pattern": "Stack - Subarray Contribution",
+    "title": "Sum of Subarray Minimums (LC 907)",
+    "practice_url": "https://leetcode.com/problems/sum-of-subarray-minimums/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver Monotonic Stack anchor; each element contributes val * leftSpan * rightSpan using PSE & NSE.",
+    "readiness": "No \u2014 learn Contribution Technique",
+    "prerequisite_ids": [],
+    "underlying_algo": "Monotonic Increasing Stack (PSE/NSE) + Contribution Technique"
+  },
+  {
+    "id": 141,
+    "phase_tab": "3. Stack & Queues",
+    "sub_pattern": "Stack - Subarray Contribution",
+    "title": "Sum of Subarray Ranges (LC 2104)",
+    "practice_url": "https://leetcode.com/problems/sum-of-subarray-ranges/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver Monotonic Stack anchor; computes Sum(subarray maxes) - Sum(subarray mins) using LC 907 twice.",
+    "readiness": "After #140",
+    "prerequisite_ids": [
+      140
+    ],
+    "underlying_algo": "Dual Monotonic Stack Contribution (Max sum - Min sum)"
+  },
+  {
+    "id": 142,
+    "phase_tab": "3. Stack & Queues",
+    "sub_pattern": "Stack - Subarray Contribution",
+    "title": "Maximum Subarray Min-Product (LC 1856)",
+    "practice_url": "https://leetcode.com/problems/maximum-subarray-min-product/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Combines LC 907's PSE/NSE range boundaries with Prefix Sum to maximize min(subarray) * sum(subarray).",
+    "readiness": "After #140",
+    "prerequisite_ids": [
+      140
+    ],
+    "underlying_algo": "Monotonic Increasing Stack (PSE/NSE) + Prefix Sum"
+  },
+  {
+    "id": 143,
+    "phase_tab": "3. Stack & Queues",
+    "sub_pattern": "Stack - Histogram & Matrix",
+    "title": "Largest Rectangle in Histogram (LC 84)",
+    "practice_url": "https://leetcode.com/problems/largest-rectangle-in-histogram/",
+    "platform": "LeetCode",
+    "difficulty": "Hard",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver FAQ Hard anchor; finds PSE & NSE width for each bar in one pass using a monotonic increasing stack.",
+    "readiness": "After #140",
+    "prerequisite_ids": [
+      140
+    ],
+    "underlying_algo": "Monotonic Increasing Stack (width = nse - pse - 1)"
+  },
+  {
+    "id": 144,
+    "phase_tab": "3. Stack & Queues",
+    "sub_pattern": "Stack - Histogram & Matrix",
+    "title": "Maximum Score of a Good Subarray (LC 1793)",
+    "practice_url": "https://leetcode.com/problems/maximum-score-of-a-good-subarray/",
+    "platform": "LeetCode",
+    "difficulty": "Hard",
+    "source": "Related LeetCode",
+    "how_related": "Constrained Histogram (LC 84) requiring index k inside the rectangle (solvable via LC 84 or greedy expand from k).",
+    "readiness": "After #143",
+    "prerequisite_ids": [
+      143
+    ],
+    "underlying_algo": "Monotonic Stack (with k in [pse+1, nse-1]) or greedy 2P from k"
+  },
+  {
+    "id": 145,
+    "phase_tab": "3. Stack & Queues",
+    "sub_pattern": "Stack - Histogram & Matrix",
+    "title": "Maximal Rectangle (LC 85)",
+    "practice_url": "https://leetcode.com/problems/maximal-rectangle/",
+    "platform": "LeetCode",
+    "difficulty": "Hard",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver FAQ Hard anchor ('Maximum Rectangles'); compresses each matrix row into histogram heights and calls LC 84.",
+    "readiness": "After #143",
+    "prerequisite_ids": [
+      143
+    ],
+    "underlying_algo": "Row-wise height accumulation + Largest Rectangle in Histogram"
+  },
+  {
+    "id": 146,
+    "phase_tab": "3. Stack & Queues",
+    "sub_pattern": "Stack - Histogram & Matrix",
+    "title": "Count Submatrices With All Ones (LC 1504)",
+    "practice_url": "https://leetcode.com/problems/count-submatrices-with-all-ones/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Counting twin of Maximal Rectangle (LC 85) using row-wise heights + monotonic stack rectangle count.",
+    "readiness": "After #145",
+    "prerequisite_ids": [
+      145
+    ],
+    "underlying_algo": "Row-wise histogram heights + monotonic stack DP count"
+  },
+  {
+    "id": 147,
+    "phase_tab": "3. Stack & Queues",
+    "sub_pattern": "Stack - Famous Elimination",
+    "title": "Find the Celebrity (Striver A2Z / LC 277)",
+    "practice_url": "https://leetcode.com/problems/find-the-celebrity/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver FAQ anchor; eliminates one non-celebrity per knows(a, b) query using stack or two pointers, then verifies.",
+    "readiness": "Yes",
+    "prerequisite_ids": [],
+    "underlying_algo": "Pairwise elimination (stack or two pointers) + verification"
+  },
+  {
+    "id": 148,
+    "phase_tab": "3. Stack & Queues",
+    "sub_pattern": "Queue - Monotonic Deque",
+    "title": "Sliding Window Maximum (LC 239)",
+    "practice_url": "https://leetcode.com/problems/sliding-window-maximum/",
+    "platform": "LeetCode",
+    "difficulty": "Hard",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver FAQ Hard anchor; maintains a decreasing deque of indices, popping out-of-window front and smaller back.",
+    "readiness": "No \u2014 learn Monotonic Deque",
+    "prerequisite_ids": [],
+    "underlying_algo": "Monotonic Decreasing Deque (O(n) sliding window max)"
+  },
+  {
+    "id": 149,
+    "phase_tab": "3. Stack & Queues",
+    "sub_pattern": "Queue - Monotonic Deque",
+    "title": "Longest Continuous Subarray With Absolute Diff <= Limit (LC 1438)",
+    "practice_url": "https://leetcode.com/problems/longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Runs two monotonic deques (max deque + min deque) inside a variable sliding window.",
+    "readiness": "After #148",
+    "prerequisite_ids": [
+      148
+    ],
+    "underlying_algo": "Dual Monotonic Deques (max & min) + Sliding Window"
+  },
+  {
+    "id": 150,
+    "phase_tab": "3. Stack & Queues",
+    "sub_pattern": "Queue - Monotonic Deque",
+    "title": "Shortest Subarray with Sum at Least K (LC 862)",
+    "practice_url": "https://leetcode.com/problems/shortest-subarray-with-sum-at-least-k/",
+    "platform": "LeetCode",
+    "difficulty": "Hard",
+    "source": "Related LeetCode",
+    "how_related": "Handles negative numbers where LC 209 fails by maintaining a monotonic increasing deque of prefix sums.",
+    "readiness": "After #148",
+    "prerequisite_ids": [
+      148
+    ],
+    "underlying_algo": "Prefix Sum + Monotonic Increasing Deque"
+  },
+  {
+    "id": 151,
+    "phase_tab": "3. Stack & Queues",
+    "sub_pattern": "Queue - Monotonic Deque",
+    "title": "Jump Game VI (LC 1696)",
+    "practice_url": "https://leetcode.com/problems/jump-game-vi/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "DP transition max(dp[i-k..i-1]) + nums[i] optimized from O(nk) to O(n) using Sliding Window Maximum (LC 239).",
+    "readiness": "After #148",
+    "prerequisite_ids": [
+      148
+    ],
+    "underlying_algo": "1D DP + Monotonic Decreasing Deque optimization"
+  },
+  {
+    "id": 152,
+    "phase_tab": "3. Stack & Queues",
+    "sub_pattern": "Queue - Monotonic Deque",
+    "title": "Constrained Subsequence Sum (LC 1425)",
+    "practice_url": "https://leetcode.com/problems/constrained-subsequence-sum/",
+    "platform": "LeetCode",
+    "difficulty": "Hard",
+    "source": "Related LeetCode",
+    "how_related": "Direct Hard generalization of Jump Game VI (LC 1696) allowing subarray restarts (max(0, deque.front)).",
+    "readiness": "After #151",
+    "prerequisite_ids": [
+      151
+    ],
+    "underlying_algo": "Kadane-style DP + Monotonic Decreasing Deque"
+  },
+  {
+    "id": 153,
+    "phase_tab": "3. Stack & Queues",
+    "sub_pattern": "Stack - Hard Contribution",
+    "title": "Sum of Total Strength of Wizards (LC 2281)",
+    "practice_url": "https://leetcode.com/problems/sum-of-total-strength-of-wizards/",
+    "platform": "LeetCode",
+    "difficulty": "Hard",
+    "source": "Related LeetCode",
+    "how_related": "Boss-level upgrade of LC 907 + LC 1856 combining PSE/NSE stack with prefix-of-prefix sums.",
+    "readiness": "After #142",
+    "prerequisite_ids": [
+      142
+    ],
+    "underlying_algo": "Monotonic Stack (PSE/NSE) + Prefix-of-Prefix Sums"
+  },
+  {
+    "id": 154,
+    "phase_tab": "4. Binary Search",
+    "sub_pattern": "Binary Search - 1D Fundamentals",
+    "title": "Binary Search (LC 704)",
+    "practice_url": "https://leetcode.com/problems/binary-search/",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver Fundamentals anchor ('Search X in sorted array'); rebuilds mid = lo + (hi - lo) // 2 and loop bounds.",
+    "readiness": "Yes",
+    "prerequisite_ids": [],
+    "underlying_algo": "Standard 1D Binary Search"
+  },
+  {
+    "id": 155,
+    "phase_tab": "4. Binary Search",
+    "sub_pattern": "Binary Search - 1D Fundamentals",
+    "title": "Search Insert Position / Lower & Upper Bound (LC 35)",
+    "practice_url": "https://leetcode.com/problems/search-insert-position/",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver Fundamentals & Logic Building anchor; finds first index where arr[i] >= target (lower bound).",
+    "readiness": "Yes",
+    "prerequisite_ids": [],
+    "underlying_algo": "Lower Bound / Upper Bound binary search template"
+  },
+  {
+    "id": 156,
+    "phase_tab": "4. Binary Search",
+    "sub_pattern": "Binary Search - 1D Fundamentals",
+    "title": "Find First and Last Position of Element in Sorted Array (LC 34)",
+    "practice_url": "https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver Logic Building anchor (also solves Count Occurrences = upper - lower).",
+    "readiness": "After #155",
+    "prerequisite_ids": [
+      155
+    ],
+    "underlying_algo": "Lower Bound + Upper Bound (two binary searches)"
+  },
+  {
+    "id": 157,
+    "phase_tab": "4. Binary Search",
+    "sub_pattern": "Binary Search - 1D Fundamentals",
+    "title": "First Bad Version (LC 278)",
+    "practice_url": "https://leetcode.com/problems/first-bad-version/",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "source": "Related LeetCode",
+    "how_related": "First-true predicate binary search; directly builds the mindset for Binary Search on Answer.",
+    "readiness": "Yes",
+    "prerequisite_ids": [],
+    "underlying_algo": "Monotonic boolean predicate binary search (F..F T..T)"
+  },
+  {
+    "id": 158,
+    "phase_tab": "4. Binary Search",
+    "sub_pattern": "Binary Search - 1D Fundamentals",
+    "title": "Find Smallest Letter Greater Than Target (LC 744)",
+    "practice_url": "https://leetcode.com/problems/find-smallest-letter-greater-than-target/",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "source": "Related LeetCode",
+    "how_related": "Applies Upper Bound with circular wrap-around to index 0 when target >= last char.",
+    "readiness": "After #155",
+    "prerequisite_ids": [
+      155
+    ],
+    "underlying_algo": "Upper Bound binary search with wrap-around"
+  },
+  {
+    "id": 159,
+    "phase_tab": "4. Binary Search",
+    "sub_pattern": "Binary Search - 1D Fundamentals",
+    "title": "Valid Perfect Square (LC 367)",
+    "practice_url": "https://leetcode.com/problems/valid-perfect-square/",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "source": "Related LeetCode",
+    "how_related": "Search-space warmup testing mid * mid == num before Sqrt(x) and Nth Root.",
+    "readiness": "Yes",
+    "prerequisite_ids": [],
+    "underlying_algo": "Binary search over integer range [1, num]"
+  },
+  {
+    "id": 160,
+    "phase_tab": "4. Binary Search",
+    "sub_pattern": "Binary Search - 1D Fundamentals",
+    "title": "Arranging Coins (LC 441)",
+    "practice_url": "https://leetcode.com/problems/arranging-coins/",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "source": "Related LeetCode",
+    "how_related": "Binary searches largest k such that k*(k+1)/2 <= n.",
+    "readiness": "Yes",
+    "prerequisite_ids": [],
+    "underlying_algo": "Binary search on monotonic triangular sum k(k+1)/2"
+  },
+  {
+    "id": 161,
+    "phase_tab": "4. Binary Search",
+    "sub_pattern": "Binary Search - 1D Fundamentals",
+    "title": "Successful Pairs of Spells and Potions (LC 2300)",
+    "practice_url": "https://leetcode.com/problems/successful-pairs-of-spells-and-potions/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Sorts potions and uses Lower Bound for ceil(success / spell) on each spell.",
+    "readiness": "After #155",
+    "prerequisite_ids": [
+      155
+    ],
+    "underlying_algo": "Sorting + Lower Bound per query"
+  },
+  {
+    "id": 162,
+    "phase_tab": "4. Binary Search",
+    "sub_pattern": "Binary Search - 1D Fundamentals",
+    "title": "Time Based Key-Value Store (LC 981)",
+    "practice_url": "https://leetcode.com/problems/time-based-key-value-store/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Applies Floor / Upper Bound - 1 binary search on per-key timestamp lists.",
+    "readiness": "After #155",
+    "prerequisite_ids": [
+      155
+    ],
+    "underlying_algo": "HashMap of sorted lists + Floor binary search"
+  },
+  {
+    "id": 163,
+    "phase_tab": "4. Binary Search",
+    "sub_pattern": "Binary Search - Rotated & Peak",
+    "title": "Find Minimum in Rotated Sorted Array (LC 153)",
+    "practice_url": "https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver Logic Building anchor (also gives Rotation Count); compares mid with hi to discard sorted half.",
+    "readiness": "After #154",
+    "prerequisite_ids": [
+      154
+    ],
+    "underlying_algo": "Rotated array invariant (compare nums[mid] vs nums[hi])"
+  },
+  {
+    "id": 164,
+    "phase_tab": "4. Binary Search",
+    "sub_pattern": "Binary Search - Rotated & Peak",
+    "title": "Find Minimum in Rotated Sorted Array II (LC 154)",
+    "practice_url": "https://leetcode.com/problems/find-minimum-in-rotated-sorted-array-ii/",
+    "platform": "LeetCode",
+    "difficulty": "Hard",
+    "source": "Related LeetCode",
+    "how_related": "Duplicates twist on LC 153: when nums[mid] == nums[hi], safely shrink hi -= 1.",
+    "readiness": "After #163",
+    "prerequisite_ids": [
+      163
+    ],
+    "underlying_algo": "Rotated array binary search with duplicate shrinking"
+  },
+  {
+    "id": 165,
+    "phase_tab": "4. Binary Search",
+    "sub_pattern": "Binary Search - Rotated & Peak",
+    "title": "Search in Rotated Sorted Array (LC 33)",
+    "practice_url": "https://leetcode.com/problems/search-in-rotated-sorted-array/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver Logic Building anchor; identifies which half is sorted and checks if target lies inside it.",
+    "readiness": "After #163",
+    "prerequisite_ids": [
+      163
+    ],
+    "underlying_algo": "Half-sorted identification + range check"
+  },
+  {
+    "id": 166,
+    "phase_tab": "4. Binary Search",
+    "sub_pattern": "Binary Search - Rotated & Peak",
+    "title": "Search in Rotated Sorted Array II (LC 81)",
+    "practice_url": "https://leetcode.com/problems/search-in-rotated-sorted-array-ii/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver Logic Building anchor; handles nums[lo] == nums[mid] == nums[hi] by shrinking both ends.",
+    "readiness": "After #165",
+    "prerequisite_ids": [
+      165
+    ],
+    "underlying_algo": "Rotated search + ambiguous duplicate trim (lo++, hi--)"
+  },
+  {
+    "id": 167,
+    "phase_tab": "4. Binary Search",
+    "sub_pattern": "Binary Search - Rotated & Peak",
+    "title": "Single Element in a Sorted Array (LC 540)",
+    "practice_url": "https://leetcode.com/problems/single-element-in-a-sorted-array/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver Logic Building anchor; exploits even/odd pair-index parity flip after the single element.",
+    "readiness": "After #154",
+    "prerequisite_ids": [
+      154
+    ],
+    "underlying_algo": "Index-parity binary search (mid ^ 1 pair check)"
+  },
+  {
+    "id": 168,
+    "phase_tab": "4. Binary Search",
+    "sub_pattern": "Binary Search - Rotated & Peak",
+    "title": "Peak Index in a Mountain Array (LC 852)",
+    "practice_url": "https://leetcode.com/problems/peak-index-in-a-mountain-array/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Clean warmup for Find Peak Element: compare nums[mid] vs nums[mid + 1] to climb the slope.",
+    "readiness": "After #154",
+    "prerequisite_ids": [
+      154
+    ],
+    "underlying_algo": "Slope-comparison binary search"
+  },
+  {
+    "id": 169,
+    "phase_tab": "4. Binary Search",
+    "sub_pattern": "Binary Search - Rotated & Peak",
+    "title": "Find Peak Element (LC 162)",
+    "practice_url": "https://leetcode.com/problems/find-peak-element/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver FAQ anchor; generalizes LC 852 to multiple peaks by always moving toward the higher neighbor.",
+    "readiness": "After #168",
+    "prerequisite_ids": [
+      168
+    ],
+    "underlying_algo": "Local slope-ascent binary search"
+  },
+  {
+    "id": 170,
+    "phase_tab": "4. Binary Search",
+    "sub_pattern": "Binary Search - Rotated & Peak",
+    "title": "Find in Mountain Array (LC 1095)",
+    "practice_url": "https://leetcode.com/problems/find-in-mountain-array/",
+    "platform": "LeetCode",
+    "difficulty": "Hard",
+    "source": "Related LeetCode",
+    "how_related": "Chains LC 852 (find peak) + ascending binary search on left + descending binary search on right.",
+    "readiness": "After #168",
+    "prerequisite_ids": [
+      168
+    ],
+    "underlying_algo": "Peak finding + dual-direction binary search"
+  },
+  {
+    "id": 171,
+    "phase_tab": "4. Binary Search",
+    "sub_pattern": "Binary Search - On Answer",
+    "title": "Sqrt(x) & Nth Root of a Number (LC 69 / Striver A2Z)",
+    "practice_url": "https://leetcode.com/problems/sqrtx/",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver On Answers anchor; binary searches largest integer x with x^n <= m using overflow-safe checks.",
+    "readiness": "Yes",
+    "prerequisite_ids": [],
+    "underlying_algo": "Binary Search on Answer space [1..m]"
+  },
+  {
+    "id": 172,
+    "phase_tab": "4. Binary Search",
+    "sub_pattern": "Binary Search - On Answer",
+    "title": "Koko Eating Bananas (LC 875)",
+    "practice_url": "https://leetcode.com/problems/koko-eating-bananas/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver On Answers anchor; classic min-feasible speed search using ceiling division sum(ceil(p/k)) <= h.",
+    "readiness": "No \u2014 learn BS on Answer template",
+    "prerequisite_ids": [],
+    "underlying_algo": "Binary Search on Answer + O(n) greedy feasibility check"
+  },
+  {
+    "id": 173,
+    "phase_tab": "4. Binary Search",
+    "sub_pattern": "Binary Search - On Answer",
+    "title": "Find the Smallest Divisor Given a Threshold (LC 1283)",
+    "practice_url": "https://leetcode.com/problems/find-the-smallest-divisor-given-a-threshold/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver On Answers anchor; structurally identical to Koko Eating Bananas (LC 875).",
+    "readiness": "After #172",
+    "prerequisite_ids": [
+      172
+    ],
+    "underlying_algo": "Binary Search on Answer + ceiling division sum"
+  },
+  {
+    "id": 174,
+    "phase_tab": "4. Binary Search",
+    "sub_pattern": "Binary Search - On Answer",
+    "title": "Minimum Number of Days to Make m Bouquets (LC 1482)",
+    "practice_url": "https://leetcode.com/problems/minimum-number-of-days-to-make-m-bouquets/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver On Answers anchor; feasibility counts contiguous k-length bloomed streaks by day mid.",
+    "readiness": "After #172",
+    "prerequisite_ids": [
+      172
+    ],
+    "underlying_algo": "Binary Search on Answer + contiguous streak counting"
+  },
+  {
+    "id": 175,
+    "phase_tab": "4. Binary Search",
+    "sub_pattern": "Binary Search - On Answer",
+    "title": "Capacity To Ship Packages Within D Days (LC 1011)",
+    "practice_url": "https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver On Answers anchor; feasibility greedily packs contiguous packages up to capacity mid.",
+    "readiness": "After #172",
+    "prerequisite_ids": [
+      172
+    ],
+    "underlying_algo": "Binary Search on Answer + greedy contiguous partitioning"
+  },
+  {
+    "id": 176,
+    "phase_tab": "4. Binary Search",
+    "sub_pattern": "Binary Search - On Answer",
+    "title": "Kth Missing Positive Number (LC 1539)",
+    "practice_url": "https://leetcode.com/problems/kth-missing-positive-number/",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver On Answers anchor; counts missing numbers before index i as (arr[i] - (i + 1)).",
+    "readiness": "After #155",
+    "prerequisite_ids": [
+      155
+    ],
+    "underlying_algo": "Binary search on monotonic missing-count formula"
+  },
+  {
+    "id": 177,
+    "phase_tab": "4. Binary Search",
+    "sub_pattern": "Binary Search - On Answer",
+    "title": "Minimum Time to Complete Trips (LC 2187)",
+    "practice_url": "https://leetcode.com/problems/minimum-time-to-complete-trips/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Direct sibling of Koko (LC 875) summing floor(time / t_i) >= totalTrips.",
+    "readiness": "After #172",
+    "prerequisite_ids": [
+      172
+    ],
+    "underlying_algo": "Binary Search on Answer + floor-division sum"
+  },
+  {
+    "id": 178,
+    "phase_tab": "4. Binary Search",
+    "sub_pattern": "Binary Search - On Answer",
+    "title": "Maximum Candies Allocated to K Children (LC 2226)",
+    "practice_url": "https://leetcode.com/problems/maximum-candies-allocated-to-k-children/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Max-feasible twist on LC 875/2187: find largest pile size c such that sum(pile // c) >= k.",
+    "readiness": "After #172",
+    "prerequisite_ids": [
+      172
+    ],
+    "underlying_algo": "Binary Search on Answer (maximize feasible value)"
+  },
+  {
+    "id": 179,
+    "phase_tab": "4. Binary Search",
+    "sub_pattern": "Binary Search - On Answer",
+    "title": "Minimized Maximum of Products Distributed to Any Store (LC 2064)",
+    "practice_url": "https://leetcode.com/problems/minimized-maximum-of-products-distributed-to-any-store/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Direct twin of Koko (LC 875) minimizing max load per store via sum(ceil(q / x)) <= n.",
+    "readiness": "After #172",
+    "prerequisite_ids": [
+      172
+    ],
+    "underlying_algo": "Binary Search on Answer + ceiling division feasibility"
+  },
+  {
+    "id": 180,
+    "phase_tab": "4. Binary Search",
+    "sub_pattern": "Binary Search - On Answer",
+    "title": "Minimum Limit of Balls in a Bag (LC 1760)",
+    "practice_url": "https://leetcode.com/problems/minimum-limit-of-balls-in-a-bag/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Twist on LC 2064: operations needed to split bag b into pieces <= mid is ceil(b / mid) - 1.",
+    "readiness": "After #179",
+    "prerequisite_ids": [
+      179
+    ],
+    "underlying_algo": "Binary Search on Answer + split-operation counting"
+  },
+  {
+    "id": 181,
+    "phase_tab": "4. Binary Search",
+    "sub_pattern": "Binary Search - On Answer",
+    "title": "Minimum Speed to Arrive on Time (LC 1870)",
+    "practice_url": "https://leetcode.com/problems/minimum-speed-to-arrive-on-time/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Koko variant where all trains except the last round up to integer hours, and last uses exact float.",
+    "readiness": "After #172",
+    "prerequisite_ids": [
+      172
+    ],
+    "underlying_algo": "Binary Search on Answer + mixed ceil/float time check"
+  },
+  {
+    "id": 182,
+    "phase_tab": "4. Binary Search",
+    "sub_pattern": "Binary Search - Minimax & Allocation",
+    "title": "Magnetic Force Between Two Balls / Aggressive Cows (LC 1552)",
+    "practice_url": "https://leetcode.com/problems/magnetic-force-between-two-balls/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver FAQ anchor ('Aggressive Cows'); maximize the minimum distance between placed balls via greedy placement.",
+    "readiness": "After #175",
+    "prerequisite_ids": [
+      175
+    ],
+    "underlying_algo": "Sort + Binary Search on Answer (Max-of-Min greedy placement)"
+  },
+  {
+    "id": 183,
+    "phase_tab": "4. Binary Search",
+    "sub_pattern": "Binary Search - Minimax & Allocation",
+    "title": "Split Array Largest Sum / Book Allocation / Painter's Partition (LC 410)",
+    "practice_url": "https://leetcode.com/problems/split-array-largest-sum/",
+    "platform": "LeetCode",
+    "difficulty": "Hard",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver FAQ anchor (Book Allocation & Painter's Partition share identical logic with LC 410 & LC 1011).",
+    "readiness": "After #175",
+    "prerequisite_ids": [
+      175
+    ],
+    "underlying_algo": "Binary Search on Answer (Min-of-Max contiguous partitioning)"
+  },
+  {
+    "id": 184,
+    "phase_tab": "4. Binary Search",
+    "sub_pattern": "Binary Search - Minimax & Allocation",
+    "title": "Minimize Max Distance to Gas Station (LC 774)",
+    "practice_url": "https://leetcode.com/problems/minimize-max-distance-to-gas-station/",
+    "platform": "LeetCode",
+    "difficulty": "Hard",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver FAQ Hard anchor; floating-point Binary Search on Answer counting stations needed per gap.",
+    "readiness": "After #183",
+    "prerequisite_ids": [
+      183
+    ],
+    "underlying_algo": "Floating-point Binary Search on Answer (1e-6 precision)"
+  },
+  {
+    "id": 185,
+    "phase_tab": "4. Binary Search",
+    "sub_pattern": "Binary Search - Minimax & Allocation",
+    "title": "House Robber IV (LC 2560)",
+    "practice_url": "https://leetcode.com/problems/house-robber-iv/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Aggressive-Cows-style greedy feasibility: check if >= k non-adjacent houses have value <= mid.",
+    "readiness": "After #182",
+    "prerequisite_ids": [
+      182
+    ],
+    "underlying_algo": "Binary Search on Answer + non-adjacent greedy selection"
+  },
+  {
+    "id": 186,
+    "phase_tab": "4. Binary Search",
+    "sub_pattern": "Binary Search - Minimax & Allocation",
+    "title": "Minimize the Maximum Difference of Pairs (LC 2616)",
+    "practice_url": "https://leetcode.com/problems/minimize-the-maximum-difference-of-pairs/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Sorts array and binary searches max diff mid, greedily pairing adjacent elements with diff <= mid.",
+    "readiness": "After #185",
+    "prerequisite_ids": [
+      185
+    ],
+    "underlying_algo": "Sorting + Binary Search on Answer + greedy adjacent pairing"
+  },
+  {
+    "id": 187,
+    "phase_tab": "4. Binary Search",
+    "sub_pattern": "Binary Search - Kth Element & Partition",
+    "title": "Median of Two Sorted Arrays (LC 4)",
+    "practice_url": "https://leetcode.com/problems/median-of-two-sorted-arrays/",
+    "platform": "LeetCode",
+    "difficulty": "Hard",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver FAQ Hard anchor; binary searches partition cut on the smaller array so leftMax <= rightMin.",
+    "readiness": "No \u2014 learn partition binary search",
+    "prerequisite_ids": [],
+    "underlying_algo": "Binary Search on smaller array partition cut (O(log min(m,n)))"
+  },
+  {
+    "id": 188,
+    "phase_tab": "4. Binary Search",
+    "sub_pattern": "Binary Search - Kth Element & Partition",
+    "title": "Kth Element of Two Sorted Arrays (Striver A2Z / Classic)",
+    "practice_url": "https://www.geeksforgeeks.org/problems/k-th-element-of-two-sorted-array1317/1",
+    "platform": "GFG",
+    "difficulty": "Hard",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver FAQ Hard anchor; generalizes LC 4 partition cut from (m+n+1)//2 to arbitrary k.",
+    "readiness": "After #187",
+    "prerequisite_ids": [
+      187
+    ],
+    "underlying_algo": "Binary Search on partition cut of size k"
+  },
+  {
+    "id": 189,
+    "phase_tab": "4. Binary Search",
+    "sub_pattern": "Binary Search - Kth Element & Value Space",
+    "title": "Kth Smallest Element in a Sorted Matrix (LC 378)",
+    "practice_url": "https://leetcode.com/problems/kth-smallest-element-in-a-sorted-matrix/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Binary searches the value range [min, max] and counts elements <= mid in O(n) via staircase walk.",
+    "readiness": "After #172",
+    "prerequisite_ids": [
+      172
+    ],
+    "underlying_algo": "Binary Search on Value Space + staircase counting"
+  },
+  {
+    "id": 190,
+    "phase_tab": "4. Binary Search",
+    "sub_pattern": "Binary Search - Kth Element & Value Space",
+    "title": "Kth Smallest Number in Multiplication Table (LC 668)",
+    "practice_url": "https://leetcode.com/problems/kth-smallest-number-in-multiplication-table/",
+    "platform": "LeetCode",
+    "difficulty": "Hard",
+    "source": "Related LeetCode",
+    "how_related": "Direct math version of LC 378 counting min(n, mid // row) across rows 1..m.",
+    "readiness": "After #189",
+    "prerequisite_ids": [
+      189
+    ],
+    "underlying_algo": "Binary Search on Value Space + O(m) row-count formula"
+  },
+  {
+    "id": 191,
+    "phase_tab": "4. Binary Search",
+    "sub_pattern": "Binary Search - Kth Element & Value Space",
+    "title": "Find K-th Smallest Pair Distance (LC 719)",
+    "practice_url": "https://leetcode.com/problems/find-k-th-smallest-pair-distance/",
+    "platform": "LeetCode",
+    "difficulty": "Hard",
+    "source": "Related LeetCode",
+    "how_related": "Binary searches distance mid and counts pairs with diff <= mid using a sliding two-pointer pass.",
+    "readiness": "After #189",
+    "prerequisite_ids": [
+      189
+    ],
+    "underlying_algo": "Sort + Binary Search on Value Space + Two Pointers counting"
+  },
+  {
+    "id": 192,
+    "phase_tab": "4. Binary Search",
+    "sub_pattern": "Binary Search - 2D Matrices",
+    "title": "Row With Maximum Ones (Striver A2Z / LC 2643)",
+    "practice_url": "https://leetcode.com/problems/row-with-maximum-ones/",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver 2D anchor; for sorted binary rows, find first 1 via Lower Bound or staircase walk from top-right.",
+    "readiness": "After #155",
+    "prerequisite_ids": [
+      155
+    ],
+    "underlying_algo": "Row-wise Lower Bound or O(m+n) top-right staircase"
+  },
+  {
+    "id": 193,
+    "phase_tab": "4. Binary Search",
+    "sub_pattern": "Binary Search - 2D Matrices",
+    "title": "Search a 2D Matrix (LC 74)",
+    "practice_url": "https://leetcode.com/problems/search-a-2d-matrix/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver 2D anchor; treats globally sorted m x n grid as a virtual 1D array using r = mid // n, c = mid % n.",
+    "readiness": "After #154",
+    "prerequisite_ids": [
+      154
+    ],
+    "underlying_algo": "Virtual 1D flattening (mid // n, mid % n)"
+  },
+  {
+    "id": 194,
+    "phase_tab": "4. Binary Search",
+    "sub_pattern": "Binary Search - 2D Matrices",
+    "title": "Search a 2D Matrix II (LC 240)",
+    "practice_url": "https://leetcode.com/problems/search-a-2d-matrix-ii/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver 2D anchor; rows & cols sorted independently -> eliminate row or column from top-right corner.",
+    "readiness": "Yes",
+    "prerequisite_ids": [],
+    "underlying_algo": "Staircase search from top-right (or bottom-left) in O(m+n)"
+  },
+  {
+    "id": 195,
+    "phase_tab": "4. Binary Search",
+    "sub_pattern": "Binary Search - 2D Matrices",
+    "title": "Find a Peak Element II (LC 1901)",
+    "practice_url": "https://leetcode.com/problems/find-a-peak-element-ii/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver 2D anchor; binary searches columns, finds row max in mid column, moves toward larger left/right neighbor.",
+    "readiness": "After #169",
+    "prerequisite_ids": [
+      169
+    ],
+    "underlying_algo": "Column Binary Search + max-in-column slope ascent"
+  },
+  {
+    "id": 196,
+    "phase_tab": "4. Binary Search",
+    "sub_pattern": "Binary Search - 2D Matrices",
+    "title": "Matrix Median (Striver A2Z / Classic)",
+    "practice_url": "https://www.geeksforgeeks.org/problems/median-in-a-row-wise-sorted-matrix1527/1",
+    "platform": "GFG",
+    "difficulty": "Hard",
+    "source": "Striver A2Z Refresher",
+    "how_related": "Striver 2D Hard anchor; binary searches value space [min, max] summing Upper Bound counts per row.",
+    "readiness": "After #189",
+    "prerequisite_ids": [
+      189
+    ],
+    "underlying_algo": "Binary Search on Value Space + row-wise Upper Bound"
+  },
+  {
+    "id": 197,
+    "phase_tab": "5. Multi-Pattern",
+    "sub_pattern": "Multi-Pattern: BS + Sliding Window",
+    "title": "Minimum Number of Operations to Make Array Continuous (LC 2009)",
+    "practice_url": "https://leetcode.com/problems/minimum-number-of-operations-to-make-array-continuous/",
+    "platform": "LeetCode",
+    "difficulty": "Hard",
+    "source": "Related LeetCode",
+    "how_related": "Deduplicates & sorts array, then slides a window (or binary searches) of span <= n - 1 to keep max elements.",
+    "readiness": "After #92 & #155",
+    "prerequisite_ids": [
+      92,
+      155
+    ],
+    "underlying_algo": "Deduplicate + Sort + Sliding Window / Upper Bound"
+  },
+  {
+    "id": 198,
+    "phase_tab": "5. Multi-Pattern",
+    "sub_pattern": "Multi-Pattern: BS + Greedy Placement",
+    "title": "Maximum Tastiness of Candy Basket (LC 2517)",
+    "practice_url": "https://leetcode.com/problems/maximum-tastiness-of-candy-basket/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Exact twin of Aggressive Cows (LC 1552) disguised as candy tastiness; great retention check.",
+    "readiness": "After #182",
+    "prerequisite_ids": [
+      182
+    ],
+    "underlying_algo": "Sort + Binary Search on Answer + greedy placement"
+  },
+  {
+    "id": 199,
+    "phase_tab": "5. Multi-Pattern",
+    "sub_pattern": "Multi-Pattern: BS + Two Pointers",
+    "title": "Count the Number of Fair Pairs (LC 2563)",
+    "practice_url": "https://leetcode.com/problems/count-the-number-of-fair-pairs/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Combines sorting with AtMost(upper) - AtMost(lower - 1) via opposite-end two pointers or binary search.",
+    "readiness": "After #71 & #102",
+    "prerequisite_ids": [
+      71,
+      102
+    ],
+    "underlying_algo": "Sort + Two Pointers (or BS) range counting"
+  },
+  {
+    "id": 200,
+    "phase_tab": "5. Multi-Pattern",
+    "sub_pattern": "Multi-Pattern: BS + Monotonic Deque",
+    "title": "Maximum Number of Robots Within Budget (LC 2398)",
+    "practice_url": "https://leetcode.com/problems/maximum-number-of-robots-within-budget/",
+    "platform": "LeetCode",
+    "difficulty": "Hard",
+    "source": "Related LeetCode",
+    "how_related": "Combines Sliding Window Maximum (LC 239) deque + running sum inside a variable sliding window.",
+    "readiness": "After #148",
+    "prerequisite_ids": [
+      148
+    ],
+    "underlying_algo": "Variable Sliding Window + Monotonic Decreasing Deque + Running Sum"
+  },
+  {
+    "id": 201,
+    "phase_tab": "5. Multi-Pattern",
+    "sub_pattern": "Multi-Pattern: BS + Prefix/Diff Array",
+    "title": "Maximize the Minimum Powered City (LC 2528)",
+    "practice_url": "https://leetcode.com/problems/maximize-the-minimum-powered-city/",
+    "platform": "LeetCode",
+    "difficulty": "Hard",
+    "source": "Related LeetCode",
+    "how_related": "Binary searches minimum city power; feasibility uses a sliding window / difference array for greedy station placement.",
+    "readiness": "After #175",
+    "prerequisite_ids": [
+      175
+    ],
+    "underlying_algo": "Binary Search on Answer + Sliding Window / Difference Array"
+  },
+  {
+    "id": 202,
+    "phase_tab": "5. Multi-Pattern",
+    "sub_pattern": "Multi-Pattern: BS + Greedy/Deque",
+    "title": "Maximum Number of Tasks You Can Assign (LC 2071)",
+    "practice_url": "https://leetcode.com/problems/maximum-number-of-tasks-you-can-assign/",
+    "platform": "LeetCode",
+    "difficulty": "Hard",
+    "source": "Related LeetCode",
+    "how_related": "Binary searches k assignable tasks; feasibility greedily assigns strongest workers using a monotonic deque.",
+    "readiness": "After #182 & #148",
+    "prerequisite_ids": [
+      182,
+      148
+    ],
+    "underlying_algo": "Binary Search on Answer + Greedy + Deque"
+  },
+  {
+    "id": 203,
+    "phase_tab": "5. Multi-Pattern",
+    "sub_pattern": "Multi-Pattern: BS + Value Space",
+    "title": "K-th Smallest Prime Fraction (LC 786)",
+    "practice_url": "https://leetcode.com/problems/k-th-smallest-prime-fraction/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Float Binary Search on Value Space [0, 1] with two-pointer fraction counting (same pattern as LC 719).",
+    "readiness": "After #191",
+    "prerequisite_ids": [
+      191
+    ],
+    "underlying_algo": "Binary Search on Value Space + Two Pointers counting"
+  },
+  {
+    "id": 204,
+    "phase_tab": "5. Multi-Pattern",
+    "sub_pattern": "Multi-Pattern: Sliding Window + Freq",
+    "title": "Replace the Substring for Balanced String (LC 1234)",
+    "practice_url": "https://leetcode.com/problems/replace-the-substring-for-balanced-string/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Inverted Minimum Window Substring (LC 76): shrink window while all outside char counts are <= n/4.",
+    "readiness": "After #95",
+    "prerequisite_ids": [
+      95
+    ],
+    "underlying_algo": "Complementary Sliding Window + outside frequency check"
+  },
+  {
+    "id": 205,
+    "phase_tab": "5. Multi-Pattern",
+    "sub_pattern": "Multi-Pattern: Sliding Window + Prefix",
+    "title": "Get Equal Substrings Within Budget (LC 1208)",
+    "practice_url": "https://leetcode.com/problems/get-equal-substrings-within-budget/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Transforms char pairs into cost array |s[i]-t[i]| and runs longest valid sliding window <= maxCost.",
+    "readiness": "After #85",
+    "prerequisite_ids": [
+      85
+    ],
+    "underlying_algo": "Cost array transformation + Variable Sliding Window"
+  },
+  {
+    "id": 206,
+    "phase_tab": "5. Multi-Pattern",
+    "sub_pattern": "Multi-Pattern: Two Pointers + Prefix/Suffix",
+    "title": "Shortest Subarray to be Removed to Make Array Sorted (LC 1574)",
+    "practice_url": "https://leetcode.com/problems/shortest-subarray-to-be-removed-to-make-array-sorted/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Finds sorted prefix & sorted suffix, then merges them with two pointers to minimize removed middle gap.",
+    "readiness": "After #66",
+    "prerequisite_ids": [
+      66
+    ],
+    "underlying_algo": "Sorted prefix/suffix bounds + Two Pointers merge"
+  },
+  {
+    "id": 207,
+    "phase_tab": "5. Multi-Pattern",
+    "sub_pattern": "Multi-Pattern: BS + Prefix Sum",
+    "title": "Minimum Cost to Make Array Equal (LC 2448)",
+    "practice_url": "https://leetcode.com/problems/minimum-cost-to-make-array-equal/",
+    "platform": "LeetCode",
+    "difficulty": "Hard",
+    "source": "Related LeetCode",
+    "how_related": "Convex cost function solvable by Binary Search on derivative (f(x) vs f(x+1)) or weighted median prefix sums.",
+    "readiness": "After #169",
+    "prerequisite_ids": [
+      169
+    ],
+    "underlying_algo": "Binary Search on convex function (or Weighted Median)"
+  },
+  {
+    "id": 208,
+    "phase_tab": "5. Multi-Pattern",
+    "sub_pattern": "Multi-Pattern: BS + Greedy",
+    "title": "Maximum Running Time of N Computers (LC 2141)",
+    "practice_url": "https://leetcode.com/problems/maximum-running-time-of-n-computers/",
+    "platform": "LeetCode",
+    "difficulty": "Hard",
+    "source": "Related LeetCode",
+    "how_related": "Binary searches target time T checking if sum(min(b, T)) >= n * T.",
+    "readiness": "After #178",
+    "prerequisite_ids": [
+      178
+    ],
+    "underlying_algo": "Binary Search on Answer + capped-sum feasibility"
+  },
+  {
+    "id": 209,
+    "phase_tab": "5. Multi-Pattern",
+    "sub_pattern": "Multi-Pattern: BS + Math",
+    "title": "Minimum Time to Repair Cars (LC 2594)",
+    "practice_url": "https://leetcode.com/problems/minimum-time-to-repair-cars/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Koko-style Binary Search on Answer using sum(floor(sqrt(T / r_i))) >= cars.",
+    "readiness": "After #172",
+    "prerequisite_ids": [
+      172
+    ],
+    "underlying_algo": "Binary Search on Answer + sqrt feasibility check"
+  },
+  {
+    "id": 210,
+    "phase_tab": "5. Multi-Pattern",
+    "sub_pattern": "Multi-Pattern: BS + Prefix Sum",
+    "title": "Minimize Maximum of Array (LC 2439)",
+    "practice_url": "https://leetcode.com/problems/minimize-maximum-of-array/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "source": "Related LeetCode",
+    "how_related": "Solvable via Binary Search on Answer OR one-pass prefix average ceiling max(ceil(prefixSum / (i+1))).",
+    "readiness": "After #172",
+    "prerequisite_ids": [
+      172
+    ],
+    "underlying_algo": "Prefix average ceiling (or Binary Search on Answer)"
+  },
+  {
+    "id": 211,
+    "phase_tab": "5. Multi-Pattern",
+    "sub_pattern": "Multi-Pattern: Stack + Monotonic Deque",
+    "title": "Max Value of Equation (LC 1499)",
+    "practice_url": "https://leetcode.com/problems/max-value-of-equation/",
+    "platform": "LeetCode",
+    "difficulty": "Hard",
+    "source": "Related LeetCode",
+    "how_related": "Rewrites y_i + y_j + x_j - x_i as (y_j + x_j) + max(y_i - x_i) over x_j - x_i <= k using a monotonic deque.",
+    "readiness": "After #30 & #148",
+    "prerequisite_ids": [
+      30,
+      148
+    ],
+    "underlying_algo": "Algebraic split + Monotonic Decreasing Deque"
+  },
+  {
+    "id": 212,
+    "phase_tab": "5. Multi-Pattern",
+    "sub_pattern": "Multi-Pattern: Stack + Binary Search",
+    "title": "Find Building Where Alice and Bob Can Meet (LC 2940)",
+    "practice_url": "https://leetcode.com/problems/find-building-where-alice-and-bob-can-meet/",
+    "platform": "LeetCode",
+    "difficulty": "Hard",
+    "source": "Related LeetCode",
+    "how_related": "Offline queries answered right-to-left using Binary Search on a Monotonic Decreasing Stack.",
+    "readiness": "After #129 & #155",
+    "prerequisite_ids": [
+      129,
+      155
+    ],
+    "underlying_algo": "Offline Sorting + Monotonic Stack + Binary Search on Stack"
+  },
+  {
+    "id": 213,
+    "phase_tab": "5. Multi-Pattern",
+    "sub_pattern": "Multi-Pattern: BS + Value Space",
+    "title": "Kth Smallest Product of Two Sorted Arrays (LC 2040)",
+    "practice_url": "https://leetcode.com/problems/kth-smallest-product-of-two-sorted-arrays/",
+    "platform": "LeetCode",
+    "difficulty": "Hard",
+    "source": "Related LeetCode",
+    "how_related": "Sign-aware boss version of LC 668/719: binary searches product value in [-1e10, 1e10] handling +/- signs.",
+    "readiness": "After #191",
+    "prerequisite_ids": [
+      191
+    ],
+    "underlying_algo": "Binary Search on Value Space + sign-case Binary Search/2P"
+  },
+  {
+    "id": 214,
+    "phase_tab": "5. Multi-Pattern",
+    "sub_pattern": "Multi-Pattern: Arrays + Stack",
+    "title": "Minimum Number of Increments on Subarrays to Form a Target Array (LC 1526)",
+    "practice_url": "https://leetcode.com/problems/minimum-number-of-increments-on-subarrays-to-form-a-target-array/",
+    "platform": "LeetCode",
+    "difficulty": "Hard",
+    "source": "Related LeetCode",
+    "how_related": "Adjacent positive-rise sum max(0, target[i] - target[i-1]), distilled from monotonic stack layer peeling.",
+    "readiness": "After #29 & #143",
+    "prerequisite_ids": [
+      29,
+      143
+    ],
+    "underlying_algo": "Greedy positive-difference accumulation (layer peeling)"
+  }
+]
