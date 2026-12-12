@@ -9,6 +9,7 @@ import {
 } from "@/lib/types";
 import { formatDuration, getPrerequisiteState } from "@/lib/dsa-utils";
 import {
+  clearSavedGeminiKey,
   extractJavaCode,
   generateProblemNotes,
   getSavedGeminiKey,
@@ -125,6 +126,10 @@ export function ProblemDrawer({
       const msg = err instanceof Error ? err.message : "Failed to generate notes";
       if (msg === "MISSING_GEMINI_KEY") {
         setShowKeyInput(true);
+      } else if (msg.includes("API key not valid") || msg.includes("400")) {
+        clearSavedGeminiKey();
+        setShowKeyInput(true);
+        setAiError("Saved API key was invalid. Please paste your Gemini key again.");
       } else {
         setAiError(msg);
       }
@@ -356,6 +361,14 @@ export function ProblemDrawer({
                     {previewNotes ? "Edit" : "Preview"}
                   </button>
                 )}
+                <button
+                  type="button"
+                  onClick={() => setShowKeyInput(!showKeyInput)}
+                  title="Set Gemini API Key"
+                  className="rounded-full border border-white/10 bg-[#1C1C20] px-2.5 py-1 text-[11px] font-semibold text-[#A1A1AA] hover:text-white cursor-pointer"
+                >
+                  Key
+                </button>
                 <button
                   type="button"
                   disabled={generating}

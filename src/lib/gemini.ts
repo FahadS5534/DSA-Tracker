@@ -4,17 +4,23 @@ const GEMINI_MODEL = "gemini-3.5-flash-lite";
 const LS_GEMINI_KEY = "dsa_gemini_api_key_v1";
 
 export function getSavedGeminiKey(): string {
-  const envKey = process.env.NEXT_PUBLIC_GEMINI_API_KEY ?? "";
+  const envKey = (process.env.NEXT_PUBLIC_GEMINI_API_KEY ?? "").replace(/[\s"']/g, "");
   if (envKey) return envKey;
   if (typeof window !== "undefined") {
-    return localStorage.getItem(LS_GEMINI_KEY) ?? "";
+    return (localStorage.getItem(LS_GEMINI_KEY) ?? "").replace(/[\s"']/g, "");
   }
   return "";
 }
 
 export function saveGeminiKey(key: string): void {
   if (typeof window !== "undefined") {
-    localStorage.setItem(LS_GEMINI_KEY, key.trim());
+    localStorage.setItem(LS_GEMINI_KEY, key.replace(/[\s"']/g, ""));
+  }
+}
+
+export function clearSavedGeminiKey(): void {
+  if (typeof window !== "undefined") {
+    localStorage.removeItem(LS_GEMINI_KEY);
   }
 }
 
